@@ -365,3 +365,19 @@ python3 main.py --jetson-pca9685
 
 Do not use sudo pip. Mixing system and user installations can recreate the
 package mismatch.
+
+
+------------
+python3 -m pip uninstall -y adafruit-platformdetect
+rm -rf ~/.local/lib/python3.6/site-packages/adafruit_platformdetect*
+rm -rf ~/.local/lib/python3.6/site-packages/Adafruit_PlatformDetect*
+
+python3 -m pip install --user --no-deps --force-reinstall \
+  "Adafruit-PlatformDetect==3.19.0"
+
+grep "future.*annotations" \
+  ~/.local/lib/python3.6/site-packages/adafruit_platformdetect/board.py
+
+  python3 -m pip show Adafruit-PlatformDetect
+
+  python3 -c "import board,busio; from adafruit_pca9685 import PCA9685; i2c=busio.I2C(board.SCL,board.SDA); p=PCA9685(i2c,address=0x40); p.frequency=50; print('PCA9685 enabled'); p.deinit()"
