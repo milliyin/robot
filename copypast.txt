@@ -340,7 +340,7 @@ Install the exact matching Python 3.6-compatible versions. The previous broad
 version ranges can install Python 3.7-only code and cause the error
 "future feature annotations is not defined":
 
-python3 -m pip install --user --force-reinstall "Adafruit-Blinka==6.15.0" "Adafruit-PlatformDetect==3.20.0" "adafruit-circuitpython-pca9685==3.4.1"
+python3 -m pip install --user --force-reinstall "Adafruit-Blinka==6.15.0" "Adafruit-PlatformDetect==3.19.0" "adafruit-circuitpython-pca9685==3.4.1"
 
 Verify where both packages are loaded from:
 
