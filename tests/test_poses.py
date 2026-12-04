@@ -19,6 +19,13 @@ def test_named_joint_poses_are_available_for_home_pose_a_and_pose_b():
         "s4": 7.994506,
         "s5": 0.0,
     }
+    assert JOINT_POSES_DEG["t1"] == {
+        "s1": -34.066183,
+        "s2": 38.234047,
+        "s3": 90.873353,
+        "s4": 0.0,
+        "s5": 0.0,
+    }
 
 
 def test_measurements_store_raw_sim_and_real_xyz_in_cm():

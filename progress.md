@@ -358,6 +358,8 @@ only that point.
 
 The fixed `t0` pose targets simulation tool coordinates `(0.118, 0.004, 0.288)`
 metres and is available from normal or teaching mode with the `Z` key.
+The fixed `t1` pose targets simulation tool coordinates `(0.210, -0.142, 0.135)`
+metres and is available from normal or teaching mode with the `V` key.
 
 ## Notes For Main Agent
 

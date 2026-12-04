@@ -57,3 +57,21 @@ def test_move_to_named_pose_interpolates_to_t0(monkeypatch):
         "s4": 7.994506,
         "s5": 0.0,
     }
+
+
+def test_move_to_named_pose_interpolates_to_t1(monkeypatch):
+    monkeypatch.setattr(main, "POSE_STEPS", 5)
+    monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
+
+    controller = FakeController()
+
+    main.move_to_named_pose(controller, "t1")
+
+    assert len(controller.poses) == 5
+    assert controller.poses[-1] == {
+        "s1": -34.066183,
+        "s2": 38.234047,
+        "s3": 90.873353,
+        "s4": 0.0,
+        "s5": 0.0,
+    }
