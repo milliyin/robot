@@ -315,3 +315,42 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+JETSON PCA9685 PACKAGE-MISMATCH RECOVERY
+=======================================
+
+Use these commands when startup reports:
+
+module 'adafruit_platformdetect.constants.chips' has no attribute 'JH71x0'
+
+Check the currently installed packages:
+
+python3 -m pip show adafruit-blinka adafruit-platformdetect
+
+Remove the incompatible user installations:
+
+python3 -m pip uninstall -y adafruit-blinka adafruit-platformdetect
+rm -rf ~/.local/lib/python3.6/site-packages/adafruit_blinka*
+rm -rf ~/.local/lib/python3.6/site-packages/adafruit_platformdetect*
+rm -rf ~/.local/lib/python3.6/site-packages/Adafruit_Blinka*
+rm -rf ~/.local/lib/python3.6/site-packages/Adafruit_PlatformDetect*
+
+Install matching Python 3.6-compatible versions:
+
+python3 -m pip install --user --force-reinstall "Adafruit-Blinka<8" "Adafruit-PlatformDetect<3.40"
+
+Verify where both packages are loaded from:
+
+python3 -c "import adafruit_blinka, adafruit_platformdetect; print(adafruit_blinka.__file__); print(adafruit_platformdetect.__file__)"
+
+Test the PCA9685 connection:
+
+python3 -c "import board,busio; from adafruit_pca9685 import PCA9685; i2c=busio.I2C(board.SCL,board.SDA); p=PCA9685(i2c,address=0x40); p.frequency=50; print('PCA9685 enabled'); p.deinit()"
+
+If the test succeeds, start the robot:
+
+python3 main.py --jetson-pca9685
+
+Do not use sudo pip. Mixing system and user installations can recreate the
+package mismatch.
