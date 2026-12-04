@@ -367,6 +367,8 @@ The fixed `t2` pose targets simulation tool coordinates
 gripper; press `D`. The fixed `t3` pose remains at
 `(0.233, -0.183, 0.168)` metres with S5 at `90` degrees and the gripper 30%
 closed; press `F`.
+Press `X` to print the current S1-S5 joint angles in degrees and the current
+tool XYZ coordinates in metres.
 
 ## Notes For Main Agent
 

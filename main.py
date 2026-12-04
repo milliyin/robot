@@ -147,8 +147,17 @@ def run_keyboard_loop(
             elif char == "f":
                 move_to_named_pose_with_gripper(controller, "t3", closed_fraction=0.3)
             elif char == "x":
-                position, _ = controller.get_tool_pose()
-                print(f"tool0 xyz: {position[0]:.3f}, {position[1]:.3f}, {position[2]:.3f}")
+                print_robot_state(controller)
+
+
+def print_robot_state(controller: RobotController) -> None:
+    position, _ = controller.get_tool_pose()
+    angles = ", ".join(
+        f"{joint.upper()}={angle:.3f} deg"
+        for joint, angle in sorted(controller.state_deg.items())
+    )
+    print(f"joint angles: {angles}")
+    print(f"tool0 xyz: {position[0]:.3f}, {position[1]:.3f}, {position[2]:.3f} m")
 
 
 def teach_point(controller: RobotController, name: str, points_file: str) -> None:

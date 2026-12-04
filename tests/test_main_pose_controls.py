@@ -16,6 +16,9 @@ class FakeController:
     def set_gripper_opening_m(self, opening):
         self.gripper_openings.append(opening)
 
+    def get_tool_pose(self):
+        return (0.214, -0.156, 0.145), (0.0, 0.0, 0.0, 1.0)
+
 
 def test_move_to_named_pose_interpolates_to_pose_a(monkeypatch):
     monkeypatch.setattr(main, "POSE_STEPS", 5)
@@ -114,3 +117,16 @@ def test_t2_opens_gripper_and_t3_closes_it_30_percent(monkeypatch):
     main.move_to_named_pose_with_gripper(controller, "t3", closed_fraction=0.3)
 
     assert controller.gripper_openings == pytest.approx([0.052, 0.0364])
+
+
+def test_print_robot_state_includes_joint_angles_and_tool_xyz(capsys):
+    controller = FakeController()
+    controller.state_deg.update({"s1": 1.25, "s2": -2.5, "s5": 90.0})
+
+    main.print_robot_state(controller)
+
+    output = capsys.readouterr().out
+    assert "S1=1.250 deg" in output
+    assert "S2=-2.500 deg" in output
+    assert "S5=90.000 deg" in output
+    assert "tool0 xyz: 0.214, -0.156, 0.145 m" in output
