@@ -330,9 +330,10 @@ python3 -m pip show adafruit-blinka adafruit-platformdetect
 
 Remove the incompatible user installations:
 
-python3 -m pip uninstall -y adafruit-blinka adafruit-platformdetect
+python3 -m pip uninstall -y adafruit-blinka adafruit-platformdetect adafruit-circuitpython-pca9685
 rm -rf ~/.local/lib/python3.6/site-packages/adafruit_blinka*
 rm -rf ~/.local/lib/python3.6/site-packages/adafruit_platformdetect*
+rm -rf ~/.local/lib/python3.6/site-packages/adafruit_pca9685*
 rm -rf ~/.local/lib/python3.6/site-packages/Adafruit_Blinka*
 rm -rf ~/.local/lib/python3.6/site-packages/Adafruit_PlatformDetect*
 
@@ -340,7 +341,15 @@ Install the exact matching Python 3.6-compatible versions. The previous broad
 version ranges can install Python 3.7-only code and cause the error
 "future feature annotations is not defined":
 
-python3 -m pip install --user --force-reinstall "Adafruit-Blinka==6.15.0" "Adafruit-PlatformDetect==3.19.0" "adafruit-circuitpython-pca9685==3.4.1"
+python3 -m pip install --user --no-deps --force-reinstall "Adafruit-PlatformDetect==3.19.0"
+python3 -m pip install --user --force-reinstall "Adafruit-Blinka==6.15.0" "adafruit-circuitpython-pca9685==3.4.1"
+
+Confirm that PlatformDetect 3.19.0 is installed and its source does not contain
+the Python 3.7-only annotations future import. The grep command should print
+nothing:
+
+python3 -m pip show Adafruit-PlatformDetect
+grep "future.*annotations" ~/.local/lib/python3.6/site-packages/adafruit_platformdetect/board.py
 
 Verify where both packages are loaded from:
 
