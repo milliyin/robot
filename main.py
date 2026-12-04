@@ -9,6 +9,7 @@ from hardware.jetson_pca9685 import JetsonPCA9685
 from robot.calibration import Calibration
 from robot.controller import RobotController
 from robot.poses import get_joint_pose_deg
+from robot.taught_points import save_taught_point
 from simulation.pybullet_sim import PyBulletSim
 
 
@@ -16,6 +17,7 @@ STEP_DEG = 2.0
 GRIPPER_STEP_M = 0.004
 POSE_STEPS = 25
 POSE_STEP_DELAY_S = 0.04
+DEFAULT_TAUGHT_POINTS_PATH = "config/taught_points.json"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -25,24 +27,35 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--jetson-pca9685", action="store_true", help="Mirror safe PWM commands directly to PCA9685 over Jetson I2C")
     parser.add_argument("--i2c-address", type=lambda value: int(value, 0), default=0x40, help="PCA9685 I2C address for Jetson mode")
     parser.add_argument("--no-gui", action="store_true", help="Run PyBullet in DIRECT mode")
+    parser.add_argument("--teach-points", action="store_true", help="Save the current pose as point A, B, or C")
+    parser.add_argument("--points-file", default=DEFAULT_TAUGHT_POINTS_PATH, help="Output JSON file used by teaching mode")
     return parser
 
 
-def print_help() -> None:
+def print_help(teaching: bool = False) -> None:
     print("Setup: pip install -r requirements.txt")
     print("Jetson setup: pip install -r requirements-jetson.txt")
     print("Simulation: python main.py")
     print("Hardware: python main.py --hardware --port COM6")
     print("Jetson: python main.py --jetson-pca9685")
+    print("Teach points: python main.py --teach-points")
+    if teaching:
+        print(
+            "Teaching keys: use joint controls below, press A/B/C to save the current "
+            "pose, X to inspect it, Esc to quit"
+        )
+        pose_keys = "a/b/c save points A/B/C"
+    else:
+        pose_keys = "a Pose A, b Pose B, c Pose C"
     print(
         "Keys: 1/q S1, 2/w S2, 3/e S3, 4/r S4, 5/t S5, "
-        "o/p gripper, h home, a Pose A, b Pose B, c Pose C, x pose, Esc quit"
+        f"o/p gripper, h home, {pose_keys}, x pose, Esc quit"
     )
 
 
 def main() -> None:
     args = build_parser().parse_args()
-    print_help()
+    print_help(teaching=args.teach_points)
 
     calibration = Calibration("config/servo_calibration.json")
     sim = PyBulletSim(gui=not args.no_gui)
@@ -50,7 +63,7 @@ def main() -> None:
 
     controller = RobotController(calibration, sim=sim, hardware=hardware)
     try:
-        run_keyboard_loop(controller)
+        run_keyboard_loop(controller, teach_points=args.teach_points, points_file=args.points_file)
     finally:
         if hardware is not None:
             hardware.close()
@@ -78,7 +91,11 @@ def create_hardware_backend(args):
     return None
 
 
-def run_keyboard_loop(controller: RobotController) -> None:
+def run_keyboard_loop(
+    controller: RobotController,
+    teach_points: bool = False,
+    points_file: str = DEFAULT_TAUGHT_POINTS_PATH,
+) -> None:
     bindings = {
         "1": ("s1", STEP_DEG),
         "q": ("s1", -STEP_DEG),
@@ -112,6 +129,8 @@ def run_keyboard_loop(controller: RobotController) -> None:
             elif char == "h":
                 move_to_named_pose(controller, "home")
                 controller.set_gripper_opening_m(controller.calibration.gripper["max_opening_m"])
+            elif teach_points and char in {"a", "b", "c"}:
+                teach_point(controller, char, points_file)
             elif char == "a":
                 move_to_named_pose(controller, "pose_a")
             elif char == "b":
@@ -121,6 +140,18 @@ def run_keyboard_loop(controller: RobotController) -> None:
             elif char == "x":
                 position, _ = controller.get_tool_pose()
                 print(f"tool0 xyz: {position[0]:.3f}, {position[1]:.3f}, {position[2]:.3f}")
+
+
+def teach_point(controller: RobotController, name: str, points_file: str) -> None:
+    position, _ = controller.get_tool_pose()
+    save_taught_point(points_file, name, controller.state_deg, position)
+    angles = ", ".join(
+        f"{joint}={angle:.3f}" for joint, angle in sorted(controller.state_deg.items())
+    )
+    print(
+        f"Saved point {name.upper()} to {points_file}: "
+        f"xyz=({position[0]:.6f}, {position[1]:.6f}, {position[2]:.6f}) m; {angles}"
+    )
 
 
 class KeyboardReader:

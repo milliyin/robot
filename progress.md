@@ -348,6 +348,14 @@ Not implemented yet:
 - Trajectory planner for larger smooth hardware moves.
 - Better GUI sliders for the new calibrated controller.
 
+### Teaching Fixed Points
+
+Run `python main.py --teach-points`, move the simulated arm with the normal joint
+keys, and press `A`, `B`, or `C` to save that point. Each entry in
+`config/taught_points.json` records both the tool XYZ coordinates in metres and
+the joint angles needed to reproduce the pose. Saving a point again replaces
+only that point.
+
 ## Notes For Main Agent
 
 - This folder is not a Git repository.
