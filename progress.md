@@ -360,9 +360,8 @@ The fixed `t0` pose targets simulation tool coordinates `(0.118, 0.004, 0.288)`
 metres and is available from normal or teaching mode with the `Z` key.
 The fixed `t1` pose is available from normal or teaching mode with the `V` key.
 It uses the joint solution calculated from simulation coordinates
-`(0.210, -0.142, 0.135)` metres, with S4 overridden to exactly `30` degrees.
-This changes the resulting simulated tool coordinates to approximately
-`(0.169356, -0.114517, 0.099493)` metres.
+`(0.210, -0.142, 0.135)` metres, keeps S4 at `0` degrees, and sets the S5
+wrist roll to exactly `30` degrees. S5 wrist roll does not change tool XYZ.
 
 ## Notes For Main Agent
 
