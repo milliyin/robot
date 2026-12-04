@@ -24,7 +24,7 @@ def test_named_joint_poses_are_available_for_home_pose_a_and_pose_b():
         "s2": 38.234047,
         "s3": 90.873353,
         "s4": 0.0,
-        "s5": 30.0,
+        "s5": 90.0,
     }
 
 
