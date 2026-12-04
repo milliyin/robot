@@ -93,16 +93,16 @@ def test_move_to_named_pose_interpolates_to_t2(monkeypatch):
 
     assert len(controller.poses) == 5
     assert controller.poses[-1] == {
-        "s1": -38.146365,
-        "s2": 46.884684,
-        "s3": 68.533575,
+        "s1": -36.091,
+        "s2": 39.593544,
+        "s3": 85.75269,
         "s4": 0.0,
         "s5": 90.0,
     }
 
 
-def test_t2_and_t3_use_the_same_joint_pose():
-    assert main.get_joint_pose_deg("t3") == main.get_joint_pose_deg("t2")
+def test_t2_and_t3_use_different_joint_poses():
+    assert main.get_joint_pose_deg("t3") != main.get_joint_pose_deg("t2")
 
 
 def test_t2_opens_gripper_and_t3_closes_it_30_percent(monkeypatch):
