@@ -49,7 +49,8 @@ def print_help(teaching: bool = False) -> None:
         pose_keys = "a Pose A, b Pose B, c Pose C"
     print(
         "Keys: 1/q S1, 2/w S2, 3/e S3, 4/r S4, 5/t S5, "
-        f"o/p gripper, h home, {pose_keys}, z T0, v T1, x pose, Esc quit"
+        f"o/p gripper, h home, {pose_keys}, z T0, v T1, d T2 open, "
+        "f T3 30% closed, x pose, Esc quit"
     )
 
 
@@ -141,6 +142,10 @@ def run_keyboard_loop(
                 move_to_named_pose(controller, "t0")
             elif char == "v":
                 move_to_named_pose(controller, "t1")
+            elif char == "d":
+                move_to_named_pose_with_gripper(controller, "t2", closed_fraction=0.0)
+            elif char == "f":
+                move_to_named_pose_with_gripper(controller, "t3", closed_fraction=0.3)
             elif char == "x":
                 position, _ = controller.get_tool_pose()
                 print(f"tool0 xyz: {position[0]:.3f}, {position[1]:.3f}, {position[2]:.3f}")
@@ -205,6 +210,18 @@ def move_to_named_pose(controller: RobotController, name: str) -> None:
         }
         controller.set_pose_deg(intermediate)
         time.sleep(POSE_STEP_DELAY_S)
+
+
+def move_to_named_pose_with_gripper(
+    controller: RobotController,
+    name: str,
+    closed_fraction: float,
+) -> None:
+    if closed_fraction < 0.0 or closed_fraction > 1.0:
+        raise ValueError("closed_fraction must be between 0.0 and 1.0")
+    move_to_named_pose(controller, name)
+    max_opening = controller.calibration.gripper["max_opening_m"]
+    controller.set_gripper_opening_m(max_opening * (1.0 - closed_fraction))
 
 
 if __name__ == "__main__":
