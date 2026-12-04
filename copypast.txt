@@ -336,9 +336,11 @@ rm -rf ~/.local/lib/python3.6/site-packages/adafruit_platformdetect*
 rm -rf ~/.local/lib/python3.6/site-packages/Adafruit_Blinka*
 rm -rf ~/.local/lib/python3.6/site-packages/Adafruit_PlatformDetect*
 
-Install matching Python 3.6-compatible versions:
+Install the exact matching Python 3.6-compatible versions. The previous broad
+version ranges can install Python 3.7-only code and cause the error
+"future feature annotations is not defined":
 
-python3 -m pip install --user --force-reinstall "Adafruit-Blinka<8" "Adafruit-PlatformDetect<3.40"
+python3 -m pip install --user --force-reinstall "Adafruit-Blinka==6.15.0" "Adafruit-PlatformDetect==3.20.0" "adafruit-circuitpython-pca9685==3.4.1"
 
 Verify where both packages are loaded from:
 
