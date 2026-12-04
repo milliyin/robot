@@ -356,6 +356,9 @@ keys, and press `A`, `B`, or `C` to save that point. Each entry in
 the joint angles needed to reproduce the pose. Saving a point again replaces
 only that point.
 
+The fixed `t0` pose targets simulation tool coordinates `(0.118, 0.004, 0.288)`
+metres and is available from normal or teaching mode with the `Z` key.
+
 ## Notes For Main Agent
 
 - This folder is not a Git repository.
