@@ -9,6 +9,7 @@ import mediapipe as mp
 import numpy as np
 
 from gesture_classifier import classify_gesture
+from detection_cycle import DetectionCycle
 
 
 CAPTURE_WIDTH = 1280
@@ -31,6 +32,7 @@ mp_hands = mp.solutions.hands
 running = True
 frame_for_mp = None
 latest_hands = []
+latest_detection_time = 0.0
 shared_lock = threading.Lock()
 
 
@@ -135,7 +137,7 @@ def open_camera(camera_type, camera_index):
 
 
 def mediapipe_worker():
-    global frame_for_mp, latest_hands
+    global frame_for_mp, latest_hands, latest_detection_time
 
     hands = mp_hands.Hands(
         static_image_mode=False,
@@ -175,6 +177,7 @@ def mediapipe_worker():
 
             with shared_lock:
                 latest_hands = detected_hands
+                latest_detection_time = time.monotonic()
     finally:
         hands.close()
 
@@ -200,8 +203,14 @@ def draw_hand(frame, points, gesture):
     )
 
 
+def draw_centered_text(frame, text, y, scale, color):
+    text_size = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, 2)[0]
+    x = max(10, (frame.shape[1] - text_size[0]) // 2)
+    cv2.putText(frame, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, scale, color, 2)
+
+
 def main():
-    global running, frame_for_mp
+    global running, frame_for_mp, latest_hands
 
     camera = None
     worker = None
@@ -210,7 +219,9 @@ def main():
         worker = threading.Thread(target=mediapipe_worker, daemon=True)
         worker.start()
         camera = open_camera(args.camera, args.camera_index)
-        print("Detecting Open Palm and Fist. Press ESC or Q to stop.")
+        cycle = DetectionCycle(time.monotonic())
+        print("Camera started. Detection begins after 30 seconds.")
+        print("Press ESC or Q to stop.")
 
         while running:
             success, frame = camera.read()
@@ -218,23 +229,48 @@ def main():
                 time.sleep(0.001)
                 continue
 
+            now = time.monotonic()
+            became_ready = cycle.update(now)
+
             with shared_lock:
-                if frame_for_mp is None:
+                if became_ready:
+                    latest_hands = []
+                if cycle.mode == DetectionCycle.READY and frame_for_mp is None:
                     frame_for_mp = cv2.resize(frame, (MP_WIDTH, MP_HEIGHT))
                 hands_to_draw = [(points.copy(), gesture) for points, gesture in latest_hands]
+                detection_time = latest_detection_time
 
-            for points, gesture in hands_to_draw:
-                draw_hand(frame, points, gesture)
+            if cycle.mode == DetectionCycle.READY and detection_time >= cycle.ready_since:
+                for points, gesture in hands_to_draw:
+                    if cycle.record(gesture, now):
+                        print("Detected gesture: %s" % gesture)
+                        with shared_lock:
+                            frame_for_mp = None
+                            latest_hands = []
+                        break
 
-            cv2.putText(
-                frame,
-                "Gestures: Open Palm | Fist",
-                (15, 30),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.65,
-                (0, 255, 0),
-                2,
-            )
+            if cycle.mode == DetectionCycle.READY:
+                for points, gesture in hands_to_draw:
+                    draw_hand(frame, points, gesture)
+
+            if cycle.mode == DetectionCycle.WAITING:
+                draw_centered_text(frame, "Detection starts in", 190, 0.8, (0, 255, 255))
+                draw_centered_text(
+                    frame, str(cycle.remaining_seconds(now)), 270, 2.2, (0, 255, 255)
+                )
+            elif cycle.mode == DetectionCycle.COOLDOWN:
+                draw_centered_text(
+                    frame, "Detected: %s" % cycle.detected_gesture, 205, 1.0, (0, 255, 0)
+                )
+                draw_centered_text(
+                    frame,
+                    "Next detection in: %d" % cycle.remaining_seconds(now),
+                    255,
+                    0.8,
+                    (0, 255, 255),
+                )
+            else:
+                draw_centered_text(frame, "Show Open Palm or Fist", 35, 0.7, (0, 255, 0))
             cv2.imshow("Gesture Detection", frame)
             key = cv2.waitKey(1) & 0xFF
             if key == 27 or key == ord("q"):

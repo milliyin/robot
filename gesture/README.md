@@ -11,6 +11,10 @@ It recognizes two static gestures:
 Other hand poses are shown as **Unknown**. The thumb is not used for classification,
 which keeps detection consistent for either hand and different palm orientations.
 
+When the camera starts, a visible 30-second countdown runs with detection disabled.
+The first Open Palm or Fist is then displayed and latched. Detection pauses for
+another visible 30-second countdown before the next gesture can be accepted.
+
 ## Test on a PC
 
 The code is compatible with Python 3.6.9 syntax. The current MediaPipe 1.x package
