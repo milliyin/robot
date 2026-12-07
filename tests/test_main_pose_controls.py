@@ -2,18 +2,34 @@ import main
 import pytest
 
 
+class FakeCalibration:
+    gripper = {
+        "max_opening_m": 0.052,
+        "open_pwm": 250,
+        "closed_pwm": 400,
+    }
+
+    def gripper_opening_to_pwm(self, opening):
+        closed_pwm = self.gripper["closed_pwm"]
+        open_pwm = self.gripper["open_pwm"]
+        max_opening = self.gripper["max_opening_m"]
+        return round(closed_pwm + opening / max_opening * (open_pwm - closed_pwm))
+
+
 class FakeController:
     def __init__(self):
         self.state_deg = {"s1": 0.0, "s2": 0.0, "s3": 0.0, "s4": 0.0, "s5": 0.0}
         self.poses = []
         self.gripper_openings = []
-        self.calibration = type("Calibration", (), {"gripper": {"max_opening_m": 0.052}})()
+        self.gripper_opening_m = 0.052
+        self.calibration = FakeCalibration()
 
     def set_pose_deg(self, pose):
         self.state_deg.update(pose)
         self.poses.append(dict(pose))
 
     def set_gripper_opening_m(self, opening):
+        self.gripper_opening_m = opening
         self.gripper_openings.append(opening)
 
     def get_tool_pose(self):
@@ -126,15 +142,39 @@ def test_t2_and_t3_use_the_same_joint_pose():
     assert main.get_joint_pose_deg("t3") == main.get_joint_pose_deg("t2")
 
 
-def test_t2_opens_gripper_and_t3_closes_it_30_percent(monkeypatch):
+def test_t2_opens_gripper_and_t3_closes_it_50_percent(monkeypatch):
     monkeypatch.setattr(main, "POSE_STEPS", 1)
     monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
     controller = FakeController()
 
     main.move_to_named_pose_with_gripper(controller, "t2", closed_fraction=0.0)
-    main.move_to_named_pose_with_gripper(controller, "t3", closed_fraction=0.3)
+    main.move_to_named_pose_with_gripper(controller, "t3", closed_fraction=0.5)
 
-    assert controller.gripper_openings == pytest.approx([0.052, 0.0364])
+    assert controller.gripper_openings == pytest.approx([0.052, 0.026])
+
+
+def test_t3_gripper_remains_50_percent_closed_through_t4(monkeypatch, capsys):
+    monkeypatch.setattr(main, "POSE_STEPS", 1)
+    monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
+    controller = FakeController()
+
+    main.move_to_transition(controller, "t3", closed_fraction=0.5)
+    main.move_to_transition(controller, "t4")
+
+    assert controller.gripper_opening_m == pytest.approx(0.026)
+    assert controller.gripper_openings == pytest.approx([0.026])
+    assert capsys.readouterr().out.count("50.0% closed") == 2
+
+
+def test_s6_display_includes_percentage_opening_and_pwm(capsys):
+    controller = FakeController()
+    controller.gripper_opening_m = 0.026
+
+    main.print_s6_state(controller)
+
+    assert capsys.readouterr().out == (
+        "S6 gripper: 50.0% closed, opening=0.0260 m, PWM=325\n"
+    )
 
 
 def test_print_robot_state_includes_joint_angles_and_tool_xyz(capsys):
@@ -148,3 +188,4 @@ def test_print_robot_state_includes_joint_angles_and_tool_xyz(capsys):
     assert "S2=-2.500 deg" in output
     assert "S5=90.000 deg" in output
     assert "tool0 xyz: 0.214, -0.156, 0.145 m" in output
+    assert "S6 gripper: 0.0% closed, opening=0.0520 m, PWM=250" in output

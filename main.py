@@ -50,7 +50,7 @@ def print_help(teaching: bool = False) -> None:
     print(
         "Keys: 1/q S1, 2/w S2, 3/e S3, 4/r S4, 5/t S5, "
         f"o/p gripper, h home, {pose_keys}, z T0, v T1, g T2 open, "
-        "f T3 30% closed, j T4, x pose, Esc quit"
+        "f T3 50% closed, j T4, x pose, Esc quit"
     )
 
 
@@ -139,15 +139,15 @@ def run_keyboard_loop(
             elif char == "c":
                 move_to_named_pose(controller, "pose_c")
             elif char == "z":
-                move_to_named_pose(controller, "t0")
+                move_to_transition(controller, "t0")
             elif char == "v":
-                move_to_named_pose(controller, "t1")
+                move_to_transition(controller, "t1")
             elif char == "g":
-                move_to_named_pose_with_gripper(controller, "t2", closed_fraction=0.0)
+                move_to_transition(controller, "t2", closed_fraction=0.0)
             elif char == "f":
-                move_to_named_pose_with_gripper(controller, "t3", closed_fraction=0.3)
+                move_to_transition(controller, "t3", closed_fraction=0.5)
             elif char == "j":
-                move_to_named_pose(controller, "t4")
+                move_to_transition(controller, "t4")
             elif char == "x":
                 print_robot_state(controller)
 
@@ -160,6 +160,18 @@ def print_robot_state(controller: RobotController) -> None:
     )
     print(f"joint angles: {angles}")
     print(f"tool0 xyz: {position[0]:.3f}, {position[1]:.3f}, {position[2]:.3f} m")
+    print_s6_state(controller)
+
+
+def print_s6_state(controller: RobotController) -> None:
+    max_opening = float(controller.calibration.gripper["max_opening_m"])
+    opening = float(controller.gripper_opening_m)
+    closed_percent = (1.0 - opening / max_opening) * 100.0
+    pwm = controller.calibration.gripper_opening_to_pwm(opening)
+    print(
+        f"S6 gripper: {closed_percent:.1f}% closed, "
+        f"opening={opening:.4f} m, PWM={pwm}"
+    )
 
 
 def teach_point(controller: RobotController, name: str, points_file: str) -> None:
@@ -233,6 +245,18 @@ def move_to_named_pose_with_gripper(
     move_to_named_pose(controller, name)
     max_opening = controller.calibration.gripper["max_opening_m"]
     controller.set_gripper_opening_m(max_opening * (1.0 - closed_fraction))
+
+
+def move_to_transition(
+    controller: RobotController,
+    name: str,
+    closed_fraction=None,
+) -> None:
+    if closed_fraction is None:
+        move_to_named_pose(controller, name)
+    else:
+        move_to_named_pose_with_gripper(controller, name, closed_fraction)
+    print_s6_state(controller)
 
 
 if __name__ == "__main__":
