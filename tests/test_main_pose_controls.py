@@ -149,9 +149,9 @@ def test_move_to_named_pose_interpolates_to_t5(monkeypatch):
     assert len(controller.poses) == 5
     assert controller.poses[-1] == {
         "s1": 27.941,
-        "s2": 1.0,
-        "s3": 108.726,
-        "s4": -35.0,
+        "s2": -29.0,
+        "s3": 124.726,
+        "s4": 35.0,
         "s5": 88.0,
     }
 
