@@ -373,10 +373,10 @@ The fixed `t5` pose uses S1=`31.941`, S2=`-35`, S3=`132.726`, S4=`-35`, and
 S5=`100` degrees, producing simulation tool coordinates approximately
 `(0.120, 0.075, 0.321)` metres. Press `K`; T5 explicitly sets the gripper to
 100% closed (`0.0000` metres, PWM `400`).
-The fixed `t6` and `t7` poses use S1=`27.941`, S2=`1`, S3=`108.726`, S4=`35`,
-and S5=`88` degrees, producing simulation tool coordinates approximately
-`(0.153, 0.081, 0.172)` metres. Press `L` for T6 with the gripper 84.6% closed
-(`0.0080` metres, PWM `377`), or `M` for T7 with the gripper fully open
+The fixed `t6` and `t7` poses use S1=`35.941`, S2=`39`, S3=`68.726`, S4=`-35`,
+and S5=`100` degrees, producing simulation tool coordinates approximately
+`(0.239, 0.173, 0.278)` metres. Press `L` for T6 with the gripper 76.97% closed
+(`0.0120` metres, PWM `365`), or `M` for T7 with the gripper fully open
 (`0.0520` metres, PWM `250`).
 Press `X` to print the current S1-S5 joint angles in degrees and the current
 tool XYZ coordinates in metres. Every T0-T4 transition and the `X` command also

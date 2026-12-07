@@ -51,7 +51,7 @@ def print_help(teaching: bool = False) -> None:
         "Keys: 1/q S1, 2/w S2, 3/e S3, 4/r S4, 5/t S5, "
         f"o/p gripper, h home, {pose_keys}, z T0, v T1, g T2 open, "
         "f T3 84.6% closed, j T4, k T5 fully closed, "
-        "l T6 84.6% closed, m T7 open, x pose, Esc quit"
+        "l T6 76.97% closed, m T7 open, x pose, Esc quit"
     )
 
 
@@ -152,7 +152,7 @@ def run_keyboard_loop(
             elif char == "k":
                 move_to_transition(controller, "t5", closed_fraction=1.0)
             elif char == "l":
-                move_to_transition(controller, "t6", closed_fraction=0.846)
+                move_to_transition(controller, "t6", closed_fraction=0.7697)
             elif char == "m":
                 move_to_transition(controller, "t7", closed_fraction=0.0)
             elif char == "x":
@@ -175,8 +175,11 @@ def print_s6_state(controller: RobotController) -> None:
     opening = float(controller.gripper_opening_m)
     closed_percent = (1.0 - opening / max_opening) * 100.0
     pwm = controller.calibration.gripper_opening_to_pwm(opening)
+    closed_percent_text = f"{closed_percent:.2f}".rstrip("0")
+    if closed_percent_text.endswith("."):
+        closed_percent_text += "0"
     print(
-        f"S6 gripper: {closed_percent:.1f}% closed, "
+        f"S6 gripper: {closed_percent_text}% closed, "
         f"opening={opening:.4f} m, PWM={pwm}"
     )
 
