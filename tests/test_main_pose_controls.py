@@ -112,11 +112,11 @@ def test_move_to_named_pose_interpolates_to_t2(monkeypatch):
 
     assert len(controller.poses) == 5
     assert controller.poses[-1] == {
-        "s1": -34.066,
-        "s2": 52.234,
-        "s3": 76.0,
+        "s1": -36.066,
+        "s2": 44.234,
+        "s3": 76.873,
         "s4": -35.0,
-        "s5": 90.0,
+        "s5": 96.0,
     }
 
 
@@ -142,38 +142,38 @@ def test_t2_and_t3_use_the_same_joint_pose():
     assert main.get_joint_pose_deg("t3") == main.get_joint_pose_deg("t2")
 
 
-def test_t2_opens_gripper_and_t3_closes_it_50_percent(monkeypatch):
+def test_t2_opens_gripper_and_t3_closes_it_84_6_percent(monkeypatch):
     monkeypatch.setattr(main, "POSE_STEPS", 1)
     monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
     controller = FakeController()
 
     main.move_to_named_pose_with_gripper(controller, "t2", closed_fraction=0.0)
-    main.move_to_named_pose_with_gripper(controller, "t3", closed_fraction=0.5)
+    main.move_to_named_pose_with_gripper(controller, "t3", closed_fraction=0.846)
 
-    assert controller.gripper_openings == pytest.approx([0.052, 0.026])
+    assert controller.gripper_openings == pytest.approx([0.052, 0.008008])
 
 
-def test_t3_gripper_remains_50_percent_closed_through_t4(monkeypatch, capsys):
+def test_t3_gripper_remains_84_6_percent_closed_through_t4(monkeypatch, capsys):
     monkeypatch.setattr(main, "POSE_STEPS", 1)
     monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
     controller = FakeController()
 
-    main.move_to_transition(controller, "t3", closed_fraction=0.5)
+    main.move_to_transition(controller, "t3", closed_fraction=0.846)
     main.move_to_transition(controller, "t4")
 
-    assert controller.gripper_opening_m == pytest.approx(0.026)
-    assert controller.gripper_openings == pytest.approx([0.026])
-    assert capsys.readouterr().out.count("50.0% closed") == 2
+    assert controller.gripper_opening_m == pytest.approx(0.008008)
+    assert controller.gripper_openings == pytest.approx([0.008008])
+    assert capsys.readouterr().out.count("84.6% closed") == 2
 
 
 def test_s6_display_includes_percentage_opening_and_pwm(capsys):
     controller = FakeController()
-    controller.gripper_opening_m = 0.026
+    controller.gripper_opening_m = 0.008008
 
     main.print_s6_state(controller)
 
     assert capsys.readouterr().out == (
-        "S6 gripper: 50.0% closed, opening=0.0260 m, PWM=325\n"
+        "S6 gripper: 84.6% closed, opening=0.0080 m, PWM=377\n"
     )
 
 

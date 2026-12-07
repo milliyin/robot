@@ -362,11 +362,11 @@ The fixed `t1` pose is available from normal or teaching mode with the `V` key.
 It uses the joint solution calculated from simulation coordinates
 `(0.210, -0.142, 0.135)` metres, keeps S4 at `0` degrees, and sets the S5
 wrist roll to exactly `90` degrees. S5 wrist roll does not change tool XYZ.
-The fixed `t2` pose targets simulation tool coordinates
-approximately `(0.250, -0.169, 0.182)` metres with S4 at `-35` degrees and S5
-at `90` degrees. Press `G` for T2 with a fully open gripper, or `F` for T3 at
-the same joint pose with the gripper 50% closed. T4 leaves the gripper unchanged,
-so it remains 50% closed until a future T5 changes it.
+The fixed `t2` and `t3` poses target simulation tool coordinates approximately
+`(0.241, -0.176, 0.221)` metres with S4 at `-35` degrees and S5 at `96` degrees.
+Press `G` for T2 with a fully open gripper, or `F` for T3 at the same joint pose
+with the gripper 84.6% closed (`0.0080` metres, PWM `377`). T4 leaves the gripper
+unchanged, so it remains 84.6% closed until a future T5 changes it.
 The fixed `t4` pose copies T0's XYZ and S1-S4 values but sets S5 wrist roll to
 `100` degrees; press `J`.
 Press `X` to print the current S1-S5 joint angles in degrees and the current
