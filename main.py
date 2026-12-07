@@ -50,7 +50,7 @@ def print_help(teaching: bool = False) -> None:
     print(
         "Keys: 1/q S1, 2/w S2, 3/e S3, 4/r S4, 5/t S5, "
         f"o/p gripper, h home, {pose_keys}, z T0, v T1, g T2 open, "
-        "f T3 30% closed, x pose, Esc quit"
+        "f T3 30% closed, j T4, x pose, Esc quit"
     )
 
 
@@ -146,6 +146,8 @@ def run_keyboard_loop(
                 move_to_named_pose_with_gripper(controller, "t2", closed_fraction=0.0)
             elif char == "f":
                 move_to_named_pose_with_gripper(controller, "t3", closed_fraction=0.3)
+            elif char == "j":
+                move_to_named_pose(controller, "t4")
             elif char == "x":
                 print_robot_state(controller)
 

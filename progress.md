@@ -366,6 +366,8 @@ The fixed `t2` pose targets simulation tool coordinates
 approximately `(0.250, -0.169, 0.182)` metres with S4 at `-35` degrees and S5
 at `90` degrees. Press `G` for T2 with a fully open gripper, or `F` for T3 at
 the same joint pose with the gripper 30% closed.
+The fixed `t4` pose copies T0's XYZ and S1-S4 values but sets S5 wrist roll to
+`100` degrees; press `J`.
 Press `X` to print the current S1-S5 joint angles in degrees and the current
 tool XYZ coordinates in metres.
 

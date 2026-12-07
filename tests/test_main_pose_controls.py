@@ -104,6 +104,24 @@ def test_move_to_named_pose_interpolates_to_t2(monkeypatch):
     }
 
 
+def test_move_to_named_pose_interpolates_to_t4(monkeypatch):
+    monkeypatch.setattr(main, "POSE_STEPS", 5)
+    monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
+
+    controller = FakeController()
+
+    main.move_to_named_pose(controller, "t4")
+
+    assert len(controller.poses) == 5
+    assert controller.poses[-1] == {
+        "s1": 1.941486,
+        "s2": -57.0,
+        "s3": 132.725653,
+        "s4": 7.994506,
+        "s5": 100.0,
+    }
+
+
 def test_t2_and_t3_use_the_same_joint_pose():
     assert main.get_joint_pose_deg("t3") == main.get_joint_pose_deg("t2")
 
