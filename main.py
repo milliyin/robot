@@ -49,7 +49,7 @@ def print_help(teaching: bool = False) -> None:
         pose_keys = "a Pose A, b Pose B, c Pose C"
     print(
         "Keys: 1/q S1, 2/w S2, 3/e S3, 4/r S4, 5/t S5, "
-        f"o/p gripper, h home, {pose_keys}, z T0, v T1, d T2 open, "
+        f"o/p gripper, h home, {pose_keys}, z T0, v T1, g T2 open, "
         "f T3 30% closed, x pose, Esc quit"
     )
 
@@ -142,7 +142,7 @@ def run_keyboard_loop(
                 move_to_named_pose(controller, "t0")
             elif char == "v":
                 move_to_named_pose(controller, "t1")
-            elif char == "d":
+            elif char == "g":
                 move_to_named_pose_with_gripper(controller, "t2", closed_fraction=0.0)
             elif char == "f":
                 move_to_named_pose_with_gripper(controller, "t3", closed_fraction=0.3)
