@@ -369,10 +369,10 @@ with the gripper 84.6% closed (`0.0080` metres, PWM `377`). T4 leaves the grippe
 unchanged, so it remains 84.6% closed until a future T5 changes it.
 The fixed `t4` pose copies T0's XYZ and S1-S4 values but sets S5 wrist roll to
 `100` degrees; press `J`.
-The fixed `t5` pose uses S1=`27.941`, S2=`-29`, S3=`124.726`, S4=`35`, and
-S5=`88` degrees, producing simulation tool coordinates approximately
-`(0.1215, 0.0644, 0.2020)` metres. Press `K`; T5 explicitly sets the gripper to
-84.6% closed (`0.0080` metres, PWM `377`).
+The fixed `t5` pose uses S1=`31.941`, S2=`-35`, S3=`132.726`, S4=`-35`, and
+S5=`100` degrees, producing simulation tool coordinates approximately
+`(0.120, 0.075, 0.321)` metres. Press `K`; T5 explicitly sets the gripper to
+100% closed (`0.0000` metres, PWM `400`).
 The fixed `t6` and `t7` poses use S1=`27.941`, S2=`1`, S3=`108.726`, S4=`35`,
 and S5=`88` degrees, producing simulation tool coordinates approximately
 `(0.153, 0.081, 0.172)` metres. Press `L` for T6 with the gripper 84.6% closed
