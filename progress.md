@@ -363,10 +363,9 @@ It uses the joint solution calculated from simulation coordinates
 `(0.210, -0.142, 0.135)` metres, keeps S4 at `0` degrees, and sets the S5
 wrist roll to exactly `90` degrees. S5 wrist roll does not change tool XYZ.
 The fixed `t2` pose targets simulation tool coordinates
-approximately `(0.241, -0.151, 0.171)` metres with S4 at `-35` degrees, S5 at
-`90` degrees, and a fully open gripper; press `G`. The fixed `t3` pose remains at
-`(0.233, -0.183, 0.168)` metres with S5 at `90` degrees and the gripper 30%
-closed; press `F`.
+approximately `(0.250, -0.169, 0.182)` metres with S4 at `-35` degrees and S5
+at `90` degrees. Press `G` for T2 with a fully open gripper, or `F` for T3 at
+the same joint pose with the gripper 30% closed.
 Press `X` to print the current S1-S5 joint angles in degrees and the current
 tool XYZ coordinates in metres.
 
