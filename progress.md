@@ -373,9 +373,9 @@ The fixed `t5` pose uses S1=`31.941`, S2=`-35`, S3=`132.726`, S4=`-35`, and
 S5=`100` degrees, producing simulation tool coordinates approximately
 `(0.120, 0.075, 0.321)` metres. Press `K`; T5 explicitly sets the gripper to
 100% closed (`0.0000` metres, PWM `400`).
-The fixed `t5.5` safe-lift pose uses S1=`35.941`, S2=`33`, S3=`68.726`,
+The fixed `t5.5` safe-lift pose uses S1=`31.141`, S2=`17`, S3=`86.72`,
 S4=`-35`, and S5=`100` degrees, producing simulation coordinates approximately
-`(0.229, 0.166, 0.309)` metres. Press `N`; the gripper remains 100% closed at
+`(0.216, 0.131, 0.316)` metres. Press `N`; the gripper remains 100% closed at
 PWM `400` so the bottle clears the ground before moving toward T6.
 The fixed `t6` and `t7` poses use S1=`35.941`, S2=`39`, S3=`68.726`, S4=`-35`,
 and S5=`100` degrees, producing simulation tool coordinates approximately
