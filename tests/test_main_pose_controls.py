@@ -156,6 +156,24 @@ def test_move_to_named_pose_interpolates_to_t5(monkeypatch):
     }
 
 
+def test_move_to_named_pose_interpolates_to_t5_5(monkeypatch):
+    monkeypatch.setattr(main, "POSE_STEPS", 5)
+    monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
+
+    controller = FakeController()
+
+    main.move_to_named_pose(controller, "t5_5")
+
+    assert len(controller.poses) == 5
+    assert controller.poses[-1] == {
+        "s1": 31.941,
+        "s2": -28.405646,
+        "s3": 114.478129,
+        "s4": -35.0,
+        "s5": 100.0,
+    }
+
+
 def test_move_to_named_pose_interpolates_to_t6(monkeypatch):
     monkeypatch.setattr(main, "POSE_STEPS", 5)
     monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
@@ -218,6 +236,19 @@ def test_t5_explicitly_sets_gripper_to_100_percent_closed(monkeypatch, capsys):
     output = capsys.readouterr().out
     assert "100.0% closed" in output
     assert "opening=0.0000 m" in output
+    assert "PWM=400" in output
+
+
+def test_t5_5_keeps_gripper_fully_closed(monkeypatch, capsys):
+    monkeypatch.setattr(main, "POSE_STEPS", 1)
+    monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
+    controller = FakeController()
+
+    main.move_to_transition(controller, "t5_5", closed_fraction=1.0)
+
+    assert controller.gripper_opening_m == pytest.approx(0.0)
+    output = capsys.readouterr().out
+    assert "100.0% closed" in output
     assert "PWM=400" in output
 
 
