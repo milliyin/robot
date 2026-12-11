@@ -181,24 +181,6 @@ def test_move_to_named_pose_interpolates_to_t5(monkeypatch):
     }
 
 
-def test_move_to_named_pose_interpolates_to_t5_4(monkeypatch):
-    monkeypatch.setattr(main, "POSE_STEPS", 5)
-    monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
-
-    controller = FakeController()
-
-    main.move_to_named_pose(controller, "t5_4")
-
-    assert len(controller.poses) == 5
-    assert controller.poses[-1] == {
-        "s1": 41.941,
-        "s2": -57.0,
-        "s3": 126.726,
-        "s4": -28.0,
-        "s5": 100.0,
-    }
-
-
 def test_move_to_named_pose_interpolates_to_t6(monkeypatch):
     monkeypatch.setattr(main, "POSE_STEPS", 5)
     monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
@@ -249,6 +231,19 @@ def test_t3_gripper_remains_84_6_percent_closed_through_t4(monkeypatch, capsys):
     assert capsys.readouterr().out.count("84.6% closed") == 2
 
 
+def test_t0_transition_always_fully_opens_gripper(monkeypatch, capsys):
+    monkeypatch.setattr(main, "POSE_STEPS", 1)
+    monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
+    controller = FakeController()
+    controller.gripper_opening_m = 0.0
+
+    main.move_to_transition(controller, "t0")
+
+    assert controller.gripper_opening_m == pytest.approx(0.052)
+    assert controller.gripper_openings == pytest.approx([0.052])
+    assert "0.0% closed" in capsys.readouterr().out
+
+
 def test_t5_explicitly_sets_gripper_to_100_percent_closed(monkeypatch, capsys):
     monkeypatch.setattr(main, "POSE_STEPS", 1)
     monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
@@ -264,19 +259,6 @@ def test_t5_explicitly_sets_gripper_to_100_percent_closed(monkeypatch, capsys):
     assert "PWM=400" in output
 
 
-def test_t5_4_keeps_gripper_fully_closed(monkeypatch, capsys):
-    monkeypatch.setattr(main, "POSE_STEPS", 1)
-    monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
-    controller = FakeController()
-
-    main.move_to_transition(controller, "t5_4", closed_fraction=1.0)
-
-    assert controller.gripper_opening_m == pytest.approx(0.0)
-    output = capsys.readouterr().out
-    assert "100.0% closed" in output
-    assert "PWM=400" in output
-
-
 def test_t6_fully_closes_gripper_and_t7_fully_opens(monkeypatch, capsys):
     monkeypatch.setattr(main, "POSE_STEPS", 1)
     monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
@@ -289,6 +271,43 @@ def test_t6_fully_closes_gripper_and_t7_fully_opens(monkeypatch, capsys):
     output = capsys.readouterr().out
     assert "100.0% closed, opening=0.0000 m, PWM=400" in output
     assert "0.0% closed, opening=0.0520 m, PWM=250" in output
+
+
+def test_pickup_sequence_runs_t0_through_t4_with_expected_gripper_states(monkeypatch):
+    calls = []
+    monkeypatch.setattr(
+        main,
+        "move_to_transition",
+        lambda controller, name, closed_fraction=None: calls.append((name, closed_fraction)),
+    )
+
+    main.run_pickup_sequence(FakeController())
+
+    assert calls == [
+        ("t0", 0.0),
+        ("t1", None),
+        ("t2", 0.0),
+        ("t3", 0.846),
+        ("t4", None),
+    ]
+
+
+def test_drop_sequence_runs_t5_through_t0_and_finishes_fully_open(monkeypatch):
+    calls = []
+    monkeypatch.setattr(
+        main,
+        "move_to_transition",
+        lambda controller, name, closed_fraction=None: calls.append((name, closed_fraction)),
+    )
+
+    main.run_drop_sequence(FakeController())
+
+    assert calls == [
+        ("t5", 1.0),
+        ("t6", 1.0),
+        ("t7", 0.0),
+        ("t0", 0.0),
+    ]
 
 
 def test_s6_display_includes_percentage_opening_and_pwm(capsys):

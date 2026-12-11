@@ -65,7 +65,8 @@ def print_help(teaching: bool = False) -> None:
         "Keys: 1/q S1, 2/w S2, 3/e S3, 4/r S4, 5/t S5, "
         f"o/p gripper, h home, {pose_keys}, z T0, v T1, g T2 open, "
         "f T3 84.6% closed, j T4, k T5 fully closed, "
-        "u T5.4, l T6 fully closed, m T7 open, x pose, Esc quit"
+        "l T6 fully closed, m T7 open, y pickup sequence, u drop sequence, "
+        "x pose, Esc quit"
     )
 
 
@@ -156,7 +157,7 @@ def run_keyboard_loop(
             elif char == "c":
                 move_to_named_pose(controller, "pose_c")
             elif char == "z":
-                move_to_transition(controller, "t0")
+                move_to_transition(controller, "t0", closed_fraction=0.0)
             elif char == "v":
                 move_to_transition(controller, "t1")
             elif char == "g":
@@ -167,12 +168,14 @@ def run_keyboard_loop(
                 move_to_transition(controller, "t4")
             elif char == "k":
                 move_to_transition(controller, "t5", closed_fraction=1.0)
-            elif char == "u":
-                move_to_transition(controller, "t5_4", closed_fraction=1.0)
             elif char == "l":
                 move_to_transition(controller, "t6", closed_fraction=1.0)
             elif char == "m":
                 move_to_transition(controller, "t7", closed_fraction=0.0)
+            elif char == "y":
+                run_pickup_sequence(controller)
+            elif char == "u":
+                run_drop_sequence(controller)
             elif char == "x":
                 print_robot_state(controller)
 
@@ -288,11 +291,32 @@ def move_to_transition(
     name: str,
     closed_fraction=None,
 ) -> None:
+    if name.strip().lower() == "t0":
+        closed_fraction = 0.0
     if closed_fraction is None:
         move_to_named_pose(controller, name)
     else:
         move_to_named_pose_with_gripper(controller, name, closed_fraction)
     print_s6_state(controller)
+
+
+def run_pickup_sequence(controller: RobotController) -> None:
+    print("Starting pickup sequence: T0 -> T1 -> T2 -> T3 -> T4")
+    move_to_transition(controller, "t0", closed_fraction=0.0)
+    move_to_transition(controller, "t1")
+    move_to_transition(controller, "t2", closed_fraction=0.0)
+    move_to_transition(controller, "t3", closed_fraction=0.846)
+    move_to_transition(controller, "t4")
+    print("Pickup sequence complete")
+
+
+def run_drop_sequence(controller: RobotController) -> None:
+    print("Starting drop sequence: T5 -> T6 -> T7 -> T0")
+    move_to_transition(controller, "t5", closed_fraction=1.0)
+    move_to_transition(controller, "t6", closed_fraction=1.0)
+    move_to_transition(controller, "t7", closed_fraction=0.0)
+    move_to_transition(controller, "t0", closed_fraction=0.0)
+    print("Drop sequence complete")
 
 
 if __name__ == "__main__":
