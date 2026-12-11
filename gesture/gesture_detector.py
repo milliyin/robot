@@ -151,9 +151,9 @@ def mediapipe_worker():
 
     hands = mp_hands.Hands(
         static_image_mode=False,
-        max_num_hands=2,
-        min_detection_confidence=0.6,
-        min_tracking_confidence=0.5,
+        max_num_hands=1,
+        min_detection_confidence=0.8,
+        min_tracking_confidence=0.7,
     )
     last_process_time = 0.0
 

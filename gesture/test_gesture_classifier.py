@@ -8,11 +8,18 @@ FINGER_JOINTS = ((8, 6), (12, 10), (16, 14), (20, 18))
 
 
 def make_hand(extended_count):
-    points = [(0.0, 0.0, 0.0) for _ in range(21)]
+    points = [(0.5, 0.65, 0.0) for _ in range(21)]
+    points[0] = (0.5, 0.85, 0.0)
+    points[1] = (0.43, 0.75, 0.0)
+    points[2] = (0.36, 0.68, 0.0)
+    points[3] = (0.29, 0.62, 0.0)
+    points[4] = (0.22, 0.57, 0.0)
+    finger_x_values = (0.38, 0.46, 0.54, 0.62)
     for finger_number, (tip_index, pip_index) in enumerate(FINGER_JOINTS):
-        points[pip_index] = (0.0, 1.0, 0.0)
-        tip_distance = 2.0 if finger_number < extended_count else 0.5
-        points[tip_index] = (0.0, tip_distance, 0.0)
+        x = finger_x_values[finger_number]
+        points[pip_index] = (x, 0.55, 0.0)
+        tip_y = 0.25 if finger_number < extended_count else 0.68
+        points[tip_index] = (x, tip_y, 0.0)
     return points
 
 
@@ -26,6 +33,18 @@ class GestureClassifierTest(unittest.TestCase):
     def test_rejects_invalid_landmark_count(self):
         with self.assertRaisesRegex(ValueError, "21 hand landmarks"):
             classify_gesture([])
+
+    def test_invalid_landmarks_cannot_declare_an_operation(self):
+        invalid_hands = [
+            [(0.5, 0.5, 0.0) for _ in range(21)],
+            [(1.5, 0.5, 0.0) for _ in range(21)],
+            [(float("nan"), 0.5, 0.0) for _ in range(21)],
+            [(0.5, 0.5) for _ in range(21)],
+        ]
+
+        for points in invalid_hands:
+            with self.subTest(points=points[0]):
+                self.assertEqual(classify_gesture(points), "Unknown")
 
 
 class DetectionCycleTest(unittest.TestCase):

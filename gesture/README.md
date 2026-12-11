@@ -11,6 +11,11 @@ It recognizes two static gestures:
 Other hand poses are shown as **Unknown**. The thumb is not used for classification,
 which keeps detection consistent for either hand and different palm orientations.
 
+MediaPipe uses a minimum hand-detection confidence of `0.8`, tracks one hand,
+and requires all 21 landmarks to be finite, inside the image, and spread across
+a plausible hand-sized region before Open Palm or Fist can be declared. Invalid
+landmark sets are classified as Unknown and cannot operate the robot.
+
 When the camera starts, a visible 10-second countdown runs with detection disabled.
 The first Open Palm or Fist is then displayed and latched. Detection pauses for
 another visible 10-second countdown before the next gesture can be accepted.
