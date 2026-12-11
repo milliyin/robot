@@ -48,6 +48,13 @@ def test_named_joint_poses_are_available_for_home_pose_a_and_pose_b():
         "s4": -35.0,
         "s5": 100.0,
     }
+    assert JOINT_POSES_DEG["t5_4"] == {
+        "s1": 41.941,
+        "s2": -57.0,
+        "s3": 126.726,
+        "s4": -28.0,
+        "s5": 100.0,
+    }
     assert JOINT_POSES_DEG["t5_5"] == {
         "s1": 31.941,
         "s2": 1.0,

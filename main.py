@@ -51,7 +51,7 @@ def print_help(teaching: bool = False) -> None:
         "Keys: 1/q S1, 2/w S2, 3/e S3, 4/r S4, 5/t S5, "
         f"o/p gripper, h home, {pose_keys}, z T0, v T1, g T2 open, "
         "f T3 84.6% closed, j T4, k T5 fully closed, "
-        "n T5.5 lifted, l T6 76.97% closed, m T7 open, x pose, Esc quit"
+        "u T5.4, n T5.5 lifted, l T6 76.97% closed, m T7 open, x pose, Esc quit"
     )
 
 
@@ -151,6 +151,8 @@ def run_keyboard_loop(
                 move_to_transition(controller, "t4")
             elif char == "k":
                 move_to_transition(controller, "t5", closed_fraction=1.0)
+            elif char == "u":
+                move_to_transition(controller, "t5_4", closed_fraction=1.0)
             elif char == "n":
                 move_to_transition(controller, "t5_5", closed_fraction=1.0)
             elif char == "l":

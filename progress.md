@@ -373,6 +373,10 @@ The fixed `t5` pose uses S1=`31.941`, S2=`-35`, S3=`132.726`, S4=`-35`, and
 S5=`100` degrees, producing simulation tool coordinates approximately
 `(0.120, 0.075, 0.321)` metres. Press `K`; T5 explicitly sets the gripper to
 100% closed (`0.0000` metres, PWM `400`).
+The fixed `t5.4` pose uses S1=`41.941`, S2=`-57`, S3=`126.726`, S4=`-28`,
+and S5=`100` degrees, producing simulation coordinates approximately
+`(0.057, 0.051, 0.374)` metres. Press `U`; the gripper remains 100% closed at
+PWM `400`.
 The fixed `t5.5` safe-lift pose uses S1=`31.941`, S2=`1`, S3=`88.626`,
 S4=`-35`, and S5=`100` degrees, producing simulation coordinates approximately
 `(0.176, 0.110, 0.373)` metres. Press `N`; the gripper remains 100% closed at
