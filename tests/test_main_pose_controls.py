@@ -199,24 +199,6 @@ def test_move_to_named_pose_interpolates_to_t5_4(monkeypatch):
     }
 
 
-def test_move_to_named_pose_interpolates_to_t5_5(monkeypatch):
-    monkeypatch.setattr(main, "POSE_STEPS", 5)
-    monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
-
-    controller = FakeController()
-
-    main.move_to_named_pose(controller, "t5_5")
-
-    assert len(controller.poses) == 5
-    assert controller.poses[-1] == {
-        "s1": 31.941,
-        "s2": 1.0,
-        "s3": 88.626,
-        "s4": -35.0,
-        "s5": 100.0,
-    }
-
-
 def test_move_to_named_pose_interpolates_to_t6(monkeypatch):
     monkeypatch.setattr(main, "POSE_STEPS", 5)
     monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
@@ -227,11 +209,11 @@ def test_move_to_named_pose_interpolates_to_t6(monkeypatch):
 
     assert len(controller.poses) == 5
     assert controller.poses[-1] == {
-        "s1": 35.941,
-        "s2": 39.0,
-        "s3": 68.726,
-        "s4": -35.0,
-        "s5": 100.0,
+        "s1": 41.941,
+        "s2": -1.0,
+        "s3": 126.726,
+        "s4": -28.0,
+        "s5": 104.0,
     }
 
 
@@ -295,30 +277,17 @@ def test_t5_4_keeps_gripper_fully_closed(monkeypatch, capsys):
     assert "PWM=400" in output
 
 
-def test_t5_5_keeps_gripper_fully_closed(monkeypatch, capsys):
+def test_t6_fully_closes_gripper_and_t7_fully_opens(monkeypatch, capsys):
     monkeypatch.setattr(main, "POSE_STEPS", 1)
     monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
     controller = FakeController()
 
-    main.move_to_transition(controller, "t5_5", closed_fraction=1.0)
-
-    assert controller.gripper_opening_m == pytest.approx(0.0)
-    output = capsys.readouterr().out
-    assert "100.0% closed" in output
-    assert "PWM=400" in output
-
-
-def test_t6_closes_gripper_76_97_percent_and_t7_fully_opens(monkeypatch, capsys):
-    monkeypatch.setattr(main, "POSE_STEPS", 1)
-    monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
-    controller = FakeController()
-
-    main.move_to_transition(controller, "t6", closed_fraction=0.7697)
+    main.move_to_transition(controller, "t6", closed_fraction=1.0)
     main.move_to_transition(controller, "t7", closed_fraction=0.0)
 
-    assert controller.gripper_openings == pytest.approx([0.0119756, 0.052])
+    assert controller.gripper_openings == pytest.approx([0.0, 0.052])
     output = capsys.readouterr().out
-    assert "76.97% closed, opening=0.0120 m, PWM=365" in output
+    assert "100.0% closed, opening=0.0000 m, PWM=400" in output
     assert "0.0% closed, opening=0.0520 m, PWM=250" in output
 
 
