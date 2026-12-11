@@ -1,0 +1,59 @@
+# Two-Gesture Camera Detector
+
+This detector follows the existing `camera_preview.py` design: the Jetson CSI camera
+runs through GStreamer while MediaPipe hand tracking runs in a worker thread.
+
+It recognizes two static gestures:
+
+- **Open Palm**: all four non-thumb fingers extended
+- **Fist**: all four non-thumb fingers folded
+
+Other hand poses are shown as **Unknown**. The thumb is not used for classification,
+which keeps detection consistent for either hand and different palm orientations.
+
+When the camera starts, a visible 30-second countdown runs with detection disabled.
+The first Open Palm or Fist is then displayed and latched. Detection pauses for
+another visible 30-second countdown before the next gesture can be accepted.
+
+## Test on a PC
+
+The code is compatible with Python 3.6.9 syntax. The current MediaPipe 1.x package
+does not expose the `solutions.hands` API used by the Jetson code. On the PC,
+install the tested compatible versions:
+
+```powershell
+python -m pip uninstall -y mediapipe opencv-python opencv-contrib-python
+python -m pip install -r gesture\requirements-pc.txt
+```
+
+Then run:
+
+```powershell
+python gesture\gesture_detector.py --camera webcam
+```
+
+If the PC has multiple cameras, select one with `--camera-index 1`.
+
+The classifier can be tested without a camera or MediaPipe:
+
+```powershell
+python gesture\test_gesture_classifier.py
+```
+
+## Run on the Jetson
+
+Copy the complete `gesture` folder to the Jetson and use its existing camera
+environment:
+
+```powershell
+python3 gesture/gesture_detector.py --camera csi
+```
+
+Run this command **on the Jetson terminal**, not in Windows PowerShell. Windows
+uses `python`; the Jetson uses `python3`.
+
+`--camera auto` is the default. It selects a webcam on Windows and CSI on Linux.
+Use the explicit option above if the Linux computer uses a USB webcam instead.
+
+Press `Q` or `Esc` to stop. If the Jetson CSI camera is busy, stop the other
+camera program first.
