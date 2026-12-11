@@ -12,6 +12,50 @@ def test_named_joint_poses_are_available_for_home_pose_a_and_pose_b():
         "s4": 86.573269,
         "s5": 0.0,
     }
+    assert JOINT_POSES_DEG["t0"] == {
+        "s1": 1.941486,
+        "s2": -57.0,
+        "s3": 132.725653,
+        "s4": 7.994506,
+        "s5": 0.0,
+    }
+    assert JOINT_POSES_DEG["t1"] == {
+        "s1": -34.066183,
+        "s2": 38.234047,
+        "s3": 90.873353,
+        "s4": 0.0,
+        "s5": 90.0,
+    }
+    assert JOINT_POSES_DEG["t2"] == {
+        "s1": -36.066,
+        "s2": 44.234,
+        "s3": 76.873,
+        "s4": -35.0,
+        "s5": 96.0,
+    }
+    assert JOINT_POSES_DEG["t3"] == JOINT_POSES_DEG["t2"]
+    assert JOINT_POSES_DEG["t4"] == {
+        "s1": 1.941486,
+        "s2": -57.0,
+        "s3": 132.725653,
+        "s4": 7.994506,
+        "s5": 100.0,
+    }
+    assert JOINT_POSES_DEG["t5"] == {
+        "s1": 31.941,
+        "s2": -35.0,
+        "s3": 132.726,
+        "s4": -35.0,
+        "s5": 100.0,
+    }
+    assert JOINT_POSES_DEG["t6"] == {
+        "s1": 41.941,
+        "s2": -1.0,
+        "s3": 126.726,
+        "s4": -28.0,
+        "s5": 104.0,
+    }
+    assert JOINT_POSES_DEG["t7"] == JOINT_POSES_DEG["t6"]
 
 
 def test_measurements_store_raw_sim_and_real_xyz_in_cm():

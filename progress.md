@@ -348,6 +348,57 @@ Not implemented yet:
 - Trajectory planner for larger smooth hardware moves.
 - Better GUI sliders for the new calibrated controller.
 
+### Teaching Fixed Points
+
+Run `python main.py --teach-points`, move the simulated arm with the normal joint
+keys, and press `A`, `B`, or `C` to save that point. Each entry in
+`config/taught_points.json` records both the tool XYZ coordinates in metres and
+the joint angles needed to reproduce the pose. Saving a point again replaces
+only that point.
+
+The fixed `t0` pose targets simulation tool coordinates `(0.118, 0.004, 0.288)`
+metres and is available from normal or teaching mode with the `Z` key.
+The fixed `t1` pose is available from normal or teaching mode with the `V` key.
+It uses the joint solution calculated from simulation coordinates
+`(0.210, -0.142, 0.135)` metres, keeps S4 at `0` degrees, and sets the S5
+wrist roll to exactly `90` degrees. S5 wrist roll does not change tool XYZ.
+The fixed `t2` and `t3` poses target simulation tool coordinates approximately
+`(0.241, -0.176, 0.221)` metres with S4 at `-35` degrees and S5 at `96` degrees.
+Press `G` for T2 with a fully open gripper, or `F` for T3 at the same joint pose
+with the gripper 84.6% closed (`0.0080` metres, PWM `377`). T4 leaves the gripper
+unchanged, so it remains 84.6% closed until a future T5 changes it.
+The fixed `t4` pose copies T0's XYZ and S1-S4 values but sets S5 wrist roll to
+`100` degrees; press `J`.
+The fixed `t5` pose uses S1=`31.941`, S2=`-35`, S3=`132.726`, S4=`-35`, and
+S5=`100` degrees, producing simulation tool coordinates approximately
+`(0.120, 0.075, 0.321)` metres. Press `K`; T5 explicitly sets the gripper to
+100% closed (`0.0000` metres, PWM `400`).
+The fixed `t6` and `t7` poses use S1=`41.941`, S2=`-1`, S3=`126.726`, S4=`-28`,
+and S5=`104` degrees, producing simulation tool coordinates approximately
+`(0.151, 0.136, 0.225)` metres. Press `L` for T6 with the gripper 100% closed
+(`0.0000` metres, PWM `400`), or `M` for T7 with the gripper fully open
+(`0.0520` metres, PWM `250`).
+Press `X` to print the current S1-S5 joint angles in degrees and the current
+tool XYZ coordinates in metres. Every T0-T4 transition and the `X` command also
+print S6 closure percentage, opening in metres, and PWM.
+
+Named-pose movements use smooth ease-in/ease-out interpolation and take 3
+seconds by default. Set a slower or faster positive duration with
+`--pose-duration`, for example:
+
+```bash
+python3 main.py --jetson-pca9685 --pose-duration 5
+```
+
+T0 always sets the gripper fully open. Press `Y` to run the complete pickup
+sequence `T0 -> T1 -> T2 -> T3 -> T4`. Press `U` to run the complete drop
+sequence `T5 -> T6 -> T7 -> T0`; it finishes at T0 with the gripper fully open.
+
+Run `python3 main.py --gesture-control --gesture-camera csi` for integrated
+camera control. Open Palm runs pickup, Fist runs drop, and Unknown does nothing.
+Detection pauses during robot movement and resumes after a 10-second cooldown
+that starts when the sequence finishes.
+
 ## Notes For Main Agent
 
 - This folder is not a Git repository.
