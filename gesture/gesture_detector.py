@@ -8,14 +8,8 @@ import cv2
 import mediapipe as mp
 import numpy as np
 
-if __package__:
-    from .gesture_classifier import classify_gesture
-    from .detection_cycle import DetectionCycle
-    from .roi import ROI_SIZE, centered_roi_bounds
-else:
-    from gesture_classifier import classify_gesture
-    from detection_cycle import DetectionCycle
-    from roi import ROI_SIZE, centered_roi_bounds
+from gesture_classifier import classify_gesture
+from detection_cycle import DetectionCycle
 
 
 CAPTURE_WIDTH = 1280
@@ -24,8 +18,8 @@ DISPLAY_WIDTH = 640
 DISPLAY_HEIGHT = 480
 CAMERA_FPS = 30
 SENSOR_ID = 0
-MP_WIDTH = ROI_SIZE
-MP_HEIGHT = ROI_SIZE
+MP_WIDTH = 320
+MP_HEIGHT = 240
 MP_INTERVAL = 0.08
 
 if not hasattr(mp, "solutions"):
@@ -131,12 +125,6 @@ def parse_args():
         default=0,
         help="OpenCV webcam index (default: 0)",
     )
-    parser.add_argument(
-        "--delay-seconds",
-        type=float,
-        default=10.0,
-        help="Seconds before the first and each subsequent detection (default: 10)",
-    )
     return parser.parse_args()
 
 
@@ -153,9 +141,9 @@ def mediapipe_worker():
 
     hands = mp_hands.Hands(
         static_image_mode=False,
-        max_num_hands=1,
-        min_detection_confidence=0.8,
-        min_tracking_confidence=0.7,
+        max_num_hands=2,
+        min_detection_confidence=0.6,
+        min_tracking_confidence=0.5,
     )
     last_process_time = 0.0
 
@@ -221,22 +209,18 @@ def draw_centered_text(frame, text, y, scale, color):
     cv2.putText(frame, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, scale, color, 2)
 
 
-def run_detector(camera_type="auto", camera_index=0, delay_seconds=10.0, on_gesture=None):
+def main():
     global running, frame_for_mp, latest_hands
 
-    if delay_seconds <= 0.0:
-        raise ValueError("delay_seconds must be greater than zero")
-    running = True
-    frame_for_mp = None
-    latest_hands = []
     camera = None
     worker = None
     try:
+        args = parse_args()
         worker = threading.Thread(target=mediapipe_worker, daemon=True)
         worker.start()
-        camera = open_camera(camera_type, camera_index)
-        cycle = DetectionCycle(time.monotonic(), delay_seconds=delay_seconds)
-        print("Camera started. Detection begins after %.1f seconds." % delay_seconds)
+        camera = open_camera(args.camera, args.camera_index)
+        cycle = DetectionCycle(time.monotonic())
+        print("Camera started. Detection begins after 30 seconds.")
         print("Press ESC or Q to stop.")
 
         while running:
@@ -247,14 +231,12 @@ def run_detector(camera_type="auto", camera_index=0, delay_seconds=10.0, on_gest
 
             now = time.monotonic()
             became_ready = cycle.update(now)
-            roi_left, roi_top, roi_right, roi_bottom = centered_roi_bounds(frame.shape)
-            roi_frame = frame[roi_top:roi_bottom, roi_left:roi_right]
 
             with shared_lock:
                 if became_ready:
                     latest_hands = []
-                if frame_for_mp is None:
-                    frame_for_mp = cv2.resize(roi_frame, (MP_WIDTH, MP_HEIGHT))
+                if cycle.mode == DetectionCycle.READY and frame_for_mp is None:
+                    frame_for_mp = cv2.resize(frame, (MP_WIDTH, MP_HEIGHT))
                 hands_to_draw = [(points.copy(), gesture) for points, gesture in latest_hands]
                 detection_time = latest_detection_time
 
@@ -265,31 +247,11 @@ def run_detector(camera_type="auto", camera_index=0, delay_seconds=10.0, on_gest
                         with shared_lock:
                             frame_for_mp = None
                             latest_hands = []
-                        if on_gesture is not None:
-                            on_gesture(gesture)
-                        cycle.restart_cooldown(time.monotonic())
                         break
 
-            for points, gesture in hands_to_draw:
-                draw_hand(roi_frame, points, gesture)
-
-            box_color = (0, 255, 0) if cycle.mode == DetectionCycle.READY else (0, 255, 255)
-            cv2.rectangle(
-                frame,
-                (roi_left, roi_top),
-                (roi_right, roi_bottom),
-                box_color,
-                3,
-            )
-            cv2.putText(
-                frame,
-                "GESTURE AREA",
-                (roi_left, max(25, roi_top - 10)),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.6,
-                box_color,
-                2,
-            )
+            if cycle.mode == DetectionCycle.READY:
+                for points, gesture in hands_to_draw:
+                    draw_hand(frame, points, gesture)
 
             if cycle.mode == DetectionCycle.WAITING:
                 draw_centered_text(frame, "Detection starts in", 190, 0.8, (0, 255, 255))
@@ -328,15 +290,6 @@ def run_detector(camera_type="auto", camera_index=0, delay_seconds=10.0, on_gest
         cv2.destroyAllWindows()
 
     return 0
-
-
-def main():
-    args = parse_args()
-    return run_detector(
-        camera_type=args.camera,
-        camera_index=args.camera_index,
-        delay_seconds=args.delay_seconds,
-    )
 
 
 if __name__ == "__main__":
