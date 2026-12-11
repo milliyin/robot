@@ -2,6 +2,7 @@ import unittest
 
 from gesture_classifier import classify_gesture
 from detection_cycle import DetectionCycle
+from roi import centered_roi_bounds
 
 
 FINGER_JOINTS = ((8, 6), (12, 10), (16, 14), (20, 18))
@@ -80,6 +81,14 @@ class DetectionCycleTest(unittest.TestCase):
         self.assertEqual(cycle.remaining_seconds(25.0), 10)
         self.assertFalse(cycle.update(34.9))
         self.assertTrue(cycle.update(35.0))
+
+
+class RegionOfInterestTest(unittest.TestCase):
+    def test_centers_fixed_detection_box(self):
+        self.assertEqual(centered_roi_bounds((480, 640, 3)), (170, 90, 470, 390))
+
+    def test_clamps_detection_box_to_small_frames(self):
+        self.assertEqual(centered_roi_bounds((200, 250, 3)), (0, 0, 250, 200))
 
 
 if __name__ == "__main__":

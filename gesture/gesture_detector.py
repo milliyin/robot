@@ -11,9 +11,11 @@ import numpy as np
 if __package__:
     from .gesture_classifier import classify_gesture
     from .detection_cycle import DetectionCycle
+    from .roi import ROI_SIZE, centered_roi_bounds
 else:
     from gesture_classifier import classify_gesture
     from detection_cycle import DetectionCycle
+    from roi import ROI_SIZE, centered_roi_bounds
 
 
 CAPTURE_WIDTH = 1280
@@ -22,8 +24,8 @@ DISPLAY_WIDTH = 640
 DISPLAY_HEIGHT = 480
 CAMERA_FPS = 30
 SENSOR_ID = 0
-MP_WIDTH = 320
-MP_HEIGHT = 240
+MP_WIDTH = ROI_SIZE
+MP_HEIGHT = ROI_SIZE
 MP_INTERVAL = 0.08
 
 if not hasattr(mp, "solutions"):
@@ -245,12 +247,14 @@ def run_detector(camera_type="auto", camera_index=0, delay_seconds=10.0, on_gest
 
             now = time.monotonic()
             became_ready = cycle.update(now)
+            roi_left, roi_top, roi_right, roi_bottom = centered_roi_bounds(frame.shape)
+            roi_frame = frame[roi_top:roi_bottom, roi_left:roi_right]
 
             with shared_lock:
                 if became_ready:
                     latest_hands = []
                 if frame_for_mp is None:
-                    frame_for_mp = cv2.resize(frame, (MP_WIDTH, MP_HEIGHT))
+                    frame_for_mp = cv2.resize(roi_frame, (MP_WIDTH, MP_HEIGHT))
                 hands_to_draw = [(points.copy(), gesture) for points, gesture in latest_hands]
                 detection_time = latest_detection_time
 
@@ -267,7 +271,25 @@ def run_detector(camera_type="auto", camera_index=0, delay_seconds=10.0, on_gest
                         break
 
             for points, gesture in hands_to_draw:
-                draw_hand(frame, points, gesture)
+                draw_hand(roi_frame, points, gesture)
+
+            box_color = (0, 255, 0) if cycle.mode == DetectionCycle.READY else (0, 255, 255)
+            cv2.rectangle(
+                frame,
+                (roi_left, roi_top),
+                (roi_right, roi_bottom),
+                box_color,
+                3,
+            )
+            cv2.putText(
+                frame,
+                "GESTURE AREA",
+                (roi_left, max(25, roi_top - 10)),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.6,
+                box_color,
+                2,
+            )
 
             if cycle.mode == DetectionCycle.WAITING:
                 draw_centered_text(frame, "Detection starts in", 190, 0.8, (0, 255, 255))

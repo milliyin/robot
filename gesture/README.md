@@ -33,6 +33,10 @@ during the initial wait, active detection, and cooldown.
 Integrated gesture control requires the Jetson PCA9685 connection to initialize;
 it stops with an explicit error instead of running simulation-only by accident.
 
+Only the centered `300 x 300` pixel box is sent to MediaPipe. Hands and objects
+outside that marked `GESTURE AREA` are excluded from detection. Put the complete
+hand inside the box; keypoints and the skeleton are drawn within the same box.
+
 ## Test on a PC
 
 The code is compatible with Python 3.6.9 syntax. The current MediaPipe 1.x package
