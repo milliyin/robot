@@ -48,6 +48,31 @@ def test_move_to_named_pose_interpolates_to_pose_a(monkeypatch):
     assert controller.poses[-1] == {"s1": 20.0, "s2": 20.0, "s3": 30.0, "s4": 0.0, "s5": 0.0}
 
 
+def test_pose_motion_duration_controls_step_count(monkeypatch):
+    monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.04)
+
+    main.configure_pose_motion(4.0)
+
+    assert main.POSE_STEPS == 100
+
+
+def test_named_pose_uses_smooth_ease_in_and_out(monkeypatch):
+    monkeypatch.setattr(main, "POSE_STEPS", 4)
+    monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)
+    controller = FakeController()
+
+    main.move_to_named_pose(controller, "pose_a")
+
+    assert controller.poses[0]["s1"] == pytest.approx(3.125)
+    assert controller.poses[1]["s1"] == pytest.approx(10.0)
+    assert controller.poses[-1]["s1"] == pytest.approx(20.0)
+
+
+def test_pose_duration_argument_rejects_non_positive_values():
+    with pytest.raises(SystemExit):
+        main.build_parser().parse_args(["--pose-duration", "0"])
+
+
 def test_move_to_named_pose_interpolates_to_pose_c(monkeypatch):
     monkeypatch.setattr(main, "POSE_STEPS", 5)
     monkeypatch.setattr(main, "POSE_STEP_DELAY_S", 0.0)

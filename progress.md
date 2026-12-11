@@ -390,6 +390,14 @@ Press `X` to print the current S1-S5 joint angles in degrees and the current
 tool XYZ coordinates in metres. Every T0-T4 transition and the `X` command also
 print S6 closure percentage, opening in metres, and PWM.
 
+Named-pose movements use smooth ease-in/ease-out interpolation and take 3
+seconds by default. Set a slower or faster positive duration with
+`--pose-duration`, for example:
+
+```bash
+python3 main.py --jetson-pca9685 --pose-duration 5
+```
+
 ## Notes For Main Agent
 
 - This folder is not a Git repository.

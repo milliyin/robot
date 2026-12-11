@@ -15,7 +15,8 @@ from simulation.pybullet_sim import PyBulletSim
 
 STEP_DEG = 2.0
 GRIPPER_STEP_M = 0.004
-POSE_STEPS = 25
+DEFAULT_POSE_DURATION_S = 3.0
+POSE_STEPS = 75
 POSE_STEP_DELAY_S = 0.04
 DEFAULT_TAUGHT_POINTS_PATH = "config/taught_points.json"
 
@@ -29,7 +30,20 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--no-gui", action="store_true", help="Run PyBullet in DIRECT mode")
     parser.add_argument("--teach-points", action="store_true", help="Save the current pose as point A, B, or C")
     parser.add_argument("--points-file", default=DEFAULT_TAUGHT_POINTS_PATH, help="Output JSON file used by teaching mode")
+    parser.add_argument(
+        "--pose-duration",
+        type=positive_float,
+        default=DEFAULT_POSE_DURATION_S,
+        help="Seconds used for smooth named-pose movements (default: 3.0)",
+    )
     return parser
+
+
+def positive_float(value: str) -> float:
+    parsed = float(value)
+    if parsed <= 0.0:
+        raise argparse.ArgumentTypeError("value must be greater than zero")
+    return parsed
 
 
 def print_help(teaching: bool = False) -> None:
@@ -57,7 +71,9 @@ def print_help(teaching: bool = False) -> None:
 
 def main() -> None:
     args = build_parser().parse_args()
+    configure_pose_motion(args.pose_duration)
     print_help(teaching=args.teach_points)
+    print(f"Named-pose movement duration: {args.pose_duration:.2f} seconds")
 
     calibration = Calibration("config/servo_calibration.json")
     sim = PyBulletSim(gui=not args.no_gui)
@@ -240,13 +256,21 @@ def move_to_named_pose(controller: RobotController, name: str) -> None:
     target = get_joint_pose_deg(name)
     start = dict(controller.state_deg)
     for step in range(1, POSE_STEPS + 1):
-        ratio = step / POSE_STEPS
+        progress = step / POSE_STEPS
+        ratio = progress * progress * (3.0 - 2.0 * progress)
         intermediate = {
             joint: start[joint] + (target[joint] - start[joint]) * ratio
             for joint in target
         }
         controller.set_pose_deg(intermediate)
         time.sleep(POSE_STEP_DELAY_S)
+
+
+def configure_pose_motion(duration_s: float) -> None:
+    global POSE_STEPS
+    if duration_s <= 0.0:
+        raise ValueError("duration_s must be greater than zero")
+    POSE_STEPS = max(1, round(duration_s / POSE_STEP_DELAY_S))
 
 
 def move_to_named_pose_with_gripper(
