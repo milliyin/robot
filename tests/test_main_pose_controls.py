@@ -1,5 +1,7 @@
 import main
 import pytest
+import sys
+import types
 
 
 class FakeCalibration:
@@ -308,6 +310,35 @@ def test_drop_sequence_runs_t5_through_t0_and_finishes_fully_open(monkeypatch):
         ("t7", 0.0),
         ("t0", 0.0),
     ]
+
+
+def test_gesture_control_maps_open_palm_and_fist_and_ignores_unknown(monkeypatch):
+    actions = []
+    detector_args = {}
+    fake_detector = types.ModuleType("gesture.gesture_detector")
+
+    def run_detector(**kwargs):
+        detector_args.update(kwargs)
+        kwargs["on_gesture"]("Open Palm")
+        kwargs["on_gesture"]("Unknown")
+        kwargs["on_gesture"]("Fist")
+
+    fake_detector.run_detector = run_detector
+    monkeypatch.setitem(sys.modules, "gesture.gesture_detector", fake_detector)
+    monkeypatch.setattr(main, "run_pickup_sequence", lambda controller: actions.append("pickup"))
+    monkeypatch.setattr(main, "run_drop_sequence", lambda controller: actions.append("drop"))
+    args = types.SimpleNamespace(
+        gesture_camera="csi",
+        camera_index=2,
+        gesture_delay=10.0,
+    )
+
+    main.run_gesture_control(FakeController(), args)
+
+    assert actions == ["pickup", "drop"]
+    assert detector_args["camera_type"] == "csi"
+    assert detector_args["camera_index"] == 2
+    assert detector_args["delay_seconds"] == 10.0
 
 
 def test_s6_display_includes_percentage_opening_and_pwm(capsys):

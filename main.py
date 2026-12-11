@@ -36,6 +36,24 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_POSE_DURATION_S,
         help="Seconds used for smooth named-pose movements (default: 3.0)",
     )
+    parser.add_argument(
+        "--gesture-control",
+        action="store_true",
+        help="Use Open Palm for pickup and Fist for drop with PyBullet and Jetson PCA9685",
+    )
+    parser.add_argument(
+        "--gesture-camera",
+        choices=("auto", "webcam", "csi"),
+        default="auto",
+        help="Camera used by gesture control (default: auto)",
+    )
+    parser.add_argument("--camera-index", type=int, default=0, help="Webcam index for gesture control")
+    parser.add_argument(
+        "--gesture-delay",
+        type=positive_float,
+        default=10.0,
+        help="Seconds before gesture detection resumes after a robot sequence (default: 10)",
+    )
     return parser
 
 
@@ -79,10 +97,16 @@ def main() -> None:
     calibration = Calibration("config/servo_calibration.json")
     sim = PyBulletSim(gui=not args.no_gui)
     hardware = create_hardware_backend(args)
+    if args.gesture_control and hardware is None:
+        sim.close()
+        raise RuntimeError("Gesture control requires a connected Jetson PCA9685 backend")
 
     controller = RobotController(calibration, sim=sim, hardware=hardware)
     try:
-        run_keyboard_loop(controller, teach_points=args.teach_points, points_file=args.points_file)
+        if args.gesture_control:
+            run_gesture_control(controller, args)
+        else:
+            run_keyboard_loop(controller, teach_points=args.teach_points, points_file=args.points_file)
     finally:
         if hardware is not None:
             hardware.close()
@@ -90,7 +114,9 @@ def main() -> None:
 
 
 def create_hardware_backend(args):
-    if args.hardware and args.jetson_pca9685:
+    gesture_control = getattr(args, "gesture_control", False)
+    use_jetson_pca9685 = args.jetson_pca9685 or gesture_control
+    if args.hardware and use_jetson_pca9685:
         raise ValueError("Choose either --hardware for Arduino or --jetson-pca9685 for direct I2C, not both")
 
     if args.hardware:
@@ -100,7 +126,7 @@ def create_hardware_backend(args):
             return None
         return hardware
 
-    if args.jetson_pca9685:
+    if use_jetson_pca9685:
         hardware = JetsonPCA9685(address=args.i2c_address)
         if not hardware.connected:
             print(f"Jetson PCA9685 disabled: could not open I2C address {hex(args.i2c_address)}: {hardware.error}")
@@ -108,6 +134,24 @@ def create_hardware_backend(args):
         return hardware
 
     return None
+
+
+def run_gesture_control(controller: RobotController, args) -> None:
+    from gesture.gesture_detector import run_detector
+
+    def handle_gesture(gesture):
+        if gesture == "Open Palm":
+            run_pickup_sequence(controller)
+        elif gesture == "Fist":
+            run_drop_sequence(controller)
+
+    print("Gesture control: Open Palm = pickup, Fist = drop, Unknown = no action")
+    run_detector(
+        camera_type=args.gesture_camera,
+        camera_index=args.camera_index,
+        delay_seconds=args.gesture_delay,
+        on_gesture=handle_gesture,
+    )
 
 
 def run_keyboard_loop(

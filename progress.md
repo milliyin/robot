@@ -394,6 +394,11 @@ T0 always sets the gripper fully open. Press `Y` to run the complete pickup
 sequence `T0 -> T1 -> T2 -> T3 -> T4`. Press `U` to run the complete drop
 sequence `T5 -> T6 -> T7 -> T0`; it finishes at T0 with the gripper fully open.
 
+Run `python3 main.py --gesture-control --gesture-camera csi` for integrated
+camera control. Open Palm runs pickup, Fist runs drop, and Unknown does nothing.
+Detection pauses during robot movement and resumes after a 10-second cooldown
+that starts when the sequence finishes.
+
 ## Notes For Main Agent
 
 - This folder is not a Git repository.

@@ -11,9 +11,22 @@ It recognizes two static gestures:
 Other hand poses are shown as **Unknown**. The thumb is not used for classification,
 which keeps detection consistent for either hand and different palm orientations.
 
-When the camera starts, a visible 30-second countdown runs with detection disabled.
+When the camera starts, a visible 10-second countdown runs with detection disabled.
 The first Open Palm or Fist is then displayed and latched. Detection pauses for
-another visible 30-second countdown before the next gesture can be accepted.
+another visible 10-second countdown before the next gesture can be accepted.
+
+Integrated robot mode maps Open Palm to the pickup sequence and Fist to the drop
+sequence. Unknown gestures trigger nothing. Detection remains paused during robot
+movement, and its 10-second cooldown starts only after the sequence completes:
+
+```bash
+python3 main.py --gesture-control --gesture-camera csi --pose-duration 3
+```
+
+The camera preview draws all 21 MediaPipe hand keypoints and the hand skeleton
+during the initial wait, active detection, and cooldown.
+Integrated gesture control requires the Jetson PCA9685 connection to initialize;
+it stops with an explicit error instead of running simulation-only by accident.
 
 ## Test on a PC
 

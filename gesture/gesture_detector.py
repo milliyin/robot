@@ -8,8 +8,12 @@ import cv2
 import mediapipe as mp
 import numpy as np
 
-from gesture_classifier import classify_gesture
-from detection_cycle import DetectionCycle
+if __package__:
+    from .gesture_classifier import classify_gesture
+    from .detection_cycle import DetectionCycle
+else:
+    from gesture_classifier import classify_gesture
+    from detection_cycle import DetectionCycle
 
 
 CAPTURE_WIDTH = 1280
@@ -125,6 +129,12 @@ def parse_args():
         default=0,
         help="OpenCV webcam index (default: 0)",
     )
+    parser.add_argument(
+        "--delay-seconds",
+        type=float,
+        default=10.0,
+        help="Seconds before the first and each subsequent detection (default: 10)",
+    )
     return parser.parse_args()
 
 
@@ -209,18 +219,22 @@ def draw_centered_text(frame, text, y, scale, color):
     cv2.putText(frame, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, scale, color, 2)
 
 
-def main():
+def run_detector(camera_type="auto", camera_index=0, delay_seconds=10.0, on_gesture=None):
     global running, frame_for_mp, latest_hands
 
+    if delay_seconds <= 0.0:
+        raise ValueError("delay_seconds must be greater than zero")
+    running = True
+    frame_for_mp = None
+    latest_hands = []
     camera = None
     worker = None
     try:
-        args = parse_args()
         worker = threading.Thread(target=mediapipe_worker, daemon=True)
         worker.start()
-        camera = open_camera(args.camera, args.camera_index)
-        cycle = DetectionCycle(time.monotonic())
-        print("Camera started. Detection begins after 30 seconds.")
+        camera = open_camera(camera_type, camera_index)
+        cycle = DetectionCycle(time.monotonic(), delay_seconds=delay_seconds)
+        print("Camera started. Detection begins after %.1f seconds." % delay_seconds)
         print("Press ESC or Q to stop.")
 
         while running:
@@ -235,7 +249,7 @@ def main():
             with shared_lock:
                 if became_ready:
                     latest_hands = []
-                if cycle.mode == DetectionCycle.READY and frame_for_mp is None:
+                if frame_for_mp is None:
                     frame_for_mp = cv2.resize(frame, (MP_WIDTH, MP_HEIGHT))
                 hands_to_draw = [(points.copy(), gesture) for points, gesture in latest_hands]
                 detection_time = latest_detection_time
@@ -247,11 +261,13 @@ def main():
                         with shared_lock:
                             frame_for_mp = None
                             latest_hands = []
+                        if on_gesture is not None:
+                            on_gesture(gesture)
+                        cycle.restart_cooldown(time.monotonic())
                         break
 
-            if cycle.mode == DetectionCycle.READY:
-                for points, gesture in hands_to_draw:
-                    draw_hand(frame, points, gesture)
+            for points, gesture in hands_to_draw:
+                draw_hand(frame, points, gesture)
 
             if cycle.mode == DetectionCycle.WAITING:
                 draw_centered_text(frame, "Detection starts in", 190, 0.8, (0, 255, 255))
@@ -290,6 +306,15 @@ def main():
         cv2.destroyAllWindows()
 
     return 0
+
+
+def main():
+    args = parse_args()
+    return run_detector(
+        camera_type=args.camera,
+        camera_index=args.camera_index,
+        delay_seconds=args.delay_seconds,
+    )
 
 
 if __name__ == "__main__":

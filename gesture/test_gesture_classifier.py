@@ -32,24 +32,35 @@ class DetectionCycleTest(unittest.TestCase):
     def test_waits_before_first_detection(self):
         cycle = DetectionCycle(100.0)
 
-        self.assertEqual(cycle.remaining_seconds(100.0), 30)
-        self.assertFalse(cycle.update(129.9))
+        self.assertEqual(cycle.remaining_seconds(100.0), 10)
+        self.assertFalse(cycle.update(109.9))
         self.assertEqual(cycle.mode, DetectionCycle.WAITING)
-        self.assertTrue(cycle.update(130.0))
+        self.assertTrue(cycle.update(110.0))
         self.assertEqual(cycle.mode, DetectionCycle.READY)
 
     def test_latches_first_gesture_and_waits_before_next(self):
         cycle = DetectionCycle(0.0)
-        cycle.update(30.0)
+        cycle.update(10.0)
 
-        self.assertTrue(cycle.record("Fist", 31.0))
+        self.assertTrue(cycle.record("Fist", 11.0))
         self.assertEqual(cycle.detected_gesture, "Fist")
-        self.assertFalse(cycle.record("Open Palm", 32.0))
-        self.assertEqual(cycle.remaining_seconds(32.0), 29)
-        self.assertFalse(cycle.update(60.9))
-        self.assertTrue(cycle.update(61.0))
+        self.assertFalse(cycle.record("Open Palm", 12.0))
+        self.assertEqual(cycle.remaining_seconds(12.0), 9)
+        self.assertFalse(cycle.update(20.9))
+        self.assertTrue(cycle.update(21.0))
         self.assertEqual(cycle.mode, DetectionCycle.READY)
         self.assertIsNone(cycle.detected_gesture)
+
+    def test_restarts_cooldown_after_robot_sequence_finishes(self):
+        cycle = DetectionCycle(0.0)
+        cycle.update(10.0)
+        cycle.record("Open Palm", 11.0)
+
+        cycle.restart_cooldown(25.0)
+
+        self.assertEqual(cycle.remaining_seconds(25.0), 10)
+        self.assertFalse(cycle.update(34.9))
+        self.assertTrue(cycle.update(35.0))
 
 
 if __name__ == "__main__":

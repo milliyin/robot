@@ -23,6 +23,7 @@ def _args(**overrides):
     values = {
         "hardware": False,
         "jetson_pca9685": False,
+        "gesture_control": False,
         "port": "COM6",
         "i2c_address": 0x40,
     }
@@ -46,6 +47,15 @@ def test_create_hardware_backend_adds_jetson_path(monkeypatch):
 
     assert isinstance(backend, FakeJetson)
     assert backend.address == 0x41
+
+
+def test_gesture_control_automatically_enables_jetson_pca9685(monkeypatch):
+    monkeypatch.setattr(main, "JetsonPCA9685", FakeJetson)
+
+    backend = main.create_hardware_backend(_args(gesture_control=True, i2c_address=0x42))
+
+    assert isinstance(backend, FakeJetson)
+    assert backend.address == 0x42
 
 
 def test_create_hardware_backend_rejects_two_hardware_paths():
