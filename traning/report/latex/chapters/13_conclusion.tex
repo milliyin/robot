@@ -1,0 +1,8 @@
+\chapter{Conclusion and Future Work}
+\section{Conclusion}
+The project added a learned hand-gesture classifier as an alternative backend without replacing the existing rule-based path or robot controller. A shared landmark representation, weighted and augmented MLP training, ONNX export, temporal smoothing, command gating, and mock-controller validation were implemented. On viewed test sessions, the accepted model achieved \testAccuracy{} accuracy and \testMacroFOne{} macro F1, compared with \ruleAccuracy{} and \ruleMacroFOne{} for the rule baseline.
+
+The work also produced negative evidence. Validation false triggers were more optimistic than viewed-test false triggers, a command re-arm defect caused repeated activations, and automatic geometric relabeling reduced viewed-test accuracy to \auditTestAccuracy{} while increasing none errors to \auditNoneError{}. The audited candidate was therefore rejected. These findings emphasized that semantic labels and command-level evaluation mattered as much as frame classification.
+
+\section{Future work}
+The next priority is the frozen fresh independent test. After that evaluation, the prepared Jetson plan should verify the on-device environment, MediaPipe landmark distribution, FP32 and FP16 TensorRT builds, resource use, and CSI camera behaviour. Additional data should focus on relaxed open hands, loose fists, claws, partial finger extension, and gesture transitions. Subject and environment metadata should be recorded explicitly. Physical-arm work should proceed only after independent limits and emergency-stop validation.

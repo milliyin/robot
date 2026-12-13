@@ -1,0 +1,10 @@
+{
+  "class_order": [
+    "Open Palm",
+    "Fist",
+    "none"
+  ],
+  "v1_source": "earlier run log supplied by user",
+  "fresh_test": "pending",
+  "pytorch_onnx_identical": true
+}

@@ -1,0 +1,3 @@
+candidate,viewed_test_accuracy,viewed_test_macro_f1,none_to_gesture_error_rate,decision
+accepted current v2,0.9354502863092139,0.9349464917862608,0.1346749226006192,keep
+audited group-relabel retrain,0.6741280583029672,0.6390968981733071,0.7708978328173375,reject: worse accuracy and safety

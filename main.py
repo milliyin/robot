@@ -11,6 +11,7 @@ from robot.controller import RobotController
 from robot.poses import get_joint_pose_deg
 from robot.taught_points import save_taught_point
 from simulation.pybullet_sim import PyBulletSim
+from traning.ml.gesture_callback import gesture_to_command
 
 
 STEP_DEG = 2.0
@@ -54,6 +55,22 @@ def build_parser() -> argparse.ArgumentParser:
         default=10.0,
         help="Seconds before gesture detection resumes after a robot sequence (default: 10)",
     )
+    parser.add_argument(
+        "--gesture-backend",
+        choices=("rule_based", "pytorch", "onnx", "tensorrt"),
+        default="rule_based",
+        help="Gesture classifier backend (default: rule_based)",
+    )
+    parser.add_argument(
+        "--gesture-smoothing",
+        action="store_true",
+        help="Enable optional confidence threshold and temporal majority voting",
+    )
+    parser.add_argument("--gesture-confidence", type=float, default=0.80)
+    parser.add_argument("--gesture-command-threshold", type=float)
+    parser.add_argument("--gesture-window", type=int, default=7)
+    parser.add_argument("--gesture-hand-lost", type=int, default=3)
+    parser.add_argument("--gesture-min-hold-ms", type=float, default=300.0)
     return parser
 
 
@@ -140,9 +157,10 @@ def run_gesture_control(controller: RobotController, args) -> None:
     from gesture.gesture_detector import run_detector
 
     def handle_gesture(gesture):
-        if gesture == "Open Palm":
+        command = gesture_to_command(gesture)
+        if command == "pickup":
             run_pickup_sequence(controller)
-        elif gesture == "Fist":
+        elif command == "drop":
             run_drop_sequence(controller)
 
     print("Gesture control: Open Palm = pickup, Fist = drop, Unknown = no action")
@@ -151,6 +169,13 @@ def run_gesture_control(controller: RobotController, args) -> None:
         camera_index=args.camera_index,
         delay_seconds=args.gesture_delay,
         on_gesture=handle_gesture,
+        backend=getattr(args, "gesture_backend", "rule_based"),
+        smoothing=getattr(args, "gesture_smoothing", False),
+        confidence_threshold=getattr(args, "gesture_confidence", 0.80),
+        command_threshold=getattr(args, "gesture_command_threshold", None),
+        smoothing_window=getattr(args, "gesture_window", 7),
+        hand_lost_frames=getattr(args, "gesture_hand_lost", 3),
+        min_hold_ms=getattr(args, "gesture_min_hold_ms", 300.0),
     )
 
 

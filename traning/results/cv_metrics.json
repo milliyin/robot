@@ -1,0 +1,100 @@
+{
+  "augment_off": {
+    "folds": [
+      {
+        "validation_session": 1,
+        "best_epoch": 17,
+        "accuracy": 0.8802456499488229,
+        "macro_f1": 0.8862440048288868,
+        "confusion_matrix": [
+          [
+            464,
+            0,
+            36
+          ],
+          [
+            4,
+            497,
+            5
+          ],
+          [
+            179,
+            10,
+            759
+          ]
+        ]
+      }
+    ],
+    "accuracy_mean": 0.8802456499488229,
+    "accuracy_std": 0.0,
+    "macro_f1_mean": 0.8862440048288868,
+    "macro_f1_std": 0.0,
+    "mean_confusion_matrix": [
+      [
+        464.0,
+        0.0,
+        36.0
+      ],
+      [
+        4.0,
+        497.0,
+        5.0
+      ],
+      [
+        179.0,
+        10.0,
+        759.0
+      ]
+    ]
+  },
+  "augment_on": {
+    "folds": [
+      {
+        "validation_session": 1,
+        "best_epoch": 22,
+        "accuracy": 0.8930399181166837,
+        "macro_f1": 0.8956620227152777,
+        "confusion_matrix": [
+          [
+            458,
+            0,
+            42
+          ],
+          [
+            2,
+            501,
+            3
+          ],
+          [
+            120,
+            42,
+            786
+          ]
+        ]
+      }
+    ],
+    "accuracy_mean": 0.8930399181166837,
+    "accuracy_std": 0.0,
+    "macro_f1_mean": 0.8956620227152777,
+    "macro_f1_std": 0.0,
+    "mean_confusion_matrix": [
+      [
+        458.0,
+        0.0,
+        42.0
+      ],
+      [
+        2.0,
+        501.0,
+        3.0
+      ],
+      [
+        120.0,
+        42.0,
+        786.0
+      ]
+    ]
+  },
+  "selected_mode": "augment_on",
+  "selected_epochs": 22
+}

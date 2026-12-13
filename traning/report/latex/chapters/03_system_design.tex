@@ -1,0 +1,22 @@
+\chapter{System Design}
+\section{Processing pipeline}
+The implemented path was camera $\rightarrow$ MediaPipe $\rightarrow$ normalization $\rightarrow$ classifier $\rightarrow$ smoothing $\rightarrow$ hold gate $\rightarrow$ callback $\rightarrow$ robot controller. The camera and MediaPipe stages supplied one or more landmark arrays. The normalization stage converted each hand to a canonical feature vector. A selected backend returned an application-compatible label and separate confidence. Optional temporal logic filtered uncertain or unstable predictions before the existing callback initiated a pickup or drop sequence.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{benchmark_pipeline_stages.png}
+\caption{Measured laptop pipeline components. The classifier contribution was small relative to MediaPipe processing.}
+\label{fig:pipeline-stages}
+\end{figure}
+
+\section{Pluggable backends}
+Four backend identifiers were supported: \texttt{rule\_based}, \texttt{pytorch}, \texttt{onnx}, and \texttt{tensorrt}. The first remained the no-flag default. PyTorch and ONNX loaded the same metadata labels and preprocessing function. The TensorRT implementation was prepared for target-side validation but did not produce Jetson results. In every backend, internal none output was mapped to the external Unknown string expected by the callback.
+
+\section{Command mapping}
+The callback mapping remained Open Palm $\rightarrow$ pickup and Fist $\rightarrow$ drop. Unknown produced no command. The shared helper centralized this mapping without changing the protected controller. The existing \texttt{gesture\_classifier.py} and \texttt{robot/controller.py} files remained unchanged.
+
+\section{Temporal processing}
+The display smoother applied a confidence threshold and majority vote. The selected threshold was \smoothingThreshold{} and the selected window length was \smoothingWindow{} frames. A separate command threshold could be provided, but it defaulted to the display threshold. A hold gate required a stable command candidate for \holdMilliseconds{} and emitted each held gesture only once. Actual no-hand or multiple-hand observations reset the gate, while transient classified Unknown values did not.
+
+\section{Operational protections and limitations}
+No hand produced no command. Two hands produced no command. These behaviours reduced unintended activation but did not establish safety. Gesture recognition was not a safety system, and the physical-arm deployment plan required independent speed and range limits plus an emergency stop. The mock controller logged actions rather than moving hardware.

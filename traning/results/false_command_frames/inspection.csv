@@ -1,0 +1,15 @@
+event,frame,session_id,timestamp,true_label,handedness,open_palm_probability,fist_probability,none_probability,extended_fingers,nearest_labels,nearest_sessions
+session1_false_open_palm,1285,1,1797107152.090481,none,Left,0.01242777518928051,4.007945244666189e-05,0.9875321984291077,index;middle;ring,none;none;none;none;none,1;1;1;1;1
+session1_false_open_palm,1286,1,1797107152.135479,none,Left,0.015497100539505482,5.382680319598876e-05,0.9844490885734558,index;middle;ring,none;none;none;none;none,1;1;1;1;1
+session1_false_open_palm,1287,1,1797107153.609602,none,Left,0.006300637032836676,3.75735507986974e-05,0.9936617612838745,index;middle;ring;pinky,none;none;none;none;none,1;1;1;1;1
+session1_false_open_palm,1288,1,1797107153.641619,none,Left,0.006272305268794298,3.630674837040715e-05,0.9936914443969727,index;middle;ring;pinky,none;none;none;none;none,1;1;1;1;1
+session1_false_open_palm,1289,1,1797107153.673617,none,Left,0.006541913840919733,3.642523006419651e-05,0.9934216141700745,index;middle;ring;pinky,none;none;none;none;none,1;1;1;1;1
+session1_false_open_palm,1290,1,1797107153.705619,none,Left,0.007921066135168076,3.491569441393949e-05,0.9920439720153809,index;middle;ring;pinky,none;none;none;none;none,1;1;1;1;1
+session1_false_open_palm,1291,1,1797107153.737618,none,Left,0.007684789597988129,3.675391781143844e-05,0.9922784566879272,index;middle;ring;pinky,none;none;none;none;none,1;1;1;1;1
+viewed_test_false_fist,611,3,1797107648.183238,none,Left,1.6830131244205404e-06,0.9811940789222717,0.01880432665348053,,none;Fist;Fist;Fist;Fist,3;2;2;4;4
+viewed_test_false_fist,612,3,1797107648.214239,none,Left,1.575038481860247e-06,0.9901620149612427,0.009836438111960888,,none;Fist;Fist;Fist;Fist,3;2;2;4;1
+viewed_test_false_fist,613,3,1797107648.245238,none,Left,9.1219908426865e-07,0.996802806854248,0.0031962513457983732,,Fist;Fist;Fist;Fist;Fist,1;1;1;1;1
+viewed_test_false_fist,614,3,1797107648.277240,none,Left,2.300009327882435e-06,0.9981762170791626,0.0018215638119727373,,none;Fist;Fist;Fist;Fist,3;1;1;1;1
+viewed_test_false_fist,615,3,1797107648.309260,none,Left,3.891815595125081e-06,0.9985873699188232,0.0014087058370932937,,none;Fist;Fist;Fist;Fist,3;1;1;1;1
+viewed_test_false_fist,616,3,1797107648.341956,none,Left,1.1322717909934e-05,0.9953181147575378,0.004670544061809778,,none;Fist;Fist;none;Fist,3;1;1;3;1
+viewed_test_false_fist,617,3,1797107648.373005,none,Left,6.53407323625288e-06,0.9971357583999634,0.0028576438780874014,,none;Fist;Fist;none;Fist,3;1;1;3;1

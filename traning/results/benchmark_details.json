@@ -1,0 +1,436 @@
+{
+  "dataset": "data\\test_session.csv",
+  "samples": 1921,
+  "note": "The rule-based classifier has no real none class; Unknown is used as its none-compatible output.",
+  "backends": {
+    "rule_based": {
+      "scopes": {
+        "3class": {
+          "accuracy": 0.6704841228526809,
+          "macro_f1": 0.6234859903728573,
+          "classification_report": {
+            "Open Palm": {
+              "precision": 0.5718390804597702,
+              "recall": 0.9506369426751592,
+              "f1-score": 0.7141148325358851,
+              "support": 628.0
+            },
+            "Fist": {
+              "precision": 0.864329268292683,
+              "recall": 0.8763523956723338,
+              "f1-score": 0.8702993092862624,
+              "support": 647.0
+            },
+            "Unknown": {
+              "precision": 0.5610859728506787,
+              "recall": 0.19195046439628483,
+              "f1-score": 0.28604382929642447,
+              "support": 646.0
+            },
+            "accuracy": 0.6704841228526809,
+            "macro avg": {
+              "precision": 0.6657514405343773,
+              "recall": 0.6729799342479259,
+              "f1-score": 0.6234859903728573,
+              "support": 1921.0
+            },
+            "weighted avg": {
+              "precision": 0.6667347827046539,
+              "recall": 0.6704841228526809,
+              "f1-score": 0.6227652689569172,
+              "support": 1921.0
+            }
+          }
+        },
+        "gestures_only": {
+          "accuracy": 0.9129411764705883,
+          "macro_f1": 0.9489180510959095,
+          "classification_report": {
+            "Open Palm": {
+              "precision": 0.9835255354200988,
+              "recall": 0.9506369426751592,
+              "f1-score": 0.9668016194331984,
+              "support": 628.0
+            },
+            "Fist": {
+              "precision": 0.9929947460595446,
+              "recall": 0.8763523956723338,
+              "f1-score": 0.9310344827586207,
+              "support": 647.0
+            },
+            "micro avg": {
+              "precision": 0.9881154499151104,
+              "recall": 0.9129411764705883,
+              "f1-score": 0.9490419894007338,
+              "support": 1275.0
+            },
+            "macro avg": {
+              "precision": 0.9882601407398217,
+              "recall": 0.9134946691737464,
+              "f1-score": 0.9489180510959095,
+              "support": 1275.0
+            },
+            "weighted avg": {
+              "precision": 0.9883306956426253,
+              "recall": 0.9129411764705883,
+              "f1-score": 0.9486515508618636,
+              "support": 1275.0
+            }
+          }
+        }
+      },
+      "false_trigger_rate": 0.8126934984520123,
+      "classifier_latency_ms": {
+        "mean": 0.007790900003101342,
+        "median": 0.007699999969190685,
+        "p95": 0.007999999979801942
+      },
+      "pipeline": {
+        "mediapipe_latency_ms_mean": 35.02440049741938,
+        "mediapipe_latency_ms_std": 0.3988183193351405,
+        "pipeline_latency_ms_mean": 36.02911982353411,
+        "pipeline_latency_ms_std": 0.4146124865932271,
+        "fps": 27.745422208320264,
+        "fps_std": 0.3149023762483111,
+        "runs": [
+          {
+            "mediapipe_latency_ms_mean": 34.89643229665161,
+            "pipeline_latency_ms_mean": 35.902190191395036,
+            "fps": 27.839407710606704,
+            "frames": 836,
+            "elapsed_seconds": 30.02937450000013
+          },
+          {
+            "mediapipe_latency_ms_mean": 34.98798836930252,
+            "pipeline_latency_ms_mean": 35.990611510795034,
+            "fps": 27.77165495294448,
+            "frames": 834,
+            "elapsed_seconds": 30.030619399999978
+          },
+          {
+            "mediapipe_latency_ms_mean": 35.79495558282098,
+            "pipeline_latency_ms_mean": 36.829252760735805,
+            "fps": 27.138899411270973,
+            "frames": 815,
+            "elapsed_seconds": 30.03069460000006
+          },
+          {
+            "mediapipe_latency_ms_mean": 34.7283664285726,
+            "pipeline_latency_ms_mean": 35.72385464285454,
+            "fps": 27.979083955997904,
+            "frames": 840,
+            "elapsed_seconds": 30.02242679999995
+          },
+          {
+            "mediapipe_latency_ms_mean": 34.71425980974919,
+            "pipeline_latency_ms_mean": 35.69969001189014,
+            "fps": 27.99806501078126,
+            "frames": 841,
+            "elapsed_seconds": 30.03779009999994
+          }
+        ]
+      },
+      "ram_mb": 313.3125
+    },
+    "pytorch": {
+      "scopes": {
+        "3class": {
+          "accuracy": 0.9354502863092139,
+          "macro_f1": 0.9349464917862608,
+          "classification_report": {
+            "Open Palm": {
+              "precision": 0.934351145038168,
+              "recall": 0.9745222929936306,
+              "f1-score": 0.9540140296180826,
+              "support": 628.0
+            },
+            "Fist": {
+              "precision": 0.9301634472511144,
+              "recall": 0.9675425038639877,
+              "f1-score": 0.9484848484848485,
+              "support": 647.0
+            },
+            "Unknown": {
+              "precision": 0.9426644182124789,
+              "recall": 0.8653250773993808,
+              "f1-score": 0.9023405972558515,
+              "support": 646.0
+            },
+            "accuracy": 0.9354502863092139,
+            "macro avg": {
+              "precision": 0.9357263368339205,
+              "recall": 0.9357966247523329,
+              "f1-score": 0.9349464917862608,
+              "support": 1921.0
+            },
+            "weighted avg": {
+              "precision": 0.9357363267156178,
+              "recall": 0.9354502863092139,
+              "f1-score": 0.9347748742306782,
+              "support": 1921.0
+            }
+          }
+        },
+        "gestures_only": {
+          "accuracy": 0.9709803921568627,
+          "macro_f1": 0.9841194002684686,
+          "classification_report": {
+            "Open Palm": {
+              "precision": 0.996742671009772,
+              "recall": 0.9745222929936306,
+              "f1-score": 0.9855072463768116,
+              "support": 628.0
+            },
+            "Fist": {
+              "precision": 0.9984051036682615,
+              "recall": 0.9675425038639877,
+              "f1-score": 0.9827315541601256,
+              "support": 647.0
+            },
+            "micro avg": {
+              "precision": 0.9975825946817083,
+              "recall": 0.9709803921568627,
+              "f1-score": 0.9841017488076311,
+              "support": 1275.0
+            },
+            "macro avg": {
+              "precision": 0.9975738873390168,
+              "recall": 0.9710323984288092,
+              "f1-score": 0.9841194002684686,
+              "support": 1275.0
+            },
+            "weighted avg": {
+              "precision": 0.9975862740921584,
+              "recall": 0.9709803921568627,
+              "f1-score": 0.9840987186401874,
+              "support": 1275.0
+            }
+          }
+        }
+      },
+      "false_trigger_rate": 0.06191950464396285,
+      "classifier_latency_ms": {
+        "mean": 0.1382645000028333,
+        "median": 0.1340999999683845,
+        "p95": 0.18386000004966258
+      },
+      "pipeline": {
+        "mediapipe_latency_ms_mean": 34.95748709740812,
+        "mediapipe_latency_ms_std": 0.4657527704788709,
+        "pipeline_latency_ms_mean": 36.323640610867756,
+        "pipeline_latency_ms_std": 0.48571892036427594,
+        "fps": 27.51942522010915,
+        "fps_std": 0.36266149960568145,
+        "runs": [
+          {
+            "mediapipe_latency_ms_mean": 34.771557125601106,
+            "pipeline_latency_ms_mean": 36.22784202898753,
+            "fps": 27.576770339813873,
+            "frames": 828,
+            "elapsed_seconds": 30.025270900000123
+          },
+          {
+            "mediapipe_latency_ms_mean": 35.83386129032059,
+            "pipeline_latency_ms_mean": 37.22954305211231,
+            "fps": 26.84765047583452,
+            "frames": 806,
+            "elapsed_seconds": 30.021249000000125
+          },
+          {
+            "mediapipe_latency_ms_mean": 34.55091457586548,
+            "pipeline_latency_ms_mean": 35.87466499402037,
+            "fps": 27.861564785634524,
+            "frames": 837,
+            "elapsed_seconds": 30.041385199999922
+          },
+          {
+            "mediapipe_latency_ms_mean": 34.62005988024097,
+            "pipeline_latency_ms_mean": 35.93937101795854,
+            "fps": 27.8119617875369,
+            "frames": 835,
+            "elapsed_seconds": 30.02305290000004
+          },
+          {
+            "mediapipe_latency_ms_mean": 35.01104261501246,
+            "pipeline_latency_ms_mean": 36.34678196126003,
+            "fps": 27.49917871172593,
+            "frames": 826,
+            "elapsed_seconds": 30.037260699999933
+          }
+        ]
+      },
+      "ram_mb": 315.8984375
+    },
+    "onnx": {
+      "scopes": {
+        "3class": {
+          "accuracy": 0.9354502863092139,
+          "macro_f1": 0.9349464917862608,
+          "classification_report": {
+            "Open Palm": {
+              "precision": 0.934351145038168,
+              "recall": 0.9745222929936306,
+              "f1-score": 0.9540140296180826,
+              "support": 628.0
+            },
+            "Fist": {
+              "precision": 0.9301634472511144,
+              "recall": 0.9675425038639877,
+              "f1-score": 0.9484848484848485,
+              "support": 647.0
+            },
+            "Unknown": {
+              "precision": 0.9426644182124789,
+              "recall": 0.8653250773993808,
+              "f1-score": 0.9023405972558515,
+              "support": 646.0
+            },
+            "accuracy": 0.9354502863092139,
+            "macro avg": {
+              "precision": 0.9357263368339205,
+              "recall": 0.9357966247523329,
+              "f1-score": 0.9349464917862608,
+              "support": 1921.0
+            },
+            "weighted avg": {
+              "precision": 0.9357363267156178,
+              "recall": 0.9354502863092139,
+              "f1-score": 0.9347748742306782,
+              "support": 1921.0
+            }
+          }
+        },
+        "gestures_only": {
+          "accuracy": 0.9709803921568627,
+          "macro_f1": 0.9841194002684686,
+          "classification_report": {
+            "Open Palm": {
+              "precision": 0.996742671009772,
+              "recall": 0.9745222929936306,
+              "f1-score": 0.9855072463768116,
+              "support": 628.0
+            },
+            "Fist": {
+              "precision": 0.9984051036682615,
+              "recall": 0.9675425038639877,
+              "f1-score": 0.9827315541601256,
+              "support": 647.0
+            },
+            "micro avg": {
+              "precision": 0.9975825946817083,
+              "recall": 0.9709803921568627,
+              "f1-score": 0.9841017488076311,
+              "support": 1275.0
+            },
+            "macro avg": {
+              "precision": 0.9975738873390168,
+              "recall": 0.9710323984288092,
+              "f1-score": 0.9841194002684686,
+              "support": 1275.0
+            },
+            "weighted avg": {
+              "precision": 0.9975862740921584,
+              "recall": 0.9709803921568627,
+              "f1-score": 0.9840987186401874,
+              "support": 1275.0
+            }
+          }
+        }
+      },
+      "false_trigger_rate": 0.06191950464396285,
+      "classifier_latency_ms": {
+        "mean": 0.05554819999724714,
+        "median": 0.0555999999960477,
+        "p95": 0.060300000086499495
+      },
+      "pipeline": {
+        "mediapipe_latency_ms_mean": 34.63895799561721,
+        "mediapipe_latency_ms_std": 0.25303608211812756,
+        "pipeline_latency_ms_mean": 35.81028875516141,
+        "pipeline_latency_ms_std": 0.2622824695614213,
+        "fps": 27.912929437952506,
+        "fps_std": 0.20540871509520148,
+        "runs": [
+          {
+            "mediapipe_latency_ms_mean": 34.475576009500315,
+            "pipeline_latency_ms_mean": 35.640920427555145,
+            "fps": 28.044595289727724,
+            "frames": 842,
+            "elapsed_seconds": 30.023610299999973
+          },
+          {
+            "mediapipe_latency_ms_mean": 34.851934213679094,
+            "pipeline_latency_ms_mean": 36.03781644657845,
+            "fps": 27.735533437930826,
+            "frames": 833,
+            "elapsed_seconds": 30.033675099999982
+          },
+          {
+            "mediapipe_latency_ms_mean": 34.77714263472843,
+            "pipeline_latency_ms_mean": 35.95488347305635,
+            "fps": 27.798733176772775,
+            "frames": 835,
+            "elapsed_seconds": 30.03733999999986
+          },
+          {
+            "mediapipe_latency_ms_mean": 34.219985259435916,
+            "pipeline_latency_ms_mean": 35.37571226415054,
+            "fps": 28.253976393169648,
+            "frames": 848,
+            "elapsed_seconds": 30.01347450000003
+          },
+          {
+            "mediapipe_latency_ms_mean": 34.8701518607423,
+            "pipeline_latency_ms_mean": 36.04211116446656,
+            "fps": 27.73180889216156,
+            "frames": 833,
+            "elapsed_seconds": 30.03770880000002
+          }
+        ]
+      },
+      "ram_mb": 321.59765625
+    }
+  },
+  "pipeline_run_order": [
+    {
+      "repetition": 1,
+      "order": [
+        "pytorch",
+        "rule_based",
+        "onnx"
+      ]
+    },
+    {
+      "repetition": 2,
+      "order": [
+        "onnx",
+        "pytorch",
+        "rule_based"
+      ]
+    },
+    {
+      "repetition": 3,
+      "order": [
+        "pytorch",
+        "onnx",
+        "rule_based"
+      ]
+    },
+    {
+      "repetition": 4,
+      "order": [
+        "pytorch",
+        "onnx",
+        "rule_based"
+      ]
+    },
+    {
+      "repetition": 5,
+      "order": [
+        "pytorch",
+        "rule_based",
+        "onnx"
+      ]
+    }
+  ]
+}

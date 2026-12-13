@@ -1,0 +1,27 @@
+\chapter{Discussion}
+\section{What the results support}
+The accepted model improved three-class performance relative to the deterministic baseline on the viewed test sessions. The strongest improvement concerned none rejection, where the baseline lacked a learned class. PyTorch and ONNX implementations were prediction-equivalent on the tested samples. Classifier inference was small relative to MediaPipe processing on the laptop.
+
+The temporal experiments showed that frame metrics and command metrics described different failure modes. Smoothing reduced isolated frame errors but could delay or prolong a command. The hold gate prevented repeated activation during a continuously held gesture after the re-arm defect was corrected.
+
+\section{What the results do not support}
+The measurements do not establish unbiased population-level accuracy because the viewed test sessions were inspected repeatedly. They do not establish Jetson performance, physical-arm safety, or robustness to unseen MediaPipe builds. The recorded-video pipeline experiment did not support a strong end-to-end speed ranking because backend totals were close and dominated by MediaPipe variation.
+
+\section{Threats to validity}
+\subsection{Dataset composition}
+The number of participants, hands, backgrounds, and lighting conditions was not recorded in machine-readable metadata. It remains \TODO{document collection participants and environmental diversity}. Sessions had incomplete class coverage and temporally correlated frames.
+
+\subsection{Validation design}
+The accepted model originally had only one complete validation fold, so its smoothing choice lacked a fold-level variance estimate. The later audited experiment enabled multiple folds only by changing labels; it exposed severe session variation but was itself rejected.
+
+\subsection{Viewed test data}
+Sessions used for the principal test table were viewed during development and error analysis. Their values remain useful for comparative reporting but not as a final unbiased estimate.
+
+\subsection{Labelling convention}
+The negative relabeling experiment demonstrated that deliberate command semantics differed from pure finger geometry. Relaxed open hands and loose fists could be intentional hard negatives. Automatic relabeling erased this distinction and substantially worsened the viewed-test result.
+
+\subsection{Runtime transfer}
+Laptop MediaPipe, ONNX Runtime, and CPU behaviour may not transfer to the Jetson Nano. A community MediaPipe build may produce shifted landmarks. TensorRT and CUDA compatibility remained pending.
+
+\section{Safety discussion}
+The implemented no-hand, two-hand, smoothing, hold, and re-arm behaviours reduced some unintended command paths. They did not make the system safe. A camera classifier can fail silently or confidently. Physical deployment requires independent mechanical limits, speed limits, workspace checks, communication timeouts, and an emergency stop. Gesture control must not be used as a safety interlock.

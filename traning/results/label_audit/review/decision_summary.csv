@@ -1,0 +1,15 @@
+session,old,new,decision,reviewed_rows,policy
+1,Fist,Open Palm,change,4,accept geometry-consistent correction
+1,Fist,none,change,17,accept geometry-consistent correction
+1,Open Palm,none,change,7,accept geometry-consistent correction
+1,none,Fist,keep,25,keep loose-fist/claw hard negatives
+1,none,Open Palm,change,25,accept geometry-consistent correction
+2,Fist,Open Palm,change,25,accept geometry-consistent correction
+2,Fist,none,change,25,accept geometry-consistent correction
+2,Open Palm,Fist,change,1,accept geometry-consistent correction
+2,Open Palm,none,change,24,accept geometry-consistent correction
+6,Fist,Open Palm,change,1,accept geometry-consistent correction
+6,Fist,none,change,12,accept geometry-consistent correction
+6,Open Palm,none,change,25,accept geometry-consistent correction
+7,none,Fist,keep,25,keep loose-fist/claw hard negatives
+7,none,Open Palm,change,25,accept geometry-consistent correction

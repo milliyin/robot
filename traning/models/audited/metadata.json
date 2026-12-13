@@ -1,0 +1,87 @@
+{
+  "labels": [
+    "Open Palm",
+    "Fist",
+    "none"
+  ],
+  "input_dim": 63,
+  "normalization": {
+    "wrist_origin": 0,
+    "scale_landmark_pair": [
+      0,
+      9
+    ],
+    "mirror_left": true
+  },
+  "torch_version": "2.5.1+cpu",
+  "training_date": "2026-12-13T18:08:41.114127+00:00",
+  "seed": 42,
+  "training_sessions": [
+    1,
+    2,
+    6,
+    7
+  ],
+  "loso_validation_sessions": [
+    1,
+    2,
+    6
+  ],
+  "selected_epochs": 4,
+  "source_data": "data\\gesture_dataset_audited.csv",
+  "viewed_test_metrics": {
+    "accuracy": 0.6741280583029672,
+    "macro_f1": 0.6390968981733071,
+    "classification_report": {
+      "Open Palm": {
+        "precision": 0.5634191176470589,
+        "recall": 0.9761146496815286,
+        "f1-score": 0.7144522144522144,
+        "support": 628.0
+      },
+      "Fist": {
+        "precision": 0.9352014010507881,
+        "recall": 0.8253477588871716,
+        "f1-score": 0.8768472906403941,
+        "support": 647.0
+      },
+      "none": {
+        "precision": 0.5648854961832062,
+        "recall": 0.22910216718266255,
+        "f1-score": 0.32599118942731276,
+        "support": 646.0
+      },
+      "accuracy": 0.6741280583029672,
+      "macro avg": {
+        "precision": 0.6878353382936844,
+        "recall": 0.6768548585837876,
+        "f1-score": 0.6390968981733071,
+        "support": 1921.0
+      },
+      "weighted avg": {
+        "precision": 0.6891299026010225,
+        "recall": 0.6741280583029672,
+        "f1-score": 0.6385145737065954,
+        "support": 1921.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        613,
+        0,
+        15
+      ],
+      [
+        14,
+        534,
+        99
+      ],
+      [
+        461,
+        37,
+        148
+      ]
+    ],
+    "none_to_gesture_error_rate": 0.7708978328173375
+  }
+}

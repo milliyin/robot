@@ -1,0 +1,81 @@
+{
+  "replay_sorted_by_timestamp": true,
+  "without_hold": {
+    "min_hold_ms": 0.0,
+    "command_threshold": 0.8,
+    "fps_assumption": 22.0,
+    "false_commands": 1,
+    "true_none_minutes": 0.7181818181818183,
+    "false_commands_per_minute": 1.3924050632911391,
+    "gesture_segments": 2,
+    "gesture_segments_without_command": 0,
+    "mean_command_delay_frames": 4.5,
+    "median_command_delay_frames": 6,
+    "max_command_delay_frames": 6,
+    "mean_command_delay_ms": 204.54545454545453,
+    "all_command_delays_frames": [
+      6,
+      3
+    ],
+    "commands_emitted": 3,
+    "timeline": [
+      {
+        "frame": 6,
+        "gesture": "Open Palm",
+        "true_label": "Open Palm",
+        "reason": "Open Palm remained the command-smoothed output for at least 0 ms after threshold 0.80"
+      },
+      {
+        "frame": 503,
+        "gesture": "Fist",
+        "true_label": "Fist",
+        "reason": "Fist remained the command-smoothed output for at least 0 ms after threshold 0.80"
+      },
+      {
+        "frame": 1281,
+        "gesture": "Open Palm",
+        "true_label": "Unknown",
+        "reason": "Open Palm remained the command-smoothed output for at least 0 ms after threshold 0.80"
+      }
+    ]
+  },
+  "with_300ms_hold": {
+    "min_hold_ms": 300.0,
+    "command_threshold": 0.8,
+    "fps_assumption": 22.0,
+    "false_commands": 1,
+    "true_none_minutes": 0.7181818181818183,
+    "false_commands_per_minute": 1.3924050632911391,
+    "gesture_segments": 2,
+    "gesture_segments_without_command": 0,
+    "mean_command_delay_frames": 11.5,
+    "median_command_delay_frames": 13,
+    "max_command_delay_frames": 13,
+    "mean_command_delay_ms": 522.7272727272727,
+    "all_command_delays_frames": [
+      13,
+      10
+    ],
+    "commands_emitted": 3,
+    "timeline": [
+      {
+        "frame": 13,
+        "gesture": "Open Palm",
+        "true_label": "Open Palm",
+        "reason": "Open Palm remained the command-smoothed output for at least 300 ms after threshold 0.80"
+      },
+      {
+        "frame": 510,
+        "gesture": "Fist",
+        "true_label": "Fist",
+        "reason": "Fist remained the command-smoothed output for at least 300 ms after threshold 0.80"
+      },
+      {
+        "frame": 1288,
+        "gesture": "Open Palm",
+        "true_label": "Unknown",
+        "reason": "Open Palm remained the command-smoothed output for at least 300 ms after threshold 0.80"
+      }
+    ]
+  }
+}

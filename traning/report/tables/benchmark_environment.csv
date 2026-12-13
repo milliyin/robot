@@ -1,0 +1,10 @@
+device,item,value
+laptop,cpu_model,AMD Ryzen 5 3600 6-Core Processor
+laptop,ram_gb,15.953449249267578
+laptop,os,Windows-10-10.0.19045-SP0
+laptop,python_version,3.10.0
+laptop,torch_version,2.5.1+cpu
+laptop,onnxruntime_version,1.20.1
+laptop,opencv_version,4.11.0
+laptop,mediapipe_version,0.10.21
+jetson,all,pending

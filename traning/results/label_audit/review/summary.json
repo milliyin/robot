@@ -1,0 +1,137 @@
+{
+  "seed": 42,
+  "source_proposals": 1309,
+  "review_rows": 241,
+  "groups": [
+    {
+      "session": 1,
+      "old": "Fist",
+      "new": "Open Palm",
+      "proposal_population": 4,
+      "review_sample": 4
+    },
+    {
+      "session": 1,
+      "old": "Fist",
+      "new": "none",
+      "proposal_population": 17,
+      "review_sample": 17
+    },
+    {
+      "session": 1,
+      "old": "Open Palm",
+      "new": "none",
+      "proposal_population": 7,
+      "review_sample": 7
+    },
+    {
+      "session": 1,
+      "old": "none",
+      "new": "Fist",
+      "proposal_population": 108,
+      "review_sample": 25
+    },
+    {
+      "session": 1,
+      "old": "none",
+      "new": "Open Palm",
+      "proposal_population": 418,
+      "review_sample": 25
+    },
+    {
+      "session": 2,
+      "old": "Fist",
+      "new": "Open Palm",
+      "proposal_population": 35,
+      "review_sample": 25
+    },
+    {
+      "session": 2,
+      "old": "Fist",
+      "new": "none",
+      "proposal_population": 41,
+      "review_sample": 25
+    },
+    {
+      "session": 2,
+      "old": "Open Palm",
+      "new": "Fist",
+      "proposal_population": 1,
+      "review_sample": 1
+    },
+    {
+      "session": 2,
+      "old": "Open Palm",
+      "new": "none",
+      "proposal_population": 24,
+      "review_sample": 24
+    },
+    {
+      "session": 6,
+      "old": "Fist",
+      "new": "Open Palm",
+      "proposal_population": 1,
+      "review_sample": 1
+    },
+    {
+      "session": 6,
+      "old": "Fist",
+      "new": "none",
+      "proposal_population": 12,
+      "review_sample": 12
+    },
+    {
+      "session": 6,
+      "old": "Open Palm",
+      "new": "none",
+      "proposal_population": 25,
+      "review_sample": 25
+    },
+    {
+      "session": 7,
+      "old": "none",
+      "new": "Fist",
+      "proposal_population": 217,
+      "review_sample": 25
+    },
+    {
+      "session": 7,
+      "old": "none",
+      "new": "Open Palm",
+      "proposal_population": 399,
+      "review_sample": 25
+    }
+  ],
+  "exclusion_options": [
+    {
+      "option": "exclude_none_to_fist",
+      "rows": 325,
+      "description": "Loose fists/claw hands remain labeled none but are excluded from training.",
+      "default": "off"
+    },
+    {
+      "option": "exclude_all_none_to_gesture",
+      "rows": 1142,
+      "description": "All none rows geometrically resembling Open Palm or Fist are excluded.",
+      "default": "off"
+    },
+    {
+      "option": "exclude_gesture_to_none",
+      "rows": 126,
+      "description": "Gesture-labelled transition/partial poses are excluded instead of relabeled.",
+      "default": "off"
+    },
+    {
+      "option": "exclude_all_proposals",
+      "rows": 1309,
+      "description": "Every rule-disagreement proposal is excluded from training.",
+      "default": "off"
+    }
+  ],
+  "viewed_test_sessions_excluded": [
+    3,
+    4
+  ],
+  "none_to_fist_default_action": "keep label none; do not relabel",
+  "datasets_modified": false
+}

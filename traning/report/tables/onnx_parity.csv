@@ -1,0 +1,2 @@
+device,samples,max_abs_difference,argmax_agreement,Jetson_TensorRT
+laptop,1921,3.8146973e-06,100%,pending

@@ -1,0 +1,17 @@
+{
+  "source": "earlier run log supplied by the user",
+  "dataset": "viewed test sessions 3+4",
+  "samples": 1921,
+  "accuracy": 0.8537,
+  "macro_f1": 0.852,
+  "class_order": [
+    "Open Palm",
+    "Fist",
+    "none"
+  ],
+  "confusion_matrix": [
+    [580, 10, 38],
+    [9, 594, 44],
+    [140, 40, 466]
+  ]
+}

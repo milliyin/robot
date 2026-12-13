@@ -1,0 +1,3 @@
+setting,accuracy,macro_f1,folds,variance_estimate
+augmentation off,0.8802456499488229,0.8862440048288868,1,none
+augmentation on,0.8930399181166837,0.8956620227152777,1,none

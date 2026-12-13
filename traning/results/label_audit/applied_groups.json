@@ -1,0 +1,94 @@
+{
+  "source": "data\\gesture_dataset.csv",
+  "output": "data\\gesture_dataset_audited.csv",
+  "source_modified": false,
+  "total_rows": 7386,
+  "applied_rows": 984,
+  "before_counts": {
+    "Open Palm": 2205,
+    "Fist": 2453,
+    "none": 2728
+  },
+  "after_counts": {
+    "Open Palm": 3005,
+    "none": 2037,
+    "Fist": 2344
+  },
+  "applied_groups": [
+    {
+      "session": "1",
+      "old": "Fist",
+      "new": "Open Palm",
+      "rows": 4
+    },
+    {
+      "session": "1",
+      "old": "Fist",
+      "new": "none",
+      "rows": 17
+    },
+    {
+      "session": "1",
+      "old": "Open Palm",
+      "new": "none",
+      "rows": 7
+    },
+    {
+      "session": "1",
+      "old": "none",
+      "new": "Open Palm",
+      "rows": 418
+    },
+    {
+      "session": "2",
+      "old": "Fist",
+      "new": "Open Palm",
+      "rows": 35
+    },
+    {
+      "session": "2",
+      "old": "Fist",
+      "new": "none",
+      "rows": 41
+    },
+    {
+      "session": "2",
+      "old": "Open Palm",
+      "new": "Fist",
+      "rows": 1
+    },
+    {
+      "session": "2",
+      "old": "Open Palm",
+      "new": "none",
+      "rows": 24
+    },
+    {
+      "session": "6",
+      "old": "Fist",
+      "new": "Open Palm",
+      "rows": 1
+    },
+    {
+      "session": "6",
+      "old": "Fist",
+      "new": "none",
+      "rows": 12
+    },
+    {
+      "session": "6",
+      "old": "Open Palm",
+      "new": "none",
+      "rows": 25
+    },
+    {
+      "session": "7",
+      "old": "none",
+      "new": "Open Palm",
+      "rows": 399
+    }
+  ],
+  "protected_groups": [
+    "none -> Fist"
+  ]
+}

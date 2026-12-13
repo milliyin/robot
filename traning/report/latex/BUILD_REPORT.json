@@ -1,0 +1,18 @@
+{
+  "pages": 70,
+  "pdf_bytes": 8750818,
+  "max_overfull_pt": 0.78165,
+  "overfull_count": 2,
+  "undefined_log_entries": [],
+  "undefined_static_refs": [],
+  "undefined_citations": [],
+  "referenced_figures": 54,
+  "missing_figures": [],
+  "referenced_tables": 30,
+  "missing_tables": [],
+  "todo_entries": 25,
+  "warnings": [
+    "Package inputenc Warning: inputenc package ignored with utf8 based engines.",
+    "Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)"
+  ]
+}

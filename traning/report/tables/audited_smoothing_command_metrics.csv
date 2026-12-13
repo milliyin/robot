@@ -1,0 +1,2 @@
+threshold,window_n,validation_accuracy,frame_false_trigger_rate,gesture_miss_rate,false_commands_per_minute,missed_segments,gesture_segments
+0.7,1,0.8940198568459939,0.13567073170731708,0.0982312925170068,0.0,80,93

@@ -1,0 +1,1 @@
+Rows predicted as none/Unknown remain errors in accuracy calculations but are outside the displayed 2x2 columns; therefore each displayed row may sum below the true support.

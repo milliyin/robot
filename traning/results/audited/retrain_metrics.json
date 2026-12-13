@@ -1,0 +1,315 @@
+{
+  "seed": 42,
+  "data": "data\\gesture_dataset_audited.csv",
+  "training_sessions": [
+    1,
+    2,
+    6,
+    7
+  ],
+  "eligible_loso_sessions": [
+    1,
+    2,
+    6
+  ],
+  "selected_epochs": 4,
+  "loso": {
+    "folds": [
+      {
+        "validation_session": 1,
+        "best_epoch": 38,
+        "accuracy": 0.970317297850563,
+        "macro_f1": 0.9680265139171601,
+        "classification_report": {
+          "Open Palm": {
+            "precision": 0.9772234273318872,
+            "recall": 0.9846994535519126,
+            "f1-score": 0.9809471965160588,
+            "support": 915.0
+          },
+          "Fist": {
+            "precision": 0.9674134419551935,
+            "recall": 0.979381443298969,
+            "f1-score": 0.9733606557377049,
+            "support": 485.0
+          },
+          "none": {
+            "precision": 0.9611829944547134,
+            "recall": 0.9386281588447654,
+            "f1-score": 0.9497716894977168,
+            "support": 554.0
+          },
+          "accuracy": 0.970317297850563,
+          "macro avg": {
+            "precision": 0.9686066212472646,
+            "recall": 0.9675696852318824,
+            "f1-score": 0.9680265139171601,
+            "support": 1954.0
+          },
+          "weighted avg": {
+            "precision": 0.9702407033187598,
+            "recall": 0.970317297850563,
+            "f1-score": 0.970225239931789,
+            "support": 1954.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            901,
+            1,
+            13
+          ],
+          [
+            2,
+            475,
+            8
+          ],
+          [
+            19,
+            15,
+            520
+          ]
+        ],
+        "none_to_gesture_error_rate": 0.061371841155234655
+      },
+      {
+        "validation_session": 2,
+        "best_epoch": 3,
+        "accuracy": 0.7893877551020408,
+        "macro_f1": 0.6286601022686273,
+        "classification_report": {
+          "Open Palm": {
+            "precision": 0.9314079422382672,
+            "recall": 0.9068541300527241,
+            "f1-score": 0.918967052537845,
+            "support": 569.0
+          },
+          "Fist": {
+            "precision": 0.9514348785871964,
+            "recall": 0.7292724196277496,
+            "f1-score": 0.8256704980842912,
+            "support": 591.0
+          },
+          "none": {
+            "precision": 0.09174311926605505,
+            "recall": 0.3076923076923077,
+            "f1-score": 0.1413427561837456,
+            "support": 65.0
+          },
+          "accuracy": 0.7893877551020408,
+          "macro avg": {
+            "precision": 0.6581953133638395,
+            "recall": 0.6479396191242605,
+            "f1-score": 0.6286601022686273,
+            "support": 1225.0
+          },
+          "weighted avg": {
+            "precision": 0.8965162735762455,
+            "recall": 0.7893877551020408,
+            "f1-score": 0.8326945276847293,
+            "support": 1225.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            516,
+            0,
+            53
+          ],
+          [
+            15,
+            431,
+            145
+          ],
+          [
+            23,
+            22,
+            20
+          ]
+        ],
+        "none_to_gesture_error_rate": 0.6923076923076923
+      },
+      {
+        "validation_session": 6,
+        "best_epoch": 4,
+        "accuracy": 0.9505208333333334,
+        "macro_f1": 0.6497356952734528,
+        "classification_report": {
+          "Open Palm": {
+            "precision": 0.9517374517374517,
+            "recall": 0.9979757085020243,
+            "f1-score": 0.974308300395257,
+            "support": 494.0
+          },
+          "Fist": {
+            "precision": 0.9804560260586319,
+            "recall": 0.9694041867954911,
+            "f1-score": 0.9748987854251012,
+            "support": 621.0
+          },
+          "none": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 37.0
+          },
+          "accuracy": 0.9505208333333334,
+          "macro avg": {
+            "precision": 0.6440644925986946,
+            "recall": 0.6557932984325051,
+            "f1-score": 0.6497356952734528,
+            "support": 1152.0
+          },
+          "weighted avg": {
+            "precision": 0.9366506018582564,
+            "recall": 0.9505208333333334,
+            "f1-score": 0.9433337206113236,
+            "support": 1152.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            493,
+            0,
+            1
+          ],
+          [
+            0,
+            602,
+            19
+          ],
+          [
+            25,
+            12,
+            0
+          ]
+        ],
+        "none_to_gesture_error_rate": 1.0
+      }
+    ],
+    "accuracy_mean": 0.903408628761979,
+    "accuracy_std": 0.08102898544955862,
+    "macro_f1_mean": 0.7488074371530801,
+    "macro_f1_std": 0.1552499014881018
+  },
+  "train": {
+    "accuracy": 0.9473010064043916,
+    "macro_f1": 0.9397525726199142,
+    "classification_report": {
+      "Open Palm": {
+        "precision": 0.9662551440329218,
+        "recall": 0.9877997475809844,
+        "f1-score": 0.9769086748491783,
+        "support": 2377.0
+      },
+      "Fist": {
+        "precision": 0.9448680351906158,
+        "recall": 0.9493223335297584,
+        "f1-score": 0.9470899470899471,
+        "support": 1697.0
+      },
+      "none": {
+        "precision": 0.9157894736842105,
+        "recall": 0.875629043853343,
+        "f1-score": 0.8952590959206174,
+        "support": 1391.0
+      },
+      "accuracy": 0.9473010064043916,
+      "macro avg": {
+        "precision": 0.9423042176359161,
+        "recall": 0.937583708321362,
+        "f1-score": 0.9397525726199142,
+        "support": 5465.0
+      },
+      "weighted avg": {
+        "precision": 0.9467690193924002,
+        "recall": 0.9473010064043916,
+        "f1-score": 0.9468671478048886,
+        "support": 5465.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2348,
+        0,
+        29
+      ],
+      [
+        3,
+        1611,
+        83
+      ],
+      [
+        79,
+        94,
+        1218
+      ]
+    ],
+    "none_to_gesture_error_rate": 0.12437095614665708
+  },
+  "viewed_test_reporting_only": {
+    "accuracy": 0.6741280583029672,
+    "macro_f1": 0.6390968981733071,
+    "classification_report": {
+      "Open Palm": {
+        "precision": 0.5634191176470589,
+        "recall": 0.9761146496815286,
+        "f1-score": 0.7144522144522144,
+        "support": 628.0
+      },
+      "Fist": {
+        "precision": 0.9352014010507881,
+        "recall": 0.8253477588871716,
+        "f1-score": 0.8768472906403941,
+        "support": 647.0
+      },
+      "none": {
+        "precision": 0.5648854961832062,
+        "recall": 0.22910216718266255,
+        "f1-score": 0.32599118942731276,
+        "support": 646.0
+      },
+      "accuracy": 0.6741280583029672,
+      "macro avg": {
+        "precision": 0.6878353382936844,
+        "recall": 0.6768548585837876,
+        "f1-score": 0.6390968981733071,
+        "support": 1921.0
+      },
+      "weighted avg": {
+        "precision": 0.6891299026010225,
+        "recall": 0.6741280583029672,
+        "f1-score": 0.6385145737065954,
+        "support": 1921.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        613,
+        0,
+        15
+      ],
+      [
+        14,
+        534,
+        99
+      ],
+      [
+        461,
+        37,
+        148
+      ]
+    ],
+    "none_to_gesture_error_rate": 0.7708978328173375
+  },
+  "before_current_model": {
+    "accuracy": 0.9354502863092139,
+    "macro_f1": 0.9349464917862608,
+    "none_to_gesture_error_rate": 0.1346749226006192
+  },
+  "delta": {
+    "accuracy": -0.2613222280062467,
+    "macro_f1": -0.2958495936129537,
+    "none_to_gesture_error_rate": 0.6362229102167183
+  }
+}

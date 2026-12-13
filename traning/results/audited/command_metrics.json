@@ -1,0 +1,25 @@
+{
+  "selected": {
+    "confidence_threshold": 0.7,
+    "window_size_n": 1,
+    "added_latency_frames": 0,
+    "accuracy": 0.8940198568459939,
+    "none_to_gesture_false_trigger_rate": 0.13567073170731708,
+    "gesture_to_none_miss_rate": 0.0982312925170068,
+    "recommended": true
+  },
+  "command_metrics": {
+    "false_commands": 0,
+    "false_commands_per_minute": 0.0,
+    "gesture_segments": 93,
+    "gesture_segments_without_command": 80,
+    "mean_delay_frames": 9.23076923076923,
+    "mean_delay_ms": 419.5804195804196,
+    "commands_emitted": 14
+  },
+  "validation_sessions": [
+    1,
+    2,
+    6
+  ]
+}

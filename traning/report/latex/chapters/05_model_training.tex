@@ -1,0 +1,60 @@
+\chapter{Model and Training}
+\section{Architecture}
+The classifier was a feed-forward multilayer perceptron. It accepted \inputFeatures{} normalized values, projected them to hidden layers, and produced logits for \classCount{} classes. ReLU activations introduced non-linearity and dropout with probability \dropoutRate{} regularized both hidden layers. The complete configuration is reported in \tabref{tab:model-configuration}.
+
+\begin{table}[htbp]
+\centering
+\caption{Model and training configuration.}
+\label{tab:model-configuration}
+\resizebox{\textwidth}{!}{\input{tables/model_training_configuration.tex}}
+\end{table}
+
+\section{Optimization}
+Adam was selected because it provided adaptive per-parameter updates and was established for stochastic neural-network optimization \citep{kingma2015adam}. The learning rate was \learningRate{} and the batch size was \batchSize{}. Class weights were derived from inverse class frequency. The resulting weights are tabulated in \tabref{tab:class-weights} and visualized in \figref{fig:class-weights}.
+
+\begin{table}[htbp]
+\centering
+\caption{Class weights used by the accepted final training run.}
+\label{tab:class-weights}
+\input{tables/class_weights.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth]{class_weights.png}
+\caption{Inverse-frequency class weights used in the weighted cross-entropy loss.}
+\label{fig:class-weights}
+\end{figure}
+
+\section{Augmentation}
+Augmentation applied an in-plane rotation, global coordinate scaling, and Gaussian jitter to normalized landmarks. These transformations represented viewpoint and measurement variation without changing class identity. The available session-held-out comparison improved from \cvAccuracyOff{} accuracy and \cvMacroOff{} macro F1 without augmentation to \cvAccuracyOn{} and \cvMacroOn{} with augmentation. This was only one complete validation fold, so no variance estimate was available. \Tabref{tab:augmentation-fold} records the comparison.
+
+\begin{table}[htbp]
+\centering
+\caption{Augmentation comparison on the single complete session-held-out fold.}
+\label{tab:augmentation-fold}
+\resizebox{\textwidth}{!}{\input{tables/augmentation_single_fold.tex}}
+\end{table}
+
+\section{Session-based splitting and early stopping}
+Random frame splitting was rejected because adjacent frames were highly correlated. Validation therefore held out whole sessions. In the original dataset, only session one contained all three labels. The first optimization stage consequently had a single complete fold and could not provide a reliable standard deviation. Early stopping selected the stored best epoch for that fold, while final training used \finalEpochs{} epochs selected without consulting viewed-test performance.
+
+\section{Training histories}
+Per-epoch histories had not been retained during the original optimization. They were rerun solely for documentation with the frozen seed and hyperparameters. \Figref{fig:history-heldout} shows the session-one-held-out diagnostic. \Figref{fig:history-final} shows the final configuration with viewed-test performance plotted only as an evaluation curve; it was not used for checkpoint selection.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{session1_heldout_history.png}
+\caption{Rerun diagnostic history for the session-one-held-out configuration.}
+\label{fig:history-heldout}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{final_configuration_history.png}
+\caption{Rerun diagnostic history for the accepted final configuration. The viewed test was not used for model selection.}
+\label{fig:history-final}
+\end{figure}
+
+\section{Why these values}
+The architecture was fixed to remain small relative to camera and MediaPipe costs. Dropout was retained because the dataset consisted of temporally correlated landmark frames \citep{srivastava2014dropout}. Class weighting was used because the class counts differed. Augmentation was retained because it improved both available fold metrics. The fixed random seed \randomSeed{} enabled like-for-like comparisons. The selected epoch count came from validation rather than the viewed test.

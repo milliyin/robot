@@ -1,0 +1,15 @@
+# Original Jetson Nano 4GB target; every version must be verified on device.
+# Install these from JetPack/apt or NVIDIA-provided wheels, not arbitrary PyPI pins:
+# tensorrt             # JetPack apt package / Python bindings; expected ~8.2, to verify
+# pycuda               # JetPack-compatible apt/source build, to verify
+# torch                # NVIDIA Jetson wheel; expected ~1.10, to verify
+# torchvision          # NVIDIA-compatible wheel matching torch, to verify
+# mediapipe            # community aarch64 build for Python 3.6, to verify
+# opencv-python        # prefer JetPack system OpenCV with GStreamer support, to verify
+# onnxruntime          # optional community aarch64 build; availability to verify
+# onnx                 # required only if exporting/checking on Jetson; prefer laptop export
+# numpy                # wheel/version compatible with Python 3.6 and NVIDIA PyTorch, to verify
+# psutil               # PyPI/source for Python 3.6, to verify
+
+numpy
+psutil

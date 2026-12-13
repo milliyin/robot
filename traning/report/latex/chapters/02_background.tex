@@ -1,0 +1,18 @@
+\chapter{Background and Related Work}
+\section{Hand landmark tracking}
+MediaPipe Hands estimates a structured hand skeleton from camera frames and was designed for real-time on-device tracking \citep{zhang2020mediapipe}. The project consumed the reported three-dimensional coordinates rather than raw pixels. This reduced model size and made geometric inspection possible, but it coupled the classifier to the landmark distribution produced by a particular MediaPipe implementation. The laptop environment used MediaPipe \mediapipeVersion{}, while the intended Jetson deployment required an unverified community build. A landmark-shift test was therefore included in the deployment plan.
+
+\section{Rule-based and learned classification}
+The original rule classified a non-thumb finger as extended when its tip was sufficiently farther from the wrist than an intermediate joint. Four extended fingers produced Open Palm, zero produced Fist, and intermediate counts produced Unknown. This approach required no training and had negligible measured inference cost, but Unknown was not a learned none class. The learned approach instead optimized class boundaries over all \inputFeatures{} normalized coordinates. The comparison in later chapters retained both three-class and gestures-only views to avoid overstating the baseline disadvantage.
+
+\section{Small neural classifiers}
+PyTorch provided the training and inference framework \citep{paszke2019pytorch}. Adam was used for optimization \citep{kingma2015adam}, class-weighted cross entropy addressed imbalance, and dropout reduced co-adaptation \citep{srivastava2014dropout}. The final architecture remained deliberately small because the input was a structured landmark vector rather than an image. Scikit-learn supplied evaluation metrics and PCA tooling \citep{pedregosa2011scikit}.
+
+\section{Portable inference}
+ONNX defines a framework-neutral graph representation \citep{onnxdocs}, and ONNX Runtime supplies optimized execution providers \citep{onnxrtdocs}. The exported graph used IR version \onnxIRVersion{} and opset \onnxOpsetVersion{}. PyTorch and ONNX predictions agreed on all \onnxParitySamples{} compared samples, with maximum absolute logit difference \onnxMaxDifference{} and \onnxAgreement{} argmax agreement.
+
+\section{TensorRT and Jetson Nano}
+TensorRT optimizes neural networks for NVIDIA hardware \citep{tensorrtdocs}. The original Jetson Nano developer kit is constrained by its software stack and memory capacity \citep{jetsondocs}. The repository prepared explicit-batch engine-building and binding-index inference code. However, target Python, CUDA, TensorRT, PyTorch, MediaPipe, PyCUDA, and ONNX Runtime compatibility were not measured. They are deployment risks rather than results.
+
+\section{Gesture-interface evaluation}
+Frame accuracy alone is insufficient for a command interface because temporally correlated errors can generate repeated actions. This report therefore distinguished frame-level false triggers from emitted commands, measured gesture-segment misses and delays, and documented a re-arm bug. A broader human--computer interaction comparison remains \TODO{literature on command-level evaluation of gesture interfaces}.

@@ -1,0 +1,38 @@
+\chapter{Label-Audit Experiment: A Negative Result}
+\section{Motivation and review process}
+Persistent confusion prompted a geometric audit. The unchanged rule geometry proposed alternate labels when the number of extended non-thumb fingers disagreed with the recorded class. A stratified review set was rendered by session and transition group. Approved groups were applied only to a copied dataset; original CSV files remained unchanged. The copy changed \auditAppliedRows{} rows. None-to-Fist proposals were protected by default because loose fists and claws were intended hard negatives.
+
+\section{Cross-validation outcome}
+The audited labels made three sessions eligible for leave-one-session-out validation. LOSO accuracy was \auditLosoAccuracy{} $\pm$ \auditLosoAccuracyStd{}, and macro F1 was \auditLosoMacro{} $\pm$ \auditLosoMacroStd{}. The variance was large because sessions contained very different quantities and types of none poses. The complete summary is provided in \tabref{tab:audit-loso}.
+
+\begin{table}[htbp]
+\centering
+\caption{LOSO cross-validation summary for the audited candidate.}
+\label{tab:audit-loso}
+\resizebox{0.9\textwidth}{!}{\input{tables/audited_loso_cv.tex}}
+\end{table}
+
+\section{Viewed-test regression}
+Viewed-test accuracy fell from \testAccuracy{} for the accepted model to \auditTestAccuracy{} for the audited candidate. Macro F1 fell from \testMacroFOne{} to \auditTestMacro{}. More importantly, the none-to-gesture error increased from \noneErrorCurrent{} to \auditNoneError{}. \Tabref{tab:audit-before-after} records the saved before/after values.
+
+\begin{table}[htbp]
+\centering
+\caption{Accepted final model versus the rejected audited candidate on viewed test data.}
+\label{tab:audit-before-after}
+\resizebox{\textwidth}{!}{\input{tables/audited_retrain_before_after.tex}}
+\end{table}
+
+\section{Runtime symptoms}
+The validation-only audited smoothing sweep selected a different operating point, but its false-trigger behaviour remained poor. At command level, \auditMissedSegments{} of \auditGestureSegments{} real gesture segments produced no command. These values are reported in \tabref{tab:audit-runtime}.
+
+\begin{table}[htbp]
+\centering
+\caption{Validation-only smoothing and command metrics for the rejected audited candidate.}
+\label{tab:audit-runtime}
+\resizebox{\textwidth}{!}{\input{tables/audited_smoothing_command_metrics.tex}}
+\end{table}
+
+\section{Interpretation and decision}
+The negative result demonstrated that the deterministic extension rule and the project labelling convention represented different concepts. Four extended fingers did not necessarily mean a deliberate command; relaxed open hands were intentionally placed in none. Group-level relabeling converted many such hard negatives to Open Palm, making the training distribution inconsistent with the unchanged viewed test convention. The candidate was therefore rejected, and the accepted \testAccuracy{} model was retained.
+
+This experiment also showed why automatic relabeling based solely on classifier or rule disagreement is unsafe as a data-cleaning policy. Review plots were useful for identifying ambiguous clusters, but they did not justify replacing the semantic labelling protocol.

@@ -1,0 +1,67 @@
+\chapter{Runtime Behaviour and Decision Logic}
+\label{chap:runtime}
+\section{Smoothing sweep}
+A held-out session-one fold was replayed in timestamp order using a model trained without session one. Confidence thresholds and temporal window sizes were swept. \Figref{fig:smooth-accuracy}, \figref{fig:smooth-false}, and \figref{fig:smooth-miss} show validation accuracy, false-trigger rate, and gesture-miss rate.
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\textwidth]{smoothing_accuracy_heatmap.png}\caption{Accuracy.}\label{fig:smooth-accuracy}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\textwidth]{smoothing_false_trigger_heatmap.png}\caption{False triggers.}\label{fig:smooth-false}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\textwidth]{smoothing_miss_heatmap.png}\caption{Gesture misses.}\label{fig:smooth-miss}\end{subfigure}
+\caption{Validation-only smoothing sweep over confidence threshold and window length.}
+\end{figure}
+
+The chosen operating point used threshold \smoothingThreshold{} and window \smoothingWindow{}. It produced \smoothingAccuracy{} validation accuracy, \validationFalseTrigger{} false triggers, and \smoothingMissRate{} gesture misses. This setting minimized false triggers among candidates whose miss rate remained within the selected validation constraint. With only one complete fold, it remained provisional.
+
+\section{Trade-off and latency}
+\Figref{fig:smooth-tradeoff} shows that increasing threshold reduced false triggers but increased gesture misses. \Figref{fig:smooth-latency} shows the frame warm-up added by each window.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\textwidth]{smoothing_tradeoff.png}\caption{False-trigger versus miss trade-off.}\label{fig:smooth-tradeoff}\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\textwidth]{smoothing_latency.png}\caption{Window warm-up latency.}\label{fig:smooth-latency}\end{subfigure}
+\caption{Temporal smoothing trade-offs.}
+\end{figure}
+
+\section{Validation and viewed-test gap}
+The validation frame false-trigger rate was \validationFalseTrigger{}, while viewed-test replay produced \viewedFalseTrigger{}. The validation result was therefore optimistic. \Tabref{tab:false-trigger-splits} records the comparison.
+
+\begin{table}[htbp]
+\centering
+\caption{Validation and viewed-test frame false-trigger rates.}
+\label{tab:false-trigger-splits}
+\resizebox{\textwidth}{!}{\input{tables/false_trigger_validation_vs_test.tex}}
+\end{table}
+
+\section{Re-arm bug and hold gate}
+The initial gate reset whenever the classifier briefly returned Unknown. A held hand could therefore trigger repeatedly. The corrected gate reset only on real no-hand or invalid multiple-hand observations. The session-one replay command count fell from \commandCountBeforeFix{} to \commandCountAfterFix{}. This was a software defect, not a model improvement.
+
+The hold gate required a stable command candidate for \holdMilliseconds{}. Session-one command delay averaged \sessionOneDelayMilliseconds{}, while the viewed-test example averaged \viewedCommandDelayMilliseconds{}. These results were based on very few true gesture segments and were examples rather than robust rates. \Tabref{tab:command-metrics} and \tabref{tab:viewed-command-metrics} preserve that qualification.
+
+\begin{table}[htbp]
+\centering
+\caption{Session-one command examples with and without hold.}
+\label{tab:command-metrics}
+\resizebox{\textwidth}{!}{\input{tables/command_metrics.tex}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Viewed-test command example with the hold gate.}
+\label{tab:viewed-command-metrics}
+\resizebox{\textwidth}{!}{\input{tables/viewed_test_command_metrics.tex}}
+\end{table}
+
+\section{Command threshold and consensus option}
+The command threshold could differ from the display threshold, but the default remained equal. The saved sweep is provided in \tabref{tab:command-threshold}. Higher thresholds reduced one validation false command, but viewed-test evidence did not support changing the default. An optional raw-agreement mode required the raw and smoothed gestures to agree; command-level matrices for both modes are catalogued in Appendix~\ref{app:confusions}.
+
+\begin{table}[htbp]
+\centering
+\caption{Validation-only command-threshold sweep.}
+\label{tab:command-threshold}
+\resizebox{\textwidth}{!}{\input{tables/command_threshold_sweep.tex}}
+\end{table}
+
+\section{Persistent false-command inspection}
+The session-one event near the saved replay frame was caused by smoothing lag: the instantaneous model had already returned none, while prior Open Palm votes remained in the window. The viewed-test event was a genuine ambiguity: a curled none pose received a highly confident Fist prediction and resembled Fist training neighbours. These cases supported collecting loose fists, claws, partial closures, and gesture transitions as none. They also confirmed that relaxed four-finger-open hands required a consistent semantic convention.

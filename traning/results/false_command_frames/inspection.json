@@ -1,0 +1,1108 @@
+[
+  {
+    "event": "session1_false_open_palm",
+    "frame": 1285,
+    "session_id": "1",
+    "timestamp": "1797107152.090481",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 0.01242777518928051,
+      "Fist": 4.007945244666189e-05,
+      "none": 0.9875321984291077
+    },
+    "normalized_summary": {
+      "mean": -0.5852020382881165,
+      "std": 0.6040571331977844,
+      "min": -2.219547986984253,
+      "max": 0.1189938336610794,
+      "l2_norm": 6.675539493560791
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.0993981480910653,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 1.3788682186293135,
+        "extended": true
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 1.3904127107799347,
+        "extended": true
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 1.3446037509885358,
+        "extended": true
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 1.0111265909544176,
+        "extended": false
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107152.135479",
+        "distance": 0.17800965905189514
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107152.042480",
+        "distance": 0.21245267987251282
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107152.009479",
+        "distance": 0.2166174203157425
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107151.977479",
+        "distance": 0.2681675851345062
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107151.914481",
+        "distance": 0.5357262492179871
+      }
+    ]
+  },
+  {
+    "event": "session1_false_open_palm",
+    "frame": 1286,
+    "session_id": "1",
+    "timestamp": "1797107152.135479",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 0.015497100539505482,
+      "Fist": 5.382680319598876e-05,
+      "none": 0.9844490885734558
+    },
+    "normalized_summary": {
+      "mean": -0.5712305903434753,
+      "std": 0.6057193875312805,
+      "min": -2.19138765335083,
+      "max": 0.1149456724524498,
+      "l2_norm": 6.6084513664245605
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.0975053218941089,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 1.3712317773815692,
+        "extended": true
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 1.3890639586846778,
+        "extended": true
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 1.357643989883937,
+        "extended": true
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 0.9767499713391237,
+        "extended": false
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107152.090481",
+        "distance": 0.17800965905189514
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107152.042480",
+        "distance": 0.249079629778862
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107152.009479",
+        "distance": 0.26137781143188477
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107151.977479",
+        "distance": 0.3397223949432373
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107151.945478",
+        "distance": 0.6162395477294922
+      }
+    ]
+  },
+  {
+    "event": "session1_false_open_palm",
+    "frame": 1287,
+    "session_id": "1",
+    "timestamp": "1797107153.609602",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 0.006300637032836676,
+      "Fist": 3.75735507986974e-05,
+      "none": 0.9936617612838745
+    },
+    "normalized_summary": {
+      "mean": -0.5291715264320374,
+      "std": 0.5133711695671082,
+      "min": -1.7980488538742065,
+      "max": 0.04078990966081619,
+      "l2_norm": 5.8519287109375
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.0304446004259062,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 1.315963268714909,
+        "extended": true
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 1.3444684633177473,
+        "extended": true
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 1.3524669151009998,
+        "extended": true
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 1.3240171303539305,
+        "extended": true
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.641619",
+        "distance": 0.023440232500433922
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.673617",
+        "distance": 0.03578772768378258
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.705619",
+        "distance": 0.0386638380587101
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.769453",
+        "distance": 0.03974705934524536
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.737618",
+        "distance": 0.042175084352493286
+      }
+    ]
+  },
+  {
+    "event": "session1_false_open_palm",
+    "frame": 1288,
+    "session_id": "1",
+    "timestamp": "1797107153.641619",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 0.006272305268794298,
+      "Fist": 3.630674837040715e-05,
+      "none": 0.9936914443969727
+    },
+    "normalized_summary": {
+      "mean": -0.528617799282074,
+      "std": 0.5142717957496643,
+      "min": -1.806079387664795,
+      "max": 0.04087371006608009,
+      "l2_norm": 5.853756904602051
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.0349712950698873,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 1.3175532026387051,
+        "extended": true
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 1.3444138938094572,
+        "extended": true
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 1.356358413174136,
+        "extended": true
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 1.3277338727889845,
+        "extended": true
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.609602",
+        "distance": 0.023440232500433922
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.737618",
+        "distance": 0.03532635420560837
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.705619",
+        "distance": 0.03550024703145027
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.769453",
+        "distance": 0.03722386807203293
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.673617",
+        "distance": 0.042015500366687775
+      }
+    ]
+  },
+  {
+    "event": "session1_false_open_palm",
+    "frame": 1289,
+    "session_id": "1",
+    "timestamp": "1797107153.673617",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 0.006541913840919733,
+      "Fist": 3.642523006419651e-05,
+      "none": 0.9934216141700745
+    },
+    "normalized_summary": {
+      "mean": -0.530719518661499,
+      "std": 0.5122124552726746,
+      "min": -1.7987371683120728,
+      "max": 0.044851984828710556,
+      "l2_norm": 5.854362487792969
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.0301725227616643,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 1.318942202084637,
+        "extended": true
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 1.3463698619196796,
+        "extended": true
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 1.355418442027698,
+        "extended": true
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 1.3243256950076667,
+        "extended": true
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.705619",
+        "distance": 0.03391385078430176
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.609602",
+        "distance": 0.03578772768378258
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.641619",
+        "distance": 0.042015500366687775
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.769453",
+        "distance": 0.04346410557627678
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.737618",
+        "distance": 0.05057264864444733
+      }
+    ]
+  },
+  {
+    "event": "session1_false_open_palm",
+    "frame": 1290,
+    "session_id": "1",
+    "timestamp": "1797107153.705619",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 0.007921066135168076,
+      "Fist": 3.491569441393949e-05,
+      "none": 0.9920439720153809
+    },
+    "normalized_summary": {
+      "mean": -0.5310705900192261,
+      "std": 0.5147766470909119,
+      "min": -1.8092364072799683,
+      "max": 0.04592061787843704,
+      "l2_norm": 5.8705153465271
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.0417553232148946,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 1.3199640673241764,
+        "extended": true
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 1.3491293637772055,
+        "extended": true
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 1.356244922342295,
+        "extended": true
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 1.3276307158605778,
+        "extended": true
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.769453",
+        "distance": 0.027583591639995575
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.737618",
+        "distance": 0.03376693278551102
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.673617",
+        "distance": 0.03391385078430176
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.641619",
+        "distance": 0.03550024703145027
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.609602",
+        "distance": 0.0386638380587101
+      }
+    ]
+  },
+  {
+    "event": "session1_false_open_palm",
+    "frame": 1291,
+    "session_id": "1",
+    "timestamp": "1797107153.737618",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 0.007684789597988129,
+      "Fist": 3.675391781143844e-05,
+      "none": 0.9922784566879272
+    },
+    "normalized_summary": {
+      "mean": -0.5293238759040833,
+      "std": 0.513375461101532,
+      "min": -1.8051373958587646,
+      "max": 0.04021371901035309,
+      "l2_norm": 5.852819442749023
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.0381248561446974,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 1.318692724096631,
+        "extended": true
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 1.3484882093298967,
+        "extended": true
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 1.3569283363206126,
+        "extended": true
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 1.3292790455289267,
+        "extended": true
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.769453",
+        "distance": 0.012528565712273121
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.705619",
+        "distance": 0.03376693278551102
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.641619",
+        "distance": 0.03532635420560837
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.609602",
+        "distance": 0.042175084352493286
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107153.673617",
+        "distance": 0.05057264864444733
+      }
+    ]
+  },
+  {
+    "event": "viewed_test_false_fist",
+    "frame": 611,
+    "session_id": "3",
+    "timestamp": "1797107648.183238",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 1.6830131244205404e-06,
+      "Fist": 0.9811940789222717,
+      "none": 0.01880432665348053
+    },
+    "normalized_summary": {
+      "mean": -0.37429097294807434,
+      "std": 0.3658781945705414,
+      "min": -1.234090805053711,
+      "max": 0.18833276629447937,
+      "l2_norm": 4.154457092285156
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.0524503568355192,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 0.7296631918726795,
+        "extended": false
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 0.6809678279572665,
+        "extended": false
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 0.622284130226067,
+        "extended": false
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 0.6854178751319748,
+        "extended": false
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "3",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107648.214239",
+        "distance": 0.16435109078884125
+      },
+      {
+        "session_id": "2",
+        "label": "Fist",
+        "handedness": "Left",
+        "timestamp": "1797107492.899940",
+        "distance": 0.4040934145450592
+      },
+      {
+        "session_id": "2",
+        "label": "Fist",
+        "handedness": "Left",
+        "timestamp": "1797107492.869948",
+        "distance": 0.4380815625190735
+      },
+      {
+        "session_id": "4",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107725.793628",
+        "distance": 0.4971449673175812
+      },
+      {
+        "session_id": "4",
+        "label": "Fist",
+        "handedness": "Left",
+        "timestamp": "1797107713.117798",
+        "distance": 0.5387423038482666
+      }
+    ]
+  },
+  {
+    "event": "viewed_test_false_fist",
+    "frame": 612,
+    "session_id": "3",
+    "timestamp": "1797107648.214239",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 1.575038481860247e-06,
+      "Fist": 0.9901620149612427,
+      "none": 0.009836438111960888
+    },
+    "normalized_summary": {
+      "mean": -0.38184407353401184,
+      "std": 0.3673456907272339,
+      "min": -1.2477822303771973,
+      "max": 0.18074311316013336,
+      "l2_norm": 4.205604553222656
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.0161657263796227,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 0.7370946662583042,
+        "extended": false
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 0.7043543312890754,
+        "extended": false
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 0.6502296127878333,
+        "extended": false
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 0.6858918615656594,
+        "extended": false
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "3",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107648.183238",
+        "distance": 0.16435109078884125
+      },
+      {
+        "session_id": "2",
+        "label": "Fist",
+        "handedness": "Left",
+        "timestamp": "1797107492.899940",
+        "distance": 0.39965158700942993
+      },
+      {
+        "session_id": "2",
+        "label": "Fist",
+        "handedness": "Left",
+        "timestamp": "1797107492.869948",
+        "distance": 0.4168314039707184
+      },
+      {
+        "session_id": "4",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107725.793628",
+        "distance": 0.4351300895214081
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107116.082796",
+        "distance": 0.5009164810180664
+      }
+    ]
+  },
+  {
+    "event": "viewed_test_false_fist",
+    "frame": 613,
+    "session_id": "3",
+    "timestamp": "1797107648.245238",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 9.1219908426865e-07,
+      "Fist": 0.996802806854248,
+      "none": 0.0031962513457983732
+    },
+    "normalized_summary": {
+      "mean": -0.3586848974227905,
+      "std": 0.40881213545799255,
+      "min": -1.2716041803359985,
+      "max": 0.173052117228508,
+      "l2_norm": 4.316744327545166
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.0480845516779729,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 0.7641772927407637,
+        "extended": false
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 0.7452419843033259,
+        "extended": false
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 0.7356022458857696,
+        "extended": false
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 0.7420945071331044,
+        "extended": false
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107115.797934",
+        "distance": 0.319487988948822
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107116.050758",
+        "distance": 0.33110490441322327
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107115.829680",
+        "distance": 0.341872900724411
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107115.861643",
+        "distance": 0.346666157245636
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107116.376116",
+        "distance": 0.3565260171890259
+      }
+    ]
+  },
+  {
+    "event": "viewed_test_false_fist",
+    "frame": 614,
+    "session_id": "3",
+    "timestamp": "1797107648.277240",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 2.300009327882435e-06,
+      "Fist": 0.9981762170791626,
+      "none": 0.0018215638119727373
+    },
+    "normalized_summary": {
+      "mean": -0.3250882923603058,
+      "std": 0.3805723786354065,
+      "min": -1.2234055995941162,
+      "max": 0.17863835394382477,
+      "l2_norm": 3.972734212875366
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.0747020160344818,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 0.7852449147519837,
+        "extended": false
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 0.7526504600542651,
+        "extended": false
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 0.7282933302360931,
+        "extended": false
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 0.719395860354458,
+        "extended": false
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "3",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107648.309260",
+        "distance": 0.24143105745315552
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107115.214577",
+        "distance": 0.3449288606643677
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107114.404555",
+        "distance": 0.3517541289329529
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107118.905000",
+        "distance": 0.35742509365081787
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107115.182550",
+        "distance": 0.37519770860671997
+      }
+    ]
+  },
+  {
+    "event": "viewed_test_false_fist",
+    "frame": 615,
+    "session_id": "3",
+    "timestamp": "1797107648.309260",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 3.891815595125081e-06,
+      "Fist": 0.9985873699188232,
+      "none": 0.0014087058370932937
+    },
+    "normalized_summary": {
+      "mean": -0.3040010333061218,
+      "std": 0.37777161598205566,
+      "min": -1.1805555820465088,
+      "max": 0.2255827635526657,
+      "l2_norm": 3.8487744331359863
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.041290246820304,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 0.8009320963355946,
+        "extended": false
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 0.7638842120298256,
+        "extended": false
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 0.7349308282799375,
+        "extended": false
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 0.722410092680077,
+        "extended": false
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "3",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107648.277240",
+        "distance": 0.24143105745315552
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107114.404555",
+        "distance": 0.28166115283966064
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107115.182550",
+        "distance": 0.35773760080337524
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107114.438541",
+        "distance": 0.3724391460418701
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107115.141740",
+        "distance": 0.37323838472366333
+      }
+    ]
+  },
+  {
+    "event": "viewed_test_false_fist",
+    "frame": 616,
+    "session_id": "3",
+    "timestamp": "1797107648.341956",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 1.1322717909934e-05,
+      "Fist": 0.9953181147575378,
+      "none": 0.004670544061809778
+    },
+    "normalized_summary": {
+      "mean": -0.3028649389743805,
+      "std": 0.4088744521141052,
+      "min": -1.2492895126342773,
+      "max": 0.26183709502220154,
+      "l2_norm": 4.038693904876709
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.0697075685496362,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 0.8136095704757691,
+        "extended": false
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 0.7583225489484918,
+        "extended": false
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 0.7378124863605089,
+        "extended": false
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 0.7286290503751495,
+        "extended": false
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "3",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107648.373005",
+        "distance": 0.10278095304965973
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107114.480837",
+        "distance": 0.25752419233322144
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107114.438541",
+        "distance": 0.2726500332355499
+      },
+      {
+        "session_id": "3",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107648.405399",
+        "distance": 0.31888145208358765
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107114.404555",
+        "distance": 0.34249842166900635
+      }
+    ]
+  },
+  {
+    "event": "viewed_test_false_fist",
+    "frame": 617,
+    "session_id": "3",
+    "timestamp": "1797107648.373005",
+    "true_label": "none",
+    "handedness": "Left",
+    "probabilities": {
+      "Open Palm": 6.53407323625288e-06,
+      "Fist": 0.9971357583999634,
+      "none": 0.0028576438780874014
+    },
+    "normalized_summary": {
+      "mean": -0.3035147786140442,
+      "std": 0.4012877345085144,
+      "min": -1.2240724563598633,
+      "max": 0.23380202054977417,
+      "l2_norm": 3.99357533454895
+    },
+    "fingers": {
+      "thumb": {
+        "tip_to_joint_distance_ratio": 1.075583205399301,
+        "extended": false
+      },
+      "index": {
+        "tip_to_joint_distance_ratio": 0.8059749080838466,
+        "extended": false
+      },
+      "middle": {
+        "tip_to_joint_distance_ratio": 0.7708841615089445,
+        "extended": false
+      },
+      "ring": {
+        "tip_to_joint_distance_ratio": 0.7442930556930195,
+        "extended": false
+      },
+      "pinky": {
+        "tip_to_joint_distance_ratio": 0.7341498565198713,
+        "extended": false
+      }
+    },
+    "nearest_training_samples": [
+      {
+        "session_id": "3",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107648.341956",
+        "distance": 0.10278095304965973
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107114.480837",
+        "distance": 0.25364843010902405
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107114.438541",
+        "distance": 0.2579324245452881
+      },
+      {
+        "session_id": "3",
+        "label": "none",
+        "handedness": "Left",
+        "timestamp": "1797107648.405399",
+        "distance": 0.29753565788269043
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "handedness": "Right",
+        "timestamp": "1797107114.404555",
+        "distance": 0.30724036693573
+      }
+    ]
+  }
+]

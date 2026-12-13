@@ -1,0 +1,5 @@
+option,rows,description,default
+exclude_none_to_fist,325,Loose fists/claw hands remain labeled none but are excluded from training.,off
+exclude_all_none_to_gesture,1142,All none rows geometrically resembling Open Palm or Fist are excluded.,off
+exclude_gesture_to_none,126,Gesture-labelled transition/partial poses are excluded instead of relabeled.,off
+exclude_all_proposals,1309,Every rule-disagreement proposal is excluded from training.,off

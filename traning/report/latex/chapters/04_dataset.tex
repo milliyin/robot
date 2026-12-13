@@ -1,0 +1,46 @@
+\chapter{Dataset and Preprocessing}
+\section{Collection and session structure}
+The saved collector dataset contained \datasetFrames{} landmark frames distributed across multiple sessions. Session identifiers were retained to prevent adjacent video frames from being split randomly across training and validation. The complete class and handedness breakdown is provided in \tabref{tab:dataset-counts}.
+
+\begin{table}[htbp]
+\centering
+\caption{Samples per session, class, handedness, and assigned role.}
+\label{tab:dataset-counts}
+\resizebox{\textwidth}{!}{\input{tables/dataset_counts.tex}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{dataset_counts_stacked.png}
+\caption{Stacked class counts by recording session. Sessions differed substantially in class coverage.}
+\label{fig:dataset-counts}
+\end{figure}
+
+\section{Labelling protocol}
+Open Palm denoted a deliberate held open palm. Fist denoted a deliberately closed fist. A relaxed open hand was assigned to none, as were pointing, partial-finger, claw, transition, and ambiguous poses. This convention was stricter than the deterministic geometry rule. The distinction became central to the negative label-audit experiment because automatic geometric relabeling removed hard negatives.
+
+The subject count, number of physical hands, and number of backgrounds were not encoded in metadata and therefore remain \TODO{record subject, hand, lighting, and background counts from the collection log}.
+
+\section{Normalization}
+Landmark zero, the wrist, was translated to the origin. Scale was divided by the distance between landmarks zero and nine. Left-hand coordinates were mirrored in the centered $x$ direction. The result was a \inputFeatures{}-element float vector. \Figref{fig:normalization} illustrates raw and normalized examples.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{normalization_examples.png}
+\caption{Examples of raw and normalized landmarks for each class.}
+\label{fig:normalization}
+\end{figure}
+
+\section{Feature-space structure}
+PCA was used as a visualization rather than a classifier. \Figref{fig:pca-class} shows overlap between classes, especially none and Open Palm. \Figref{fig:pca-session} shows session-dependent structure, supporting the choice of session-based validation.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\textwidth]{pca_by_class.png}\caption{Colored by class.}\label{fig:pca-class}\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\textwidth]{pca_by_session.png}\caption{Colored by session.}\label{fig:pca-session}\end{subfigure}
+\caption{PCA projections of normalized landmark features.}
+\end{figure}
+
+\section{Data limitations}
+Frames within each session were temporally correlated. Several sessions omitted classes, and only one original training session contained all classes. The viewed test sessions were inspected repeatedly during development and could not serve as a final unbiased estimate. Offline files contained detected hands only, so hand-loss timing could not be measured from them.

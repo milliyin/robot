@@ -1,0 +1,121 @@
+\chapter{Optimization and Classification Results}
+\section{Optimization stages}
+The first learned model was trained on session one only. Its saved earlier-run artifact reported \vOneAccuracy{} accuracy and \vOneMacroFOne{} macro F1. The accepted final model used multiple training sessions, class weighting, and augmentation, reaching \testAccuracy{} accuracy and \testMacroFOne{} macro F1. The rule-based baseline reached \ruleAccuracy{} accuracy and \ruleMacroFOne{} macro F1. \Figref{fig:optimization-stages} and \tabref{tab:optimization-stages} summarize these stages on the same viewed test set.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{optimization_stages.png}
+\caption{Accuracy and macro F1 for the earlier model, accepted final model, and rule-based baseline.}
+\label{fig:optimization-stages}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Optimization-stage metrics and provenance.}
+\label{tab:optimization-stages}
+\resizebox{\textwidth}{!}{\input{tables/optimization_stages.tex}}
+\end{table}
+
+\section{Three-class and gestures-only comparison}
+The rule-based classifier had no learned none class. Its Unknown output arose only when the two deterministic gesture rules were not satisfied. Accordingly, the three-class comparison exposed poor rejection performance, while the gestures-only comparison measured discrimination between Open Palm and Fist. The accepted ML model achieved \mlGestureAccuracy{} gestures-only accuracy, compared with \ruleGestureAccuracy{} for the rule-based classifier.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{benchmark_accuracy.png}
+\caption{Three-class backend accuracy on the viewed laptop test data.}
+\label{fig:benchmark-accuracy}
+\end{figure}
+
+\section{Per-class performance}
+The accepted final model obtained F1 scores of \openPalmFOne{} for Open Palm, \fistFOne{} for Fist, and \noneFOne{} for none. None remained the weakest learned class. The rule-based none-compatible output obtained \ruleNoneFOne{} F1. \Figref{fig:per-class} and \tabref{tab:per-class} provide the complete accepted-model statistics.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{final_per_class_metrics.png}
+\caption{Final-model precision, recall, and F1 by class.}
+\label{fig:per-class}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Final-model per-class classification metrics.}
+\label{tab:per-class}
+\resizebox{\textwidth}{!}{\input{tables/final_per_class_metrics.tex}}
+\end{table}
+
+\section{Confusion matrices}
+\Figref{fig:v1-v2-rule} compares the earlier learned model, accepted final model, and rule baseline using counts and row percentages. The v1 matrix was transcribed from the saved earlier-run artifact; no v1 checkpoint or predictions were available. \Figref{fig:final-counts}, \figref{fig:final-row}, and \figref{fig:final-column} show the accepted model as count, recall-oriented, and precision-oriented views.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{v1_v2_rule_side_by_side.png}
+\caption{Earlier v1, accepted v2, and rule-based confusion matrices on viewed sessions. V1 values came from the earlier run log artifact.}
+\label{fig:v1-v2-rule}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\textwidth]{final_viewed_test_counts.png}\caption{Counts.}\label{fig:final-counts}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\textwidth]{final_viewed_test_row_normalized.png}\caption{Row-normalized.}\label{fig:final-row}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\textwidth]{final_viewed_test_column_normalized.png}\caption{Column-normalized.}\label{fig:final-column}\end{subfigure}
+\caption{Accepted final-model confusion views. Cells retain count and row-percentage annotations.}
+\end{figure}
+
+\section{Precision--recall and calibration}
+One-vs-rest precision--recall curves are shown in \figref{fig:pr-curves}. The confidence distribution in \figref{fig:confidence} separates correct and incorrect predictions. \Figref{fig:reliability} presents the saved reliability diagram, and the underlying calibration bins are included in \tabref{tab:calibration}.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\textwidth]{precision_recall_curves.png}\caption{One-vs-rest PR curves.}\label{fig:pr-curves}\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\textwidth]{confidence_correct_wrong.png}\caption{Confidence by correctness.}\label{fig:confidence}\end{subfigure}
+\caption{Probability-based evaluation of the accepted model.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{reliability_diagram.png}
+\caption{Reliability diagram and saved expected-calibration-error annotation.}
+\label{fig:reliability}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Calibration-bin statistics used by the reliability diagram.}
+\label{tab:calibration}
+\resizebox{0.82\textwidth}{!}{\input{tables/calibration_bins.tex}}
+\end{table}
+
+\section{Session variation and generalization gap}
+Session-specific accuracy varied, as shown in \figref{fig:session-accuracy}. Training accuracy was \trainAccuracy{} and viewed-test accuracy was \testAccuracy{}. This gap, together with the viewed status of the test set, limited claims of generalization.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{accuracy_per_session.png}
+\caption{Accepted-model accuracy by recording session. Blue bars denote training roles and orange bars denote viewed-test roles.}
+\label{fig:session-accuracy}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Training and viewed-test accuracy gap.}
+\label{tab:train-test-gap}
+\input{tables/train_test_gap.tex}
+\end{table}
+
+\section{Error analysis}
+The most common errors involved none being predicted as Open Palm or Fist. \Figref{fig:confident-errors} plots twelve confidently wrong none frames. The corresponding metadata are listed in \tabref{tab:confident-errors}. A detailed inspection found both temporal smoothing lag and genuine geometric ambiguity, discussed in \cref{chap:runtime}.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{confident_none_errors.png}
+\caption{Confidently wrong none predictions from viewed test sessions.}
+\label{fig:confident-errors}
+\end{figure}
+
+\begin{table}[p]
+\centering
+\caption{Metadata for confidently wrong none examples.}
+\label{tab:confident-errors}
+\resizebox{\textwidth}{!}{\input{tables/confident_none_errors.tex}}
+\end{table}

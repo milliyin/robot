@@ -1,0 +1,27 @@
+\chapter{Introduction}
+\section{Motivation}
+Camera-based hand gestures can provide a compact interface for commanding a robot arm without a conventional keyboard or pendant. The project repository already contained a deterministic classifier that mapped MediaPipe hand landmarks to Open Palm, Fist, or Unknown. That classifier was interpretable and computationally inexpensive, but it did not learn a true rejection class. The resulting limitation was important because a false gesture could initiate a long motion sequence. This project therefore investigated a learned alternative while preserving the existing controller and the default rule-based path.
+
+The accepted learned classifier achieved \testAccuracy{} three-class accuracy and \testMacroFOne{} macro F1 on viewed test sessions. The rule-based baseline achieved \ruleAccuracy{} and \ruleMacroFOne{}, respectively. These measurements motivated the engineering question addressed by the report: whether a small landmark classifier, combined with explicit temporal filtering and command gating, could improve classification quality without rewriting the robot controller.
+
+\section{Problem statement}
+The original pipeline transformed a camera image into hand landmarks and applied fixed distance rules. Such rules could identify deliberate open palms and fists, but they could not model the range of partial, relaxed, transitional, or claw-like poses assigned to the none class. A learned model had to satisfy five constraints. It had to return the same label type used by the callback; preserve the rule-based default; run on a laptop before Jetson hardware was available; separate training, validation, and viewed-test sessions; and expose uncertainty so temporal logic could reduce false commands.
+
+\section{Objectives}
+The work pursued the following objectives:
+\begin{enumerate}
+  \item construct a session-labelled landmark dataset with Open Palm, Fist, and none classes;
+  \item define one shared normalization function for collection-independent training and runtime inference;
+  \item train and evaluate a compact PyTorch multilayer perceptron using session-based validation;
+  \item export and verify an ONNX representation;
+  \item integrate PyTorch and ONNX backends without changing the protected controller or rule classifier;
+  \item measure frame-level, command-level, and runtime behaviour;
+  \item prepare, but not claim, deployment support for the original Jetson Nano; and
+  \item document positive and negative experiments reproducibly.
+\end{enumerate}
+
+\section{Scope and contributions}
+The study covered landmark classification and command emission logic. It did not validate physical-arm safety, Jetson power consumption, or a fresh independent test set. Those results remained pending. Contributions included the shared preprocessing contract, a three-class MLP, ONNX parity checks, optional smoothing and hold gates, a mock-controller pipeline, repeatable laptop benchmarks, TensorRT preparation stubs, a false-command inspection workflow, and a report-data package.
+
+\section{Report outline}
+The following chapters review the technical background, describe the system and dataset, present training and evaluation, document the negative label-audit experiment, examine runtime behaviour and benchmarks, and specify pending Jetson and fresh-test protocols. Appendices contain reproduction instructions, full tables, additional confusion matrices, the labelling protocol, a repository map, and all unresolved placeholders.

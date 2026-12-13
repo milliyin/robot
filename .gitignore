@@ -16,3 +16,17 @@ S5
 gripper
 home
 print
+
+# LaTeX build intermediates and local compiler fallback
+traning/report/latex/.tools/
+traning/report/latex/**/*.aux
+traning/report/latex/**/*.blg
+traning/report/latex/**/*.bbl
+traning/report/latex/*.out
+traning/report/latex/*.toc
+traning/report/latex/*.lof
+traning/report/latex/*.lot
+traning/report/latex/*.xdv
+traning/report/latex/*.synctex.gz
+traning/report/latex/*.fls
+traning/report/latex/*.fdb_latexmk

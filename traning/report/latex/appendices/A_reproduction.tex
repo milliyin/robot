@@ -1,0 +1,19 @@
+\chapter{Reproduction Commands and Versions}
+The report-data package was regenerated from saved artifacts without reading the fresh-test file. The principal laptop commands were:
+\begin{lstlisting}[language=bash]
+python -m ml.export_onnx
+python -m ml.smoothing_sweep
+python -m ml.command_metrics
+python -m ml.benchmark_models --video results/benchmark_input.avi \
+  --duration 30 --repetitions 5
+python -m ml.make_confusion_matrices
+python -m ml.make_report
+cd report/latex
+python make_numbers.py
+python check_numbers.py
+latexmk -pdf main.tex
+\end{lstlisting}
+
+The saved environment used Python \pythonVersion{}, NumPy as recorded in the report reproduction artifact, PyTorch \torchVersion{}, ONNX Runtime \onnxRuntimeVersion{}, OpenCV \opencvVersion{}, and MediaPipe \mediapipeVersion{}. All training comparisons used seed \randomSeed{}.
+
+Detailed reproduction notes are preserved in the repository report-data package and in the ML README. The diagnostic training histories were rerun because original per-epoch logs were absent; this limitation was disclosed in the main report.

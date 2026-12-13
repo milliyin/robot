@@ -8,8 +8,12 @@ import cv2
 import mediapipe as mp
 import numpy as np
 
-from gesture_classifier import classify_gesture
-from detection_cycle import DetectionCycle
+try:
+    from .gesture_classifier import classify_gesture
+    from .detection_cycle import DetectionCycle
+except ImportError:
+    from gesture_classifier import classify_gesture
+    from detection_cycle import DetectionCycle
 
 
 CAPTURE_WIDTH = 1280
@@ -34,6 +38,10 @@ frame_for_mp = None
 latest_hands = []
 latest_detection_time = 0.0
 shared_lock = threading.Lock()
+active_classifier = None
+active_smoother = None
+active_command_smoother = None
+active_command_gate = None
 
 
 class NativeGstCapture:
@@ -125,6 +133,18 @@ def parse_args():
         default=0,
         help="OpenCV webcam index (default: 0)",
     )
+    parser.add_argument(
+        "--backend",
+        choices=("rule_based", "pytorch", "onnx", "tensorrt"),
+        default="rule_based",
+        help="gesture classifier backend (default: rule_based)",
+    )
+    parser.add_argument("--smooth", action="store_true", help="enable temporal smoothing")
+    parser.add_argument("--confidence-threshold", type=float, default=0.80)
+    parser.add_argument("--command-threshold", type=float)
+    parser.add_argument("--smoothing-window", type=int, default=7)
+    parser.add_argument("--hand-lost-frames", type=int, default=3)
+    parser.add_argument("--min-hold-ms", type=float, default=300.0)
     return parser.parse_args()
 
 
@@ -168,12 +188,40 @@ def mediapipe_worker():
 
             detected_hands = []
             if results.multi_hand_landmarks:
-                for hand in results.multi_hand_landmarks:
+                for index, hand in enumerate(results.multi_hand_landmarks):
                     points = np.array(
                         [[landmark.x, landmark.y, landmark.z] for landmark in hand.landmark],
                         dtype=np.float32,
                     )
-                    detected_hands.append((points, classify_gesture(points)))
+                    handedness = None
+                    if results.multi_handedness and index < len(results.multi_handedness):
+                        handedness = results.multi_handedness[index].classification[0].label
+                    if active_classifier is None:
+                        gesture = classify_gesture(points)
+                        confidence = 1.0
+                    else:
+                        gesture = active_classifier(points, handedness)
+                        confidence = active_classifier.get_confidence()
+                    raw_gesture = gesture
+                    if active_smoother is not None:
+                        gesture = active_smoother.update(gesture, confidence)
+                    if active_command_gate is not None:
+                        command_gesture = active_command_smoother.update(
+                            raw_gesture,
+                            confidence,
+                        )
+                        gesture = (
+                            active_command_gate.update(
+                                command_gesture, time.monotonic() * 1000.0
+                            )
+                            or "Unknown"
+                        )
+                    detected_hands.append((points, gesture))
+            elif active_smoother is not None:
+                active_smoother.hand_lost()
+                if active_command_gate is not None:
+                    active_command_smoother.hand_lost()
+                    active_command_gate.reset()
 
             with shared_lock:
                 latest_hands = detected_hands
@@ -209,18 +257,56 @@ def draw_centered_text(frame, text, y, scale, color):
     cv2.putText(frame, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX, scale, color, 2)
 
 
-def main():
-    global running, frame_for_mp, latest_hands
+def run_detector(
+    camera_type="auto",
+    camera_index=0,
+    delay_seconds=30.0,
+    on_gesture=None,
+    backend="rule_based",
+    smoothing=False,
+    confidence_threshold=0.80,
+    command_threshold=None,
+    smoothing_window=7,
+    hand_lost_frames=3,
+    min_hold_ms=300.0,
+):
+    """Run camera detection and emit compatible gesture strings to a callback."""
+    global running, frame_for_mp, latest_hands, active_classifier, active_smoother
+    global active_command_smoother, active_command_gate
 
     camera = None
     worker = None
     try:
-        args = parse_args()
+        running = True
+        frame_for_mp = None
+        latest_hands = []
+        active_classifier = None
+        active_smoother = None
+        active_command_smoother = None
+        active_command_gate = None
+        if backend != "rule_based":
+            from traning.ml.classifier_factory import create_classifier
+
+            active_classifier = create_classifier(backend)
+        if smoothing:
+            from traning.ml.command_gate import GestureCommandGate
+            from traning.ml.smoothing import GestureSmoother
+
+            active_smoother = GestureSmoother(
+                confidence_threshold, smoothing_window, hand_lost_frames
+            )
+            active_command_smoother = GestureSmoother(
+                confidence_threshold if command_threshold is None else command_threshold,
+                smoothing_window,
+                hand_lost_frames,
+            )
+            active_command_gate = GestureCommandGate(min_hold_ms)
         worker = threading.Thread(target=mediapipe_worker, daemon=True)
         worker.start()
-        camera = open_camera(args.camera, args.camera_index)
-        cycle = DetectionCycle(time.monotonic())
-        print("Camera started. Detection begins after 30 seconds.")
+        camera = open_camera(camera_type, camera_index)
+        cycle = DetectionCycle(time.monotonic(), delay_seconds=delay_seconds)
+        print("Camera started. Detection begins after %.1f seconds." % delay_seconds)
+        print("Gesture backend: %s" % backend)
         print("Press ESC or Q to stop.")
 
         while running:
@@ -244,6 +330,8 @@ def main():
                 for points, gesture in hands_to_draw:
                     if cycle.record(gesture, now):
                         print("Detected gesture: %s" % gesture)
+                        if on_gesture is not None:
+                            on_gesture(gesture)
                         with shared_lock:
                             frame_for_mp = None
                             latest_hands = []
@@ -290,6 +378,21 @@ def main():
         cv2.destroyAllWindows()
 
     return 0
+
+
+def main():
+    args = parse_args()
+    return run_detector(
+        camera_type=args.camera,
+        camera_index=args.camera_index,
+        backend=args.backend,
+        smoothing=args.smooth,
+        confidence_threshold=args.confidence_threshold,
+        command_threshold=args.command_threshold,
+        smoothing_window=args.smoothing_window,
+        hand_lost_frames=args.hand_lost_frames,
+        min_hold_ms=args.min_hold_ms,
+    )
 
 
 if __name__ == "__main__":

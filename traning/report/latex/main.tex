@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\input{preamble}
+\input{numbers}
+\title{Landmark-Based Machine-Learning Hand Gesture Classification for Robot-Arm Control}
+\author{\TODO{student name}\\\TODO{registration number}}
+\date{\TODO{date}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Huge\bfseries Landmark-Based Machine-Learning Hand Gesture Classification for Robot-Arm Control\par}
+\vspace{2cm}
+{\Large Final-Year Project Report\par}
+\vfill
+\TODO{student name}\par\medskip
+\TODO{registration number}\par\medskip
+\TODO{department/university}\par\medskip
+Supervisor: \TODO{supervisor}\par\medskip
+\TODO{date}
+\vfill
+\end{titlepage}
+\pagenumbering{roman}
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+\TODO{Insert the institution-approved declaration and signature text.}
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+\TODO{Add acknowledgements.}
+\chapter*{Abstract}
+This project investigated a landmark-based machine-learning alternative to an existing rule-based hand-gesture classifier for robot-arm control. MediaPipe Hands supplied three-dimensional hand landmarks, a shared normalization procedure removed translation and scale variation, and a compact multilayer perceptron classified Open Palm, Fist, and none. The accepted model achieved \testAccuracy{} accuracy and \testMacroFOne{} macro F1 on viewed test sessions, compared with \ruleAccuracy{} and \ruleMacroFOne{} for the rule-based baseline. Validation-only smoothing selected a confidence threshold of \smoothingThreshold{} and a temporal window of \smoothingWindow{}, but the validation false-trigger rate of \validationFalseTrigger{} was optimistic relative to the viewed-test rate of \viewedFalseTrigger{}. A geometric relabeling experiment was rejected because viewed-test accuracy fell to \auditTestAccuracy{} and none-to-gesture errors increased to \auditNoneError{}. Laptop benchmarks showed that MediaPipe dominated frame processing time, while ONNX inference remained a small fraction of the pipeline. TensorRT deployment artifacts were prepared for an original Jetson Nano, but all Jetson and fresh-test results remained pending. Gesture control was not treated as a safety system.
+\tableofcontents
+\listoffigures
+\listoftables
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begin{description}[style=nextline]
+\item[CV] Cross-validation
+\item[ECE] Expected calibration error
+\item[FPS] Frames per second
+\item[MLP] Multilayer perceptron
+\item[ONNX] Open Neural Network Exchange
+\item[PR] Precision--recall
+\item[RSS] Resident set size
+\item[TensorRT] NVIDIA inference optimization and runtime library
+\end{description}
+\clearpage\pagenumbering{arabic}
+\include{chapters/01_introduction}
+\include{chapters/02_background}
+\include{chapters/03_system_design}
+\include{chapters/04_dataset}
+\include{chapters/05_model_training}
+\include{chapters/06_optimization_results}
+\include{chapters/07_label_audit}
+\include{chapters/08_runtime}
+\include{chapters/09_benchmarks}
+\include{chapters/10_jetson}
+\include{chapters/11_fresh_test}
+\include{chapters/12_discussion}
+\include{chapters/13_conclusion}
+\appendix
+\include{appendices/A_reproduction}
+\include{appendices/B_hyperparameters}
+\include{appendices/C_tables}
+\include{appendices/D_confusions}
+\include{appendices/E_labeling}
+\include{appendices/F_file_map}
+\include{appendices/G_todos}
+\bibliographystyle{IEEEtranN}
+\bibliography{references}
+\end{document}

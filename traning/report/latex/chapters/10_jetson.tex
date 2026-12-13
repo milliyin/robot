@@ -1,0 +1,60 @@
+\chapter{Jetson Nano Deployment Preparation}
+\section{Target constraints as risks}
+The intended target was an original Jetson Nano with the JetPack generation associated with Ubuntu, CUDA, and TensorRT versions listed in \tabref{tab:jetson-constraints}. Every target value remained to be verified on the device. These entries were deployment constraints and risks, not experimental results.
+
+\begin{table}[htbp]
+\centering
+\caption{Jetson deployment constraints and pending status.}
+\label{tab:jetson-constraints}
+\resizebox{\textwidth}{!}{\input{tables/jetson_deployment_constraints.tex}}
+\end{table}
+
+The principal risks were Python package availability, a community MediaPipe build, PyCUDA compatibility, and possible landmark distribution shift relative to laptop MediaPipe \mediapipeVersion{}. TensorRT engine files are not portable across arbitrary TensorRT and hardware configurations, so engines must be built on-device \citep{tensorrtdocs}.
+
+\section{Prepared artifacts}
+The repository contained an ONNX graph with IR version \onnxIRVersion{} and opset \onnxOpsetVersion{}, a Python TensorRT builder, a \texttt{trtexec} wrapper, a binding-index classifier using \texttt{execute\_v2}, a Jetson environment checker, a power-mode script, a MediaPipe smoke test, and a CSI GStreamer capture helper. The CSI helper used \texttt{nvarguscamerasrc} for an IMX219-style camera.
+
+\section{Validation plan}
+The planned sequence was:
+\begin{enumerate}
+  \item verify the L4T, JetPack, Python, TensorRT, CUDA, camera, PyTorch, and MediaPipe environment;
+  \item run the MediaPipe smoke test;
+  \item record a short Nano validation session and compare landmark behaviour with the laptop environment;
+  \item build FP32 and FP16 engines on the Nano;
+  \item compare classifier-only ONNX Runtime, if installable, with TensorRT;
+  \item measure full-pipeline latency, FPS, RSS, GPU memory, and power mode; and
+  \item connect the physical arm only with independent speed/range limits and a tested emergency stop.
+\end{enumerate}
+
+\section{Pending TensorRT results}
+\begin{table}[htbp]
+\centering
+\caption{Reserved Jetson classifier results.}
+\label{tab:jetson-results}
+\begin{tabular}{lrrrr}
+\toprule
+Backend & Accuracy & Mean latency & GPU memory & Power mode \\
+\midrule
+TensorRT FP32 & \ResultPending & \ResultPending & \ResultPending & \ResultPending \\
+TensorRT FP16 & \ResultPending & \ResultPending & \ResultPending & \ResultPending \\
+ONNX Runtime & \ResultPending & \ResultPending & \ResultPending & \ResultPending \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pending full-pipeline results}
+\begin{table}[htbp]
+\centering
+\caption{Reserved Jetson full-pipeline results.}
+\label{tab:jetson-pipeline}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & MediaPipe latency & Classifier latency & FPS & RAM \\
+\midrule
+FP32 pipeline & \ResultPending & \ResultPending & \ResultPending & \ResultPending \\
+FP16 pipeline & \ResultPending & \ResultPending & \ResultPending & \ResultPending \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No Jetson result was inferred from laptop timing. The device column rule separated all future Jetson rows from laptop rows.

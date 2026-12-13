@@ -1,0 +1,15 @@
+session,old,new,proposal_population,review_sample
+1,Fist,Open Palm,4,4
+1,Fist,none,17,17
+1,Open Palm,none,7,7
+1,none,Fist,108,25
+1,none,Open Palm,418,25
+2,Fist,Open Palm,35,25
+2,Fist,none,41,25
+2,Open Palm,Fist,1,1
+2,Open Palm,none,24,24
+6,Fist,Open Palm,1,1
+6,Fist,none,12,12
+6,Open Palm,none,25,25
+7,none,Fist,217,25
+7,none,Open Palm,399,25

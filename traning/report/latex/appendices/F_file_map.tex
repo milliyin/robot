@@ -1,0 +1,22 @@
+\chapter{Repository File Map}
+\begin{longtable}{p{0.38\textwidth}p{0.54\textwidth}}
+\toprule
+Path & Purpose \\
+\midrule
+\texttt{ml/preprocessing.py} & Shared wrist translation, scaling, mirroring, and flattening. \\
+\texttt{ml/train\_classifier.py} & Original training, CV comparison, and metrics. \\
+\texttt{ml/retrain\_all.py} & Audited-copy LOSO retraining and separate candidate outputs. \\
+\texttt{ml/export\_onnx.py} & ONNX IR/opset export, checking, and parity validation. \\
+\texttt{ml/ml\_classifier.py} & PyTorch runtime backend. \\
+\texttt{ml/onnx\_classifier.py} & ONNX Runtime backend. \\
+\texttt{ml/tensorrt\_classifier.py} & TensorRT binding-index runtime prepared for Jetson validation. \\
+\texttt{ml/smoothing.py} & Confidence filtering and majority voting. \\
+\texttt{ml/command\_gate.py} & Hold-time and re-arm logic. \\
+\texttt{ml/benchmark\_models.py} & Laptop classifier and pipeline benchmarks. \\
+\texttt{ml/make\_confusion\_}\allowbreak\texttt{matrices.py} & Dedicated matrix package with fresh-test guard. \\
+\texttt{ml/make\_report.py} & Report-data package generator. \\
+\texttt{report/latex/} & Final LaTeX sources, generated macros, assets, bibliography, and PDF. \\
+\texttt{results/} & Saved metrics, sweeps, replays, benchmarks, and negative-experiment outputs. \\
+\texttt{models/} & Accepted model and separately stored rejected audited candidate. \\
+\bottomrule
+\end{longtable}

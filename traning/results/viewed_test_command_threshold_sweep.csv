@@ -1,0 +1,5 @@
+command_threshold,false_commands_per_minute,gesture_segments,gesture_segments_without_command,mean_command_delay_frames,mean_command_delay_ms,commands_emitted
+0.8,2.043343653250774,2,0,11.0,500.0,3
+0.85,2.043343653250774,2,0,11.0,500.0,3
+0.9,2.043343653250774,2,0,11.0,500.0,3
+0.95,2.043343653250774,2,0,11.0,500.0,3

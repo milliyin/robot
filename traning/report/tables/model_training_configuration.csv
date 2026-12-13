@@ -1,0 +1,11 @@
+item,value
+Architecture,63-128-ReLU-Dropout(0.2)-64-ReLU-Dropout(0.2)-3
+Trainable parameters,16643
+Optimizer,Adam
+Learning rate,0.001
+Batch size,64
+Final epochs,22
+Class weighting,inverse-frequency CrossEntropyLoss weights
+Augmentation,rotation +/-15 deg; scale 0.9-1.1; Gaussian jitter sigma=0.01
+Seed,42
+PyTorch,2.5.1+cpu

@@ -1,0 +1,78 @@
+\chapter{Laptop Benchmarks}
+\section{Environment and protocol}
+Benchmarks were performed on a laptop with \cpuModel{} and \systemRAM{} system memory. The software environment used Python \pythonVersion{}, PyTorch \torchVersion{}, ONNX Runtime \onnxRuntimeVersion{}, OpenCV \opencvVersion{}, and MediaPipe \mediapipeVersion{}. The environment table is reproduced in \tabref{tab:benchmark-environment}.
+
+\begin{table}[htbp]
+\centering
+\caption{Benchmark software and hardware environment. Jetson entries remain pending.}
+\label{tab:benchmark-environment}
+\resizebox{\textwidth}{!}{\input{tables/benchmark_environment.tex}}
+\end{table}
+
+Classifier-only latency used a warm-up followed by saved timed iterations. Full-pipeline measurements used one recorded video and \benchmarkRepeats{} shuffled repetitions per backend. A separate sequential webcam run was retained as a noisier reference.
+
+\section{Classifier-only latency}
+The rule classifier averaged \ruleClassifierMean{}, PyTorch averaged \torchClassifierMean{}, and ONNX Runtime averaged \onnxClassifierMean{}. \Figref{fig:classifier-latency} uses a logarithmic axis because the deterministic rule was much faster than both neural runtimes. The result did not imply a similar end-to-end advantage because landmark extraction dominated the pipeline.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{benchmark_classifier_latency.png}
+\caption{Classifier-only mean latency on the laptop.}
+\label{fig:classifier-latency}
+\end{figure}
+
+\section{Recorded-video pipeline}
+Across shuffled repeated runs, rule-based pipeline latency was \rulePipelineMean{} $\pm$ \rulePipelineStd{}, PyTorch was \torchPipelineMean{} $\pm$ \torchPipelineStd{}, and ONNX was \onnxPipelineMean{} $\pm$ \onnxPipelineStd{}. Corresponding throughput was \rulePipelineFPS{} $\pm$ \rulePipelineFPSStd{}, \torchPipelineFPS{} $\pm$ \torchPipelineFPSStd{}, and \onnxPipelineFPS{} $\pm$ \onnxPipelineFPSStd{}.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\textwidth]{benchmark_pipeline_latency.png}\caption{Pipeline latency.}\label{fig:pipeline-latency}\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\textwidth]{benchmark_fps.png}\caption{Pipeline throughput.}\label{fig:pipeline-fps}\end{subfigure}
+\caption{Recorded-video pipeline results across shuffled repetitions.}
+\end{figure}
+
+The differences were small relative to run-to-run MediaPipe variation. \Figref{fig:pipeline-stages-benchmark} decomposes measured pipeline time and shows that classifier inference was a small component.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{benchmark_pipeline_stages.png}
+\caption{Mean pipeline time by measured stage. Capture, preprocessing, smoothing, and residual overhead were grouped.}
+\label{fig:pipeline-stages-benchmark}
+\end{figure}
+
+No end-to-end speed ordering between backends was claimed because MediaPipe dominated and the measured totals were close.
+
+\section{Memory}
+Measured process RSS was \ruleRAM{} for the rule backend, \torchRAM{} for PyTorch, and \onnxRAM{} for ONNX Runtime. These values included the Python process and loaded dependencies; they were not isolated model footprints.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{benchmark_ram.png}
+\caption{Process resident memory measured during laptop benchmarking.}
+\label{fig:benchmark-ram}
+\end{figure}
+
+\section{Webcam reference}
+The earlier sequential webcam run produced \webcamOnnxFPS{} for ONNX. It was retained separately because the camera scene and MediaPipe load varied between backend runs. It was not combined with the controlled recorded-video mean and standard deviation.
+
+\section{PyTorch--ONNX parity}
+The parity check compared \onnxParitySamples{} real samples. Maximum absolute logit difference was \onnxMaxDifference{}, and argmax agreement was \onnxAgreement{}. \Tabref{tab:onnx-parity} also reserves the TensorRT result as pending.
+
+\begin{table}[htbp]
+\centering
+\caption{PyTorch and ONNX Runtime parity.}
+\label{tab:onnx-parity}
+\resizebox{\textwidth}{!}{\input{tables/onnx_parity.tex}}
+\end{table}
+
+Full laptop results are supplied in \tabref{tab:benchmark-full}; Jetson measurements were not mixed with them.
+
+\begin{landscape}
+\begin{table}[p]
+\centering
+\caption{Complete laptop benchmark table.}
+\label{tab:benchmark-full}
+\resizebox{\linewidth}{!}{\input{tables/benchmark_laptop.tex}}
+\end{table}
+\end{landscape}

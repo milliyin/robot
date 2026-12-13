@@ -1,0 +1,5 @@
+stage,none_to_gesture_errors,none_support,rate
+v1 earlier run log,180,646,0.2786377708978328
+v2 accepted final,87,646,0.1346749226006192
+rule-based,522,646,0.8080495356037152
+v2 after smoothing,frame-level,646,0.06191950464396285

@@ -1,0 +1,24 @@
+\chapter{Fresh Independent Test Protocol}
+\section{Purpose}
+The viewed sessions had influenced analysis and error inspection. They could not provide a final unbiased estimate. A fresh test was therefore reserved for one-time evaluation after freezing the model, preprocessing, thresholds, smoothing window, hold interval, and command logic.
+
+\section{Protocol}
+The fresh session should be collected in a new place and, where possible, with a new participant. It should contain deliberate Open Palm and Fist gestures plus diverse none hard negatives. The file must remain unread until explicit final-evaluation authorization. Evaluation should run once, write predictions and a confusion matrix, and avoid any subsequent tuning.
+
+\section{Pending results}
+\begin{table}[htbp]
+\centering
+\caption{Reserved fresh independent test results.}
+\label{tab:fresh-test}
+\begin{tabular}{lrrr}
+\toprule
+Metric & Overall & Gestures only & none \\
+\midrule
+Accuracy/recall & \ResultPending & \ResultPending & \ResultPending \\
+Macro/per-class F1 & \ResultPending & \ResultPending & \ResultPending \\
+False-trigger rate & \ResultPending & \ResultPending & \ResultPending \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The corresponding reserved confusion-matrix slot is documented in Appendix~\ref{app:confusions}. No fresh-test file was read while producing this report.
