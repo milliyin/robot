@@ -1,6 +1,7 @@
 """Profile the live Jetson camera-to-classifier pipeline headlessly."""
 
 import argparse
+import importlib.util
 import json
 import statistics
 import time
@@ -10,9 +11,37 @@ import cv2
 import mediapipe as mp
 import numpy as np
 
-from .benchmark_models import RuleBasedBackend, process_rss_mb
 from .camera_capture import open_capture
 from .classifier_factory import create_classifier
+
+
+class RuleBasedBackend:
+    """Load the protected rule classifier without importing benchmark dependencies."""
+
+    def __init__(self):
+        path = Path(__file__).resolve().parents[2] / "gesture" / "gesture_classifier.py"
+        specification = importlib.util.spec_from_file_location(
+            "jetson_pipeline_rule_classifier", path
+        )
+        if specification is None or specification.loader is None:
+            raise RuntimeError("Could not load rule classifier: {}".format(path))
+        module = importlib.util.module_from_spec(specification)
+        specification.loader.exec_module(module)
+        self.classify_gesture = module.classify_gesture
+
+    def __call__(self, points, handedness=None):
+        return self.classify_gesture(points)
+
+
+def process_rss_mb():
+    """Read current RSS from Linux procfs without importing psutil or PyTorch."""
+    status = Path("/proc/self/status")
+    if not status.exists():
+        raise RuntimeError("/proc/self/status is unavailable.")
+    for line in status.read_text(encoding="utf-8").splitlines():
+        if line.startswith("VmRSS:"):
+            return float(line.split()[1]) / 1024.0
+    raise RuntimeError("VmRSS was not present in /proc/self/status.")
 
 
 def build_parser():
