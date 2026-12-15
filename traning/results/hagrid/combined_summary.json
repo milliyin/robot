@@ -1,0 +1,19 @@
+{
+  "base_rows": 7386,
+  "hagrid_rows": 2063,
+  "combined_rows": 9449,
+  "base_counts": {
+    "Open Palm": 2205,
+    "Fist": 2453,
+    "none": 2728
+  },
+  "hagrid_counts": {
+    "none": 2063
+  },
+  "combined_counts": {
+    "Open Palm": 2205,
+    "Fist": 2453,
+    "none": 4791
+  },
+  "source_files_modified": false
+}

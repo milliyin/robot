@@ -26,6 +26,12 @@ def build_parser():
     )
     parser.add_argument("--engine", type=Path)
     parser.add_argument(
+        "--model", type=Path, default=Path("models/gesture_classifier.pth")
+    )
+    parser.add_argument(
+        "--metadata", type=Path, default=Path("models/metadata.json")
+    )
+    parser.add_argument(
         "--output-dir", type=Path, default=Path("results/jetson")
     )
     return parser
@@ -36,9 +42,9 @@ def points(row):
     return [values[index : index + 3] for index in range(0, len(values), 3)]
 
 
-def create_classifier(backend, engine):
+def create_classifier(backend, engine, model, metadata):
     if backend == "pytorch":
-        return MLClassifier()
+        return MLClassifier(model, metadata)
     if engine is None:
         raise ValueError("--engine is required for the TensorRT backend.")
     return TensorRTClassifier(engine)
@@ -105,7 +111,9 @@ def render(path, matrix, row_labels, column_labels, title):
 def main():
     args = build_parser().parse_args()
     rows = load_rows(args.data)
-    classifier = create_classifier(args.backend, args.engine)
+    classifier = create_classifier(
+        args.backend, args.engine, args.model, args.metadata
+    )
     try:
         matrix = confusion(rows, classifier)
     finally:

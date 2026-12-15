@@ -39,6 +39,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--epochs", type=int, default=22)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument(
+        "--augment-mode",
+        choices=("on", "off"),
+        default="on",
+        help="Use augmentation while training each held-out sweep model",
+    )
+    parser.add_argument(
         "--replay-output",
         type=Path,
         default=Path("results/session1_validation_replay.csv"),
@@ -133,7 +139,7 @@ def main() -> int:
             device,
             args.epochs,
             args.batch_size,
-            augment=True,
+            augment=args.augment_mode == "on",
         )
         model = GestureClassifierModel(INPUT_DIM, len(LABELS)).to(device)
         model.load_state_dict(state)

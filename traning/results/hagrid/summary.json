@@ -1,0 +1,45 @@
+{
+  "source": "cj-mills/hagrid-sample-30k-384p",
+  "source_license": "CC BY-SA 4.0",
+  "archive_sha256": "575efb79315ee0de1415bbbacb0ded975ad156cb7c43b1538f27a91c29134861",
+  "seed": 42,
+  "requested_per_class": 250,
+  "classes": [
+    "one",
+    "two_up",
+    "peace",
+    "three",
+    "four",
+    "ok",
+    "like",
+    "call",
+    "no_gesture"
+  ],
+  "selected_images": 2250,
+  "saved_landmarks": 2063,
+  "saved_by_source_class": {
+    "one": 223,
+    "two_up": 234,
+    "peace": 234,
+    "four": 234,
+    "like": 228,
+    "ok": 237,
+    "no_gesture": 222,
+    "three": 223,
+    "call": 228
+  },
+  "failures": {
+    "one:no_hand": 27,
+    "two_up:no_hand": 16,
+    "peace:no_hand": 16,
+    "four:no_hand": 16,
+    "like:no_hand": 22,
+    "ok:no_hand": 13,
+    "no_gesture:no_hand": 28,
+    "three:no_hand": 27,
+    "call:no_hand": 22
+  },
+  "subject_group_sessions": 2063,
+  "output_label": "none",
+  "runtime_note": "Laptop MediaPipe landmarks; separate experiment, not Nano-shift correction."
+}

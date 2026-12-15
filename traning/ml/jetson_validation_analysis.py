@@ -35,20 +35,24 @@ def build_parser():
         "--output-dir", type=Path, default=Path("results/jetson/analysis")
     )
     parser.add_argument("--inspect-count", type=int, default=40)
+    parser.add_argument(
+        "--model", type=Path, default=Path("models/gesture_classifier.pth")
+    )
+    parser.add_argument(
+        "--metadata", type=Path, default=Path("models/metadata.json")
+    )
     return parser
 
 
-def model_probabilities(features):
-    metadata = json.loads(
-        Path("models/metadata.json").read_text(encoding="utf-8")
-    )
+def model_probabilities(features, model_path, metadata_path):
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     model = GestureClassifierModel(metadata["input_dim"], len(metadata["labels"]))
     try:
         state = torch.load(
-            "models/gesture_classifier.pth", map_location="cpu", weights_only=True
+            model_path, map_location="cpu", weights_only=True
         )
     except TypeError:
-        state = torch.load("models/gesture_classifier.pth", map_location="cpu")
+        state = torch.load(model_path, map_location="cpu")
     model.load_state_dict(state)
     model.eval()
     with torch.no_grad():
@@ -342,7 +346,7 @@ def main():
     rows = load_rows(args.data)
     rows.sort(key=lambda row: float(row["timestamp"]))
     features, targets = rows_to_arrays(rows)
-    probabilities = model_probabilities(features)
+    probabilities = model_probabilities(features, args.model, args.metadata)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     sweep = save_threshold_sweep(args.output_dir, targets, probabilities)
     reports, total_false = inspect_false_frames(
@@ -359,6 +363,7 @@ def main():
     )
     summary = {
         "device": "jetson",
+        "model": str(args.model),
         "samples": len(rows),
         "threshold_sweep": sweep,
         "raw_none_to_gesture_frames": total_false,

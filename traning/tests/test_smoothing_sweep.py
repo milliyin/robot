@@ -1,9 +1,14 @@
 import unittest
 
-from ml.smoothing_sweep import calculate_metrics, smooth_predictions
+from ml.smoothing_sweep import build_parser, calculate_metrics, smooth_predictions
 
 
 class SmoothingSweepTest(unittest.TestCase):
+    def test_augmentation_can_be_disabled_for_candidate_replay(self) -> None:
+        args = build_parser().parse_args(["--augment-mode", "off"])
+
+        self.assertEqual(args.augment_mode, "off")
+
     def test_calculates_safety_rates(self) -> None:
         targets = ["Unknown", "Unknown", "Open Palm", "Fist"]
         predictions = ["Unknown", "Fist", "Unknown", "Fist"]

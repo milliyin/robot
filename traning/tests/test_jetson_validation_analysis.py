@@ -1,11 +1,24 @@
 import unittest
 
 import numpy as np
+from pathlib import Path
 
-from ml.jetson_validation_analysis import threshold_metrics, threshold_predictions
+from ml.jetson_validation_analysis import (
+    build_parser,
+    threshold_metrics,
+    threshold_predictions,
+)
 
 
 class JetsonValidationAnalysisTest(unittest.TestCase):
+    def test_accepts_separate_candidate_model(self):
+        args = build_parser().parse_args(
+            ["--model", "models/candidate.pth", "--metadata", "models/candidate.json"]
+        )
+
+        self.assertEqual(args.model, Path("models/candidate.pth"))
+        self.assertEqual(args.metadata, Path("models/candidate.json"))
+
     def test_threshold_converts_low_confidence_to_none(self):
         probabilities = np.asarray(
             [[0.60, 0.20, 0.20], [0.45, 0.40, 0.15], [0.10, 0.10, 0.80]]

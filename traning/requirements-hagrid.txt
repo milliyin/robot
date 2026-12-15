@@ -1,0 +1,3 @@
+# Optional laptop-only HaGRID augmentation tooling.
+# HaGRID sample source: CC BY-SA 4.0.
+pyarrow==18.1.0

@@ -30,3 +30,7 @@ traning/report/latex/*.xdv
 traning/report/latex/*.synctex.gz
 traning/report/latex/*.fls
 traning/report/latex/*.fdb_latexmk
+
+# External HaGRID source archive and selected image cache
+traning/external/hagrid/
+traning/data/hagrid_selected_images/
