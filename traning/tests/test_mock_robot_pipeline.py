@@ -23,6 +23,13 @@ def smoothers(window_size: int = 1):
     )
 
 
+def smoothers_with_hand_lost_frames(hand_lost_frames: int):
+    return (
+        GestureSmoother(0.8, window_size=1, hand_lost_frames=hand_lost_frames),
+        GestureSmoother(0.8, window_size=1, hand_lost_frames=hand_lost_frames),
+    )
+
+
 class MockRobotPipelineTest(unittest.TestCase):
     def test_existing_gesture_mapping(self) -> None:
         self.assertEqual(gesture_to_command("Open Palm"), "pickup")
@@ -78,6 +85,31 @@ class MockRobotPipelineTest(unittest.TestCase):
         emit_mock_command([detection("Open Palm")], display_smoother, command_smoother, controller, gate, 0.0)
         emit_mock_command([], display_smoother, command_smoother, controller, gate, 1.0)
         emit_mock_command([detection("Open Palm")], display_smoother, command_smoother, controller, gate, 2.0)
+
+        self.assertEqual(controller.commands, ["pickup", "pickup"])
+
+    def test_short_hand_loss_does_not_rearm_held_gesture(self) -> None:
+        controller = MockRobotController()
+        display_smoother, command_smoother = smoothers_with_hand_lost_frames(3)
+        gate = GestureCommandGate(0.0)
+
+        emit_mock_command([detection("Open Palm")], display_smoother, command_smoother, controller, gate, 0.0)
+        emit_mock_command([], display_smoother, command_smoother, controller, gate, 1.0)
+        emit_mock_command([], display_smoother, command_smoother, controller, gate, 2.0)
+        emit_mock_command([detection("Open Palm")], display_smoother, command_smoother, controller, gate, 3.0)
+
+        self.assertEqual(controller.commands, ["pickup"])
+
+    def test_configured_hand_loss_rearms_held_gesture(self) -> None:
+        controller = MockRobotController()
+        display_smoother, command_smoother = smoothers_with_hand_lost_frames(3)
+        gate = GestureCommandGate(0.0)
+
+        emit_mock_command([detection("Open Palm")], display_smoother, command_smoother, controller, gate, 0.0)
+        emit_mock_command([], display_smoother, command_smoother, controller, gate, 1.0)
+        emit_mock_command([], display_smoother, command_smoother, controller, gate, 2.0)
+        emit_mock_command([], display_smoother, command_smoother, controller, gate, 3.0)
+        emit_mock_command([detection("Open Palm")], display_smoother, command_smoother, controller, gate, 4.0)
 
         self.assertEqual(controller.commands, ["pickup", "pickup"])
 

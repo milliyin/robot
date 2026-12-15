@@ -2,7 +2,6 @@
 
 import argparse
 import time
-from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Optional, Sequence, Tuple
 
@@ -17,15 +16,22 @@ from .gesture_callback import gesture_to_command
 from .smoothing import GestureSmoother
 
 
-@dataclass
 class Detection:
     """One classified hand and its timing data."""
 
-    points: np.ndarray
-    handedness: str
-    label: str
-    confidence: float
-    classification_ms: float
+    def __init__(
+        self,
+        points: np.ndarray,
+        handedness: str,
+        label: str,
+        confidence: float,
+        classification_ms: float,
+    ) -> None:
+        self.points = points
+        self.handedness = handedness
+        self.label = label
+        self.confidence = confidence
+        self.classification_ms = classification_ms
 
 
 class MockRobotController:
@@ -52,7 +58,11 @@ def emit_mock_command(
     if len(detections) != 1:
         display_smoother.hand_lost()
         command_smoother.hand_lost()
-        gate.reset()
+        if len(detections) > 1 or (
+            command_smoother.missing_frames
+            >= command_smoother.hand_lost_frames
+        ):
+            gate.reset()
         return "Unknown"
     detection = detections[0]
     smoothed = display_smoother.update(detection.label, detection.confidence)

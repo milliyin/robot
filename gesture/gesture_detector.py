@@ -221,7 +221,11 @@ def mediapipe_worker():
                 active_smoother.hand_lost()
                 if active_command_gate is not None:
                     active_command_smoother.hand_lost()
-                    active_command_gate.reset()
+                    if (
+                        active_command_smoother.missing_frames
+                        >= active_command_smoother.hand_lost_frames
+                    ):
+                        active_command_gate.reset()
 
             with shared_lock:
                 latest_hands = detected_hands
