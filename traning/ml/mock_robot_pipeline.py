@@ -76,7 +76,10 @@ def emit_mock_command(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Safe mock-robot gesture pipeline.")
-    parser.add_argument("--backend", choices=("pytorch", "onnx"), default="onnx")
+    parser.add_argument(
+        "--backend", choices=("pytorch", "onnx", "tensorrt"), default="onnx"
+    )
+    parser.add_argument("--engine", type=Path, help="TensorRT engine path")
     parser.add_argument(
         "--camera-source", choices=("csi", "usb", "video"), default="usb"
     )
@@ -107,6 +110,7 @@ def draw_detection(frame, detection: Detection, connections) -> None:
 
 def run_pipeline(
     backend: str,
+    engine: Optional[Path],
     camera_source: str,
     camera_index: int,
     sensor_id: int,
@@ -118,7 +122,12 @@ def run_pipeline(
     min_hold_ms: float,
 ) -> int:
     """Run webcam, MediaPipe, classifier, smoothing, and mock callback."""
-    classifier = create_classifier(backend)
+    if backend == "tensorrt" and engine is not None:
+        from .tensorrt_classifier import TensorRTClassifier
+
+        classifier = TensorRTClassifier(engine)
+    else:
+        classifier = create_classifier(backend)
     display_smoother = GestureSmoother(
         confidence_threshold, smoothing_window, hand_lost_frames
     )
@@ -218,6 +227,7 @@ def main() -> int:
     args = build_parser().parse_args()
     return run_pipeline(
         args.backend,
+        args.engine,
         args.camera_source,
         args.camera,
         args.sensor_id,

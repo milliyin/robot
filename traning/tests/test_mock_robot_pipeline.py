@@ -7,6 +7,7 @@ from ml.command_gate import GestureCommandGate
 from ml.mock_robot_pipeline import (
     Detection,
     MockRobotController,
+    build_parser,
     emit_mock_command,
 )
 from ml.smoothing import GestureSmoother
@@ -31,6 +32,14 @@ def smoothers_with_hand_lost_frames(hand_lost_frames: int):
 
 
 class MockRobotPipelineTest(unittest.TestCase):
+    def test_accepts_explicit_tensorrt_engine(self) -> None:
+        args = build_parser().parse_args(
+            ["--backend", "tensorrt", "--engine", "model.engine"]
+        )
+
+        self.assertEqual(args.backend, "tensorrt")
+        self.assertEqual(args.engine.name, "model.engine")
+
     def test_existing_gesture_mapping(self) -> None:
         self.assertEqual(gesture_to_command("Open Palm"), "pickup")
         self.assertEqual(gesture_to_command("Fist"), "drop")
