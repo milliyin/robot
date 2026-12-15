@@ -1,0 +1,43 @@
+{
+  "source": "data\\jetson_validation_session.csv",
+  "output": "data\\rule_labeled.csv",
+  "source_modified": false,
+  "thresholds": {
+    "finger_low": 1.4,
+    "finger_high": 1.6,
+    "thumb_low": 0.5,
+    "thumb_high": 0.8,
+    "thumb_policy": "metadata"
+  },
+  "counts": {
+    "Open Palm": 621,
+    "discard": 147,
+    "none": 210,
+    "Fist": 603
+  },
+  "fractions": {
+    "Open Palm": 0.3927893738140417,
+    "discard": 0.09297912713472485,
+    "none": 0.13282732447817835,
+    "Fist": 0.38140417457305503
+  },
+  "discard_fraction": 0.09297912713472485,
+  "agreement_counts": {
+    "Fist -> Fist": 425,
+    "Fist -> Open Palm": 8,
+    "Fist -> discard": 68,
+    "Fist -> none": 4,
+    "Open Palm -> Fist": 9,
+    "Open Palm -> Open Palm": 500,
+    "Open Palm -> discard": 19,
+    "Open Palm -> none": 5,
+    "none -> Fist": 169,
+    "none -> Open Palm": 113,
+    "none -> discard": 60,
+    "none -> none": 201
+  },
+  "review_examples": 30,
+  "seed": 42,
+  "warning": "Thresholds are provisional; do not retrain until counts and rendered examples are approved.",
+  "thumb_finding": "Thumb score did not separate human Open Palm and Fist; default policy records it as metadata only."
+}
