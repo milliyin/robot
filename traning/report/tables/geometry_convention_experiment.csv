@@ -1,0 +1,4 @@
+evaluation,accuracy,none_recall,threshold_0_80_accuracy,threshold_0_80_none_recall,decision
+"accepted model, original Nano labels",0.8127767235926628,0.5543278084714549,n/a,n/a,historical ontology
+"accepted model, cleaned Nano labels",0.8614800759013282,0.6642857142857144,0.868437697659709,0.7547619047619047,accepted model retained
+"geometry candidate, cleaned Nano labels",0.8646426312460468,0.6404761904761904,0.8551549652118912,0.75,reject candidate

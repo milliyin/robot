@@ -521,6 +521,38 @@ def optimization_artifacts() -> None:
                 }
             ],
         )
+    geometry_path = RESULTS / "geometry_convention" / "comparison.json"
+    if geometry_path.exists():
+        geometry = json.loads(geometry_path.read_text(encoding="utf-8"))
+        write_table(
+            "geometry_convention_experiment",
+            [
+                {
+                    "evaluation": "accepted model, original Nano labels",
+                    "accuracy": geometry["accepted_model_original_nano_labels"]["accuracy"],
+                    "none_recall": geometry["accepted_model_original_nano_labels"]["none_recall"],
+                    "threshold_0_80_accuracy": "n/a",
+                    "threshold_0_80_none_recall": "n/a",
+                    "decision": "historical ontology",
+                },
+                {
+                    "evaluation": "accepted model, cleaned Nano labels",
+                    "accuracy": geometry["accepted_model_cleaned_nano_labels"]["accuracy"],
+                    "none_recall": geometry["accepted_model_cleaned_nano_labels"]["none_recall"],
+                    "threshold_0_80_accuracy": geometry["accepted_model_cleaned_nano_labels"]["threshold_0_80"]["accuracy"],
+                    "threshold_0_80_none_recall": geometry["accepted_model_cleaned_nano_labels"]["threshold_0_80"]["none_recall"],
+                    "decision": "accepted model retained",
+                },
+                {
+                    "evaluation": "geometry candidate, cleaned Nano labels",
+                    "accuracy": geometry["geometry_candidate_cleaned_nano_labels"]["accuracy"],
+                    "none_recall": geometry["geometry_candidate_cleaned_nano_labels"]["none_recall"],
+                    "threshold_0_80_accuracy": geometry["geometry_candidate_cleaned_nano_labels"]["threshold_0_80"]["accuracy"],
+                    "threshold_0_80_none_recall": geometry["geometry_candidate_cleaned_nano_labels"]["threshold_0_80"]["none_recall"],
+                    "decision": "reject candidate",
+                },
+            ],
+        )
 
 
 def smoothing_artifacts() -> None:
@@ -642,6 +674,11 @@ def markdown_documents(rows: Sequence[dict]) -> None:
     audited = json.loads(
         (RESULTS / "audited" / "retrain_metrics.json").read_text(encoding="utf-8")
     )
+    geometry = json.loads(
+        (RESULTS / "geometry_convention" / "comparison.json").read_text(
+            encoding="utf-8"
+        )
+    )
     data_summary = f"""# Data summary
 
 - Dataset frames: {len(rows)} across sessions {', '.join(map(str, sorted({int(row['session_id']) for row in rows})))}.
@@ -658,6 +695,7 @@ def markdown_documents(rows: Sequence[dict]) -> None:
 - Laptop benchmark values are not Jetson values.
 - Jetson constraints (Nano 4GB, Ubuntu 18.04, L4T 32.7, JetPack 4.6.x, Python 3.6, CUDA 10.2, TensorRT 8.2, NVIDIA PyTorch around 1.10, and community MediaPipe) are deployment risks **to verify on device**, not results.
 - Group-level geometric relabeling was tested on a copy and rejected: viewed-test accuracy fell from {audited['before_current_model']['accuracy']:.2%} to {audited['viewed_test_reporting_only']['accuracy']:.2%}; none-to-gesture error rose from {audited['before_current_model']['none_to_gesture_error_rate']:.2%} to {audited['viewed_test_reporting_only']['none_to_gesture_error_rate']:.2%}.
+- A narrow convention experiment relabelled only none rows with all five extension checks true. Re-scoring the accepted model on cleaned Nano labels increased none recall from {geometry['accepted_model_original_nano_labels']['none_recall']:.2%} to {geometry['accepted_model_cleaned_nano_labels']['none_recall']:.2%}. The separately retrained candidate did not improve cleaned thresholded metrics and was rejected; see `tables/geometry_convention_experiment.csv`.
 """
     path = REPORT / "data_summary.md"
     path.write_text(data_summary, encoding="utf-8")
@@ -691,6 +729,8 @@ Figures `figures/final_configuration_history.png` and `figures/session1_heldout_
 Table `tables/optimization_stages.csv` and Figure `figures/optimization_stages.png` show accuracy improving from 85.37% to {metrics['test']['accuracy']:.2%}; macro F1 improved from 0.852 to {metrics['test']['classification_report']['macro avg']['f1-score']:.3f}. V1 scalar values and its confusion matrix are sourced from `results/v1_earlier_run_metrics.json`, transcribed from the earlier run log. V1 per-class report and prediction-derived curves remain TBD because its checkpoint and predictions are unavailable. Table `tables/augmentation_single_fold.csv` shows augmentation improved the single fold from 88.02%/0.886 to 89.30%/0.896. **Why augmentation:** it improved both fold accuracy and macro F1 without consulting test sessions.
 
 The later group-level label-audit experiment is reported in `tables/audited_retrain_before_after.csv` and was rejected. Although it enabled three LOSO folds, viewed-test accuracy fell to {audited['viewed_test_reporting_only']['accuracy']:.2%} and none-to-gesture error rose to {audited['viewed_test_reporting_only']['none_to_gesture_error_rate']:.2%}. The relabel rule converted deliberate hard-negative relaxed/claw poses into gestures, producing a severe distribution mismatch.
+
+The subsequent narrow geometry-convention experiment changed only none rows whose five extension checks were all true. This improved interpretation of the Nano validation labels, but the retrained model did not outperform the accepted model on the cleaned Nano threshold metrics. The old viewed test retained the previous ontology and was not treated as a fair model-selection set for this experiment.
 
 ## Evaluation
 Table `tables/final_per_class_metrics.csv` and Figures `figures/final_per_class_metrics.png`, `figures/confusion_counts_v2_rule.png`, `figures/precision_recall_curves.png`, and `figures/reliability_diagram.png` characterize the final model. Train accuracy was {metrics['train']['accuracy']:.2%} and viewed-test accuracy was {metrics['test']['accuracy']:.2%}, as listed in `tables/train_test_gap.csv`.

@@ -1,13 +1,13 @@
 \chapter{Labelling Protocol}
 \section{Command classes}
 \begin{description}
-\item[Open Palm] A deliberate, held open-palm command pose with four non-thumb fingers visibly extended.
+\item[Open Palm] Under the revised experimental convention, any fully extended hand was Open Palm regardless of intent.
 \item[Fist] A deliberate, held closed-fist command pose with non-thumb fingers folded.
-\item[none] Any non-command pose, including relaxed open hands, pointing, one-to-three extended fingers, claws, loose fists, partial closures, and transitions.
+\item[none] No intentional Open Palm or Fist, including partial fists, bent-finger poses, finger counts, pointing, claws, loose fists, partial closures, and transitions. Fully extended hands were excluded from none under the revised convention.
 \end{description}
 
 \section{Review guidance}
-Ambiguous frames should not be relabeled automatically from geometry alone. Review should consider the intended command semantics and temporal context. None-to-Fist proposals should retain loose-fist and claw hard negatives unless a reviewer confirms a deliberate Fist command. Where uncertainty remains, exclusion from training is preferable to inventing a label.
+The revised convention permits one narrow automatic rule: rows already labelled none with all five finger-extension checks true may be copied to Open Palm. Other geometry disagreements remain ambiguous and require review. None-to-Fist proposals should retain loose-fist and claw hard negatives unless a reviewer confirms a deliberate Fist command. Where uncertainty remains, exclusion from training is preferable to inventing a label.
 
 \section{Session protection}
 Viewed test sessions must never be relabeled. Fresh-test data must remain unread until final evaluation is explicitly authorized. Any approved training-label change must be applied to a copy, with original hashes retained.

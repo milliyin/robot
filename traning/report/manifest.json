@@ -220,6 +220,8 @@
     "tables/final_configuration_history.tex",
     "tables/final_per_class_metrics.csv",
     "tables/final_per_class_metrics.tex",
+    "tables/geometry_convention_experiment.csv",
+    "tables/geometry_convention_experiment.tex",
     "tables/jetson_deployment_constraints.csv",
     "tables/jetson_deployment_constraints.tex",
     "tables/model_training_configuration.csv",

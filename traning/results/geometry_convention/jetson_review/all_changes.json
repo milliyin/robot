@@ -1,0 +1,1847 @@
+[
+  {
+    "csv_row": 1040,
+    "session_id": 1,
+    "timestamp": "1797338377.685473",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2240659866884727,
+      "index": 1.2719153848616722,
+      "middle": 1.309369298520477,
+      "ring": 1.2613839747864397,
+      "pinky": 1.2922256961433947
+    }
+  },
+  {
+    "csv_row": 1043,
+    "session_id": 1,
+    "timestamp": "1797338378.346825",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1573583647056427,
+      "index": 1.1251554228021245,
+      "middle": 1.4306930105413178,
+      "ring": 1.3720747380334055,
+      "pinky": 1.3596859372581205
+    }
+  },
+  {
+    "csv_row": 1305,
+    "session_id": 1,
+    "timestamp": "1797338387.949794",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1417526300793523,
+      "index": 1.8981440994172465,
+      "middle": 2.497674326544346,
+      "ring": 1.694307207567168,
+      "pinky": 1.3427504349465438
+    }
+  },
+  {
+    "csv_row": 1306,
+    "session_id": 1,
+    "timestamp": "1797338388.208872",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1570010826501875,
+      "index": 1.4599333137052455,
+      "middle": 1.5487790854761816,
+      "ring": 1.51208414192208,
+      "pinky": 1.4386099772904448
+    }
+  },
+  {
+    "csv_row": 1307,
+    "session_id": 1,
+    "timestamp": "1797338388.250046",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.267079734358578,
+      "index": 1.38385022815557,
+      "middle": 1.378458987219398,
+      "ring": 1.3930287555941425,
+      "pinky": 1.389267790645337
+    }
+  },
+  {
+    "csv_row": 1308,
+    "session_id": 1,
+    "timestamp": "1797338388.281978",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2496883497606115,
+      "index": 1.4589470641179187,
+      "middle": 1.5267834924100727,
+      "ring": 1.5786662137266942,
+      "pinky": 1.5042462434316393
+    }
+  },
+  {
+    "csv_row": 1309,
+    "session_id": 1,
+    "timestamp": "1797338388.374559",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1538226244864094,
+      "index": 1.4083486646641954,
+      "middle": 1.5340565216659285,
+      "ring": 1.5317348904547172,
+      "pinky": 1.4810918962954516
+    }
+  },
+  {
+    "csv_row": 1310,
+    "session_id": 1,
+    "timestamp": "1797338388.406677",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2301524063867475,
+      "index": 1.4044807285499856,
+      "middle": 1.4625110554685385,
+      "ring": 1.4635479969140608,
+      "pinky": 1.4162174209541658
+    }
+  },
+  {
+    "csv_row": 1311,
+    "session_id": 1,
+    "timestamp": "1797338388.450393",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.162346739915445,
+      "index": 1.370723495788413,
+      "middle": 1.44698344005318,
+      "ring": 1.444144435478834,
+      "pinky": 1.4092100260052107
+    }
+  },
+  {
+    "csv_row": 1312,
+    "session_id": 1,
+    "timestamp": "1797338388.484122",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1944727318767592,
+      "index": 1.3607907718086427,
+      "middle": 1.4023311253650488,
+      "ring": 1.4177620481183564,
+      "pinky": 1.3959897742701644
+    }
+  },
+  {
+    "csv_row": 1313,
+    "session_id": 1,
+    "timestamp": "1797338388.517406",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.163903986839281,
+      "index": 1.3473781773225117,
+      "middle": 1.3937888037869661,
+      "ring": 1.4031082707452898,
+      "pinky": 1.381761853747662
+    }
+  },
+  {
+    "csv_row": 1314,
+    "session_id": 1,
+    "timestamp": "1797338388.546839",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1945190804934804,
+      "index": 1.3460059798255948,
+      "middle": 1.38019918519907,
+      "ring": 1.385511989740771,
+      "pinky": 1.3604535010367484
+    }
+  },
+  {
+    "csv_row": 1315,
+    "session_id": 1,
+    "timestamp": "1797338388.575456",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1594265878483108,
+      "index": 1.3210021264967267,
+      "middle": 1.3681378281440197,
+      "ring": 1.3783521402422148,
+      "pinky": 1.3468533246659482
+    }
+  },
+  {
+    "csv_row": 1316,
+    "session_id": 1,
+    "timestamp": "1797338388.610324",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1612721294894972,
+      "index": 1.3161967806582255,
+      "middle": 1.3621608748236695,
+      "ring": 1.3613979986870248,
+      "pinky": 1.34750190247714
+    }
+  },
+  {
+    "csv_row": 1317,
+    "session_id": 1,
+    "timestamp": "1797338388.662407",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1740394382541723,
+      "index": 1.3171456106180657,
+      "middle": 1.36356168996946,
+      "ring": 1.3618227046146472,
+      "pinky": 1.3512042260207002
+    }
+  },
+  {
+    "csv_row": 1318,
+    "session_id": 1,
+    "timestamp": "1797338388.694431",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1563410705834944,
+      "index": 1.2949345934500955,
+      "middle": 1.3340818021592196,
+      "ring": 1.344268114143146,
+      "pinky": 1.348815261455466
+    }
+  },
+  {
+    "csv_row": 1319,
+    "session_id": 1,
+    "timestamp": "1797338388.724846",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1581841571790377,
+      "index": 1.306865806060375,
+      "middle": 1.3300241768668195,
+      "ring": 1.3389874698258102,
+      "pinky": 1.353160569089028
+    }
+  },
+  {
+    "csv_row": 1320,
+    "session_id": 1,
+    "timestamp": "1797338388.769611",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1662071208521172,
+      "index": 1.3060782918834581,
+      "middle": 1.331859516270933,
+      "ring": 1.337246136612979,
+      "pinky": 1.3449910209581253
+    }
+  },
+  {
+    "csv_row": 1321,
+    "session_id": 1,
+    "timestamp": "1797338388.808903",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1599529653322906,
+      "index": 1.3145682985089586,
+      "middle": 1.3302857208582841,
+      "ring": 1.3377260043652475,
+      "pinky": 1.3377329965653835
+    }
+  },
+  {
+    "csv_row": 1322,
+    "session_id": 1,
+    "timestamp": "1797338388.837331",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1528686616302362,
+      "index": 1.302293886119433,
+      "middle": 1.3250171538511457,
+      "ring": 1.337372744290634,
+      "pinky": 1.3427858918893696
+    }
+  },
+  {
+    "csv_row": 1323,
+    "session_id": 1,
+    "timestamp": "1797338388.871075",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.156109609000017,
+      "index": 1.3129688664293544,
+      "middle": 1.342106992514264,
+      "ring": 1.337485501933915,
+      "pinky": 1.3486875307480157
+    }
+  },
+  {
+    "csv_row": 1324,
+    "session_id": 1,
+    "timestamp": "1797338388.908885",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1960594885706286,
+      "index": 1.3019666040745452,
+      "middle": 1.3278866208300513,
+      "ring": 1.332828105164565,
+      "pinky": 1.3415360517054369
+    }
+  },
+  {
+    "csv_row": 1325,
+    "session_id": 1,
+    "timestamp": "1797338388.942226",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2299609364280422,
+      "index": 1.300371384775535,
+      "middle": 1.3427559750948603,
+      "ring": 1.3317533790536467,
+      "pinky": 1.3131325507843759
+    }
+  },
+  {
+    "csv_row": 1326,
+    "session_id": 1,
+    "timestamp": "1797338388.976018",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2206997067857737,
+      "index": 1.2735559512284593,
+      "middle": 1.352293511136519,
+      "ring": 1.3389361304481955,
+      "pinky": 1.295458115692118
+    }
+  },
+  {
+    "csv_row": 1327,
+    "session_id": 1,
+    "timestamp": "1797338389.008982",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2236629779213513,
+      "index": 1.2938027681401363,
+      "middle": 1.368823986165314,
+      "ring": 1.334404222289994,
+      "pinky": 1.2916480069186098
+    }
+  },
+  {
+    "csv_row": 1328,
+    "session_id": 1,
+    "timestamp": "1797338389.041538",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2305439023105749,
+      "index": 1.3021210229208682,
+      "middle": 1.3661881128955153,
+      "ring": 1.3444062848479104,
+      "pinky": 1.2667075902474287
+    }
+  },
+  {
+    "csv_row": 1329,
+    "session_id": 1,
+    "timestamp": "1797338389.074608",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2296725393791494,
+      "index": 1.3203946721036668,
+      "middle": 1.3792669613359732,
+      "ring": 1.366412425948854,
+      "pinky": 1.302643403319096
+    }
+  },
+  {
+    "csv_row": 1330,
+    "session_id": 1,
+    "timestamp": "1797338389.110487",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2322807717113222,
+      "index": 1.3032239382529673,
+      "middle": 1.3581383215097524,
+      "ring": 1.3593911899284974,
+      "pinky": 1.308946680116293
+    }
+  },
+  {
+    "csv_row": 1331,
+    "session_id": 1,
+    "timestamp": "1797338389.144370",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2243940261346076,
+      "index": 1.3160465418755225,
+      "middle": 1.3597672190846195,
+      "ring": 1.3526943131479772,
+      "pinky": 1.3304622710470382
+    }
+  },
+  {
+    "csv_row": 1332,
+    "session_id": 1,
+    "timestamp": "1797338389.179715",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2289807278247171,
+      "index": 1.3320918532142987,
+      "middle": 1.36490161857489,
+      "ring": 1.3633565973327384,
+      "pinky": 1.33872260743292
+    }
+  },
+  {
+    "csv_row": 1333,
+    "session_id": 1,
+    "timestamp": "1797338389.217743",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.228007510975522,
+      "index": 1.3244408502914435,
+      "middle": 1.3606401496536673,
+      "ring": 1.3710019335934651,
+      "pinky": 1.3472165259690232
+    }
+  },
+  {
+    "csv_row": 1334,
+    "session_id": 1,
+    "timestamp": "1797338389.251765",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2395489776773145,
+      "index": 1.3313291386929589,
+      "middle": 1.3647645336082972,
+      "ring": 1.3726857216448505,
+      "pinky": 1.348210435211422
+    }
+  },
+  {
+    "csv_row": 1335,
+    "session_id": 1,
+    "timestamp": "1797338389.285191",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2328442439396357,
+      "index": 1.3202910920903237,
+      "middle": 1.3579728795181145,
+      "ring": 1.3718144665425074,
+      "pinky": 1.369535507718343
+    }
+  },
+  {
+    "csv_row": 1336,
+    "session_id": 1,
+    "timestamp": "1797338389.333876",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2453912057291756,
+      "index": 1.3203143174405703,
+      "middle": 1.356205445445647,
+      "ring": 1.3592063764057198,
+      "pinky": 1.3429772970864067
+    }
+  },
+  {
+    "csv_row": 1337,
+    "session_id": 1,
+    "timestamp": "1797338389.372440",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.218932500415754,
+      "index": 1.3147968383973907,
+      "middle": 1.3571113824527437,
+      "ring": 1.362065405600996,
+      "pinky": 1.346241505233132
+    }
+  },
+  {
+    "csv_row": 1338,
+    "session_id": 1,
+    "timestamp": "1797338389.408957",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2265233885514442,
+      "index": 1.3230841221254481,
+      "middle": 1.3689617512786696,
+      "ring": 1.3669670061014865,
+      "pinky": 1.3377572194022944
+    }
+  },
+  {
+    "csv_row": 1339,
+    "session_id": 1,
+    "timestamp": "1797338389.441937",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2356540061359715,
+      "index": 1.3084942027090911,
+      "middle": 1.3407412578238396,
+      "ring": 1.290610423483571,
+      "pinky": 1.2425526893822498
+    }
+  },
+  {
+    "csv_row": 1370,
+    "session_id": 1,
+    "timestamp": "1797338390.519448",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2303086883086458,
+      "index": 1.319744930302944,
+      "middle": 1.4209014503282373,
+      "ring": 1.3935395741017926,
+      "pinky": 1.1290971448594347
+    }
+  },
+  {
+    "csv_row": 1372,
+    "session_id": 1,
+    "timestamp": "1797338390.586793",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.235776195765681,
+      "index": 1.320420863817533,
+      "middle": 1.41991474552188,
+      "ring": 1.432045145275861,
+      "pinky": 1.143018553101677
+    }
+  },
+  {
+    "csv_row": 1373,
+    "session_id": 1,
+    "timestamp": "1797338390.620131",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2391884940523772,
+      "index": 1.313869823473719,
+      "middle": 1.4155103294612776,
+      "ring": 1.3890094849949963,
+      "pinky": 1.1590930273085573
+    }
+  },
+  {
+    "csv_row": 1380,
+    "session_id": 1,
+    "timestamp": "1797338390.847492",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2681445966656189,
+      "index": 1.3795529295436253,
+      "middle": 1.4406421495570494,
+      "ring": 1.4345193981753321,
+      "pinky": 1.3582348950977818
+    }
+  },
+  {
+    "csv_row": 1381,
+    "session_id": 1,
+    "timestamp": "1797338390.875260",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.257449103451135,
+      "index": 1.365674933626551,
+      "middle": 1.4228425787525858,
+      "ring": 1.437198635027647,
+      "pinky": 1.3727894455727243
+    }
+  },
+  {
+    "csv_row": 1382,
+    "session_id": 1,
+    "timestamp": "1797338390.907818",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2460008228866135,
+      "index": 1.3783064322882754,
+      "middle": 1.4216826081050877,
+      "ring": 1.4391050275410329,
+      "pinky": 1.37428229185374
+    }
+  },
+  {
+    "csv_row": 1383,
+    "session_id": 1,
+    "timestamp": "1797338390.938305",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2327541219865334,
+      "index": 1.3736585602079099,
+      "middle": 1.427025961573078,
+      "ring": 1.445554702426428,
+      "pinky": 1.369634885535652
+    }
+  },
+  {
+    "csv_row": 1384,
+    "session_id": 1,
+    "timestamp": "1797338390.971509",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.244997614417432,
+      "index": 1.3631812584207796,
+      "middle": 1.4193348677241138,
+      "ring": 1.4376474051959225,
+      "pinky": 1.3809512996827502
+    }
+  },
+  {
+    "csv_row": 1385,
+    "session_id": 1,
+    "timestamp": "1797338391.007501",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2618241163144277,
+      "index": 1.3694439137984211,
+      "middle": 1.4169053365015496,
+      "ring": 1.4375319340682222,
+      "pinky": 1.3494061492981309
+    }
+  },
+  {
+    "csv_row": 1386,
+    "session_id": 1,
+    "timestamp": "1797338391.042258",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2589490417190872,
+      "index": 1.376615097376085,
+      "middle": 1.4210630211059736,
+      "ring": 1.436382936753299,
+      "pinky": 1.3611212727440343
+    }
+  },
+  {
+    "csv_row": 1387,
+    "session_id": 1,
+    "timestamp": "1797338391.073292",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2452256959324195,
+      "index": 1.378662893970798,
+      "middle": 1.4369578965578877,
+      "ring": 1.4437999556777832,
+      "pinky": 1.3546372919371974
+    }
+  },
+  {
+    "csv_row": 1389,
+    "session_id": 1,
+    "timestamp": "1797338391.137915",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2115785711525011,
+      "index": 1.3544839975009146,
+      "middle": 1.4029567859280527,
+      "ring": 1.4216775511294397,
+      "pinky": 1.4068457771188165
+    }
+  },
+  {
+    "csv_row": 1390,
+    "session_id": 1,
+    "timestamp": "1797338391.171960",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.262086905650989,
+      "index": 1.3355874149682012,
+      "middle": 1.3870785931319645,
+      "ring": 1.4095667613079166,
+      "pinky": 1.4185544459334183
+    }
+  },
+  {
+    "csv_row": 1391,
+    "session_id": 1,
+    "timestamp": "1797338391.204215",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2467629393445874,
+      "index": 1.3454064516908568,
+      "middle": 1.4015935608534893,
+      "ring": 1.4284069653915028,
+      "pinky": 1.4153044558567458
+    }
+  },
+  {
+    "csv_row": 1392,
+    "session_id": 1,
+    "timestamp": "1797338391.242039",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2208945018453208,
+      "index": 1.3438408743369226,
+      "middle": 1.39282180685316,
+      "ring": 1.4130416283438367,
+      "pinky": 1.4183726985337022
+    }
+  },
+  {
+    "csv_row": 1393,
+    "session_id": 1,
+    "timestamp": "1797338391.283352",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2092401545259384,
+      "index": 1.336268826337018,
+      "middle": 1.3916492801418001,
+      "ring": 1.4082284024918774,
+      "pinky": 1.4172162935219619
+    }
+  },
+  {
+    "csv_row": 1394,
+    "session_id": 1,
+    "timestamp": "1797338391.314353",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2224225106828488,
+      "index": 1.3456340378570444,
+      "middle": 1.397026509240761,
+      "ring": 1.4136453690198048,
+      "pinky": 1.4189647324464023
+    }
+  },
+  {
+    "csv_row": 1395,
+    "session_id": 1,
+    "timestamp": "1797338391.348799",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.222884950686289,
+      "index": 1.3474536931189447,
+      "middle": 1.402126332889504,
+      "ring": 1.4222416511485825,
+      "pinky": 1.4303413449974487
+    }
+  },
+  {
+    "csv_row": 1396,
+    "session_id": 1,
+    "timestamp": "1797338391.386496",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2265556401429152,
+      "index": 1.34799493043523,
+      "middle": 1.3964801940288294,
+      "ring": 1.4175083653763594,
+      "pinky": 1.4326346643189212
+    }
+  },
+  {
+    "csv_row": 1397,
+    "session_id": 1,
+    "timestamp": "1797338391.423364",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2134272466531846,
+      "index": 1.3388182739339758,
+      "middle": 1.3809153743721359,
+      "ring": 1.427280086660551,
+      "pinky": 1.427725972107669
+    }
+  },
+  {
+    "csv_row": 1398,
+    "session_id": 1,
+    "timestamp": "1797338391.459744",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2065477501548754,
+      "index": 1.2901295826909813,
+      "middle": 1.346617255954031,
+      "ring": 1.4032626267119588,
+      "pinky": 1.42786741451468
+    }
+  },
+  {
+    "csv_row": 1408,
+    "session_id": 1,
+    "timestamp": "1797338391.871383",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2065129300457453,
+      "index": 1.247211626466245,
+      "middle": 1.2537668776449953,
+      "ring": 1.1277784794818928,
+      "pinky": 1.142164232886853
+    }
+  },
+  {
+    "csv_row": 1506,
+    "session_id": 1,
+    "timestamp": "1797338395.665131",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2067042232443634,
+      "index": 1.2834309667271404,
+      "middle": 1.2737414249920354,
+      "ring": 1.2709785493067831,
+      "pinky": 1.2966076862949667
+    }
+  },
+  {
+    "csv_row": 1507,
+    "session_id": 1,
+    "timestamp": "1797338395.699363",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.226731729688277,
+      "index": 1.3572486005013025,
+      "middle": 1.4149257703129428,
+      "ring": 1.492776905576007,
+      "pinky": 1.4815928133466991
+    }
+  },
+  {
+    "csv_row": 1508,
+    "session_id": 1,
+    "timestamp": "1797338395.789960",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.159961796482411,
+      "index": 1.3779155997010626,
+      "middle": 1.515267573359653,
+      "ring": 1.5804890045453934,
+      "pinky": 1.5457251310419056
+    }
+  },
+  {
+    "csv_row": 1509,
+    "session_id": 1,
+    "timestamp": "1797338395.831137",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2178991223291136,
+      "index": 1.3633461989387732,
+      "middle": 1.3274797673385048,
+      "ring": 1.3492656186850012,
+      "pinky": 1.3163828904531045
+    }
+  },
+  {
+    "csv_row": 1510,
+    "session_id": 1,
+    "timestamp": "1797338395.868685",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.250087954576325,
+      "index": 1.3686097557760337,
+      "middle": 1.4411365105700742,
+      "ring": 1.4523490878220326,
+      "pinky": 1.4475502998440148
+    }
+  },
+  {
+    "csv_row": 1511,
+    "session_id": 1,
+    "timestamp": "1797338395.902396",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1420753515040727,
+      "index": 1.3236731287817558,
+      "middle": 1.4689862698543796,
+      "ring": 1.4892646684848092,
+      "pinky": 1.3384840330297478
+    }
+  },
+  {
+    "csv_row": 1512,
+    "session_id": 1,
+    "timestamp": "1797338395.941739",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2155378252893247,
+      "index": 1.3770182453478215,
+      "middle": 1.4186674118733489,
+      "ring": 1.4194518511477112,
+      "pinky": 1.3513878624804534
+    }
+  },
+  {
+    "csv_row": 1513,
+    "session_id": 1,
+    "timestamp": "1797338395.977365",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2233323796425226,
+      "index": 1.416009788079213,
+      "middle": 1.51980796495325,
+      "ring": 1.5397499158159211,
+      "pinky": 1.4723772284269097
+    }
+  },
+  {
+    "csv_row": 1514,
+    "session_id": 1,
+    "timestamp": "1797338396.011195",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1848157945131472,
+      "index": 1.40614111615637,
+      "middle": 1.492430805885174,
+      "ring": 1.47634479326516,
+      "pinky": 1.3512938335181826
+    }
+  },
+  {
+    "csv_row": 1515,
+    "session_id": 1,
+    "timestamp": "1797338396.045725",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2100657530818832,
+      "index": 1.3851403354567693,
+      "middle": 1.4230984181665571,
+      "ring": 1.4606718160493295,
+      "pinky": 1.3817678508146796
+    }
+  },
+  {
+    "csv_row": 1517,
+    "session_id": 1,
+    "timestamp": "1797338396.123023",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1784503841575587,
+      "index": 1.3750959900827116,
+      "middle": 1.4685225965849402,
+      "ring": 1.5117858815454357,
+      "pinky": 1.4021760365756326
+    }
+  },
+  {
+    "csv_row": 1518,
+    "session_id": 1,
+    "timestamp": "1797338396.159666",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2194286625968302,
+      "index": 1.3790763264586638,
+      "middle": 1.408419054944847,
+      "ring": 1.404259078586825,
+      "pinky": 1.3075987664539683
+    }
+  },
+  {
+    "csv_row": 1519,
+    "session_id": 1,
+    "timestamp": "1797338396.197685",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2063166483562955,
+      "index": 1.3571755846965166,
+      "middle": 1.4000046298415774,
+      "ring": 1.4262263470157754,
+      "pinky": 1.34122701153181
+    }
+  },
+  {
+    "csv_row": 1521,
+    "session_id": 1,
+    "timestamp": "1797338396.290585",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1506907603158292,
+      "index": 1.3523064850606077,
+      "middle": 1.4312039060976272,
+      "ring": 1.4393995244187139,
+      "pinky": 1.4056824848190557
+    }
+  },
+  {
+    "csv_row": 1522,
+    "session_id": 1,
+    "timestamp": "1797338396.330042",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2268471586407346,
+      "index": 1.3578223089543144,
+      "middle": 1.3631026358910538,
+      "ring": 1.408152905978506,
+      "pinky": 1.3459833337917
+    }
+  },
+  {
+    "csv_row": 1523,
+    "session_id": 1,
+    "timestamp": "1797338396.367405",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2278372386326788,
+      "index": 1.362262413587818,
+      "middle": 1.386537376693802,
+      "ring": 1.4350057095165594,
+      "pinky": 1.3723671009952423
+    }
+  },
+  {
+    "csv_row": 1524,
+    "session_id": 1,
+    "timestamp": "1797338396.401609",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1442582822114318,
+      "index": 1.3505827882461752,
+      "middle": 1.4061460244058497,
+      "ring": 1.4399506141190102,
+      "pinky": 1.3976251655989702
+    }
+  },
+  {
+    "csv_row": 1525,
+    "session_id": 1,
+    "timestamp": "1797338396.435793",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1585742385959947,
+      "index": 1.3446983376632262,
+      "middle": 1.3800313900950174,
+      "ring": 1.3791458589946557,
+      "pinky": 1.4481671989833014
+    }
+  },
+  {
+    "csv_row": 1526,
+    "session_id": 1,
+    "timestamp": "1797338396.471790",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1409445548677979,
+      "index": 1.3404109017696832,
+      "middle": 1.3813839894219102,
+      "ring": 1.3271896507662346,
+      "pinky": 1.4399714985910088
+    }
+  },
+  {
+    "csv_row": 1527,
+    "session_id": 1,
+    "timestamp": "1797338396.505712",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2414011631841593,
+      "index": 1.3132798945056872,
+      "middle": 1.3842439871566423,
+      "ring": 1.4104571570968307,
+      "pinky": 1.4107630307213554
+    }
+  },
+  {
+    "csv_row": 1528,
+    "session_id": 1,
+    "timestamp": "1797338396.544722",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2210023148410782,
+      "index": 1.2622082355882296,
+      "middle": 1.407666367200229,
+      "ring": 1.4328086281985426,
+      "pinky": 1.3875129512659623
+    }
+  },
+  {
+    "csv_row": 1529,
+    "session_id": 1,
+    "timestamp": "1797338396.579055",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2180454817855764,
+      "index": 1.365847438112597,
+      "middle": 1.4670534434209572,
+      "ring": 1.4764086853859288,
+      "pinky": 1.4097757254981937
+    }
+  },
+  {
+    "csv_row": 1530,
+    "session_id": 1,
+    "timestamp": "1797338396.613167",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.212153978634729,
+      "index": 1.3869179351857939,
+      "middle": 1.4630240841369198,
+      "ring": 1.4830528191384693,
+      "pinky": 1.440511569056025
+    }
+  },
+  {
+    "csv_row": 1531,
+    "session_id": 1,
+    "timestamp": "1797338396.650319",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2223140932590282,
+      "index": 1.3795195464818049,
+      "middle": 1.4303000007326108,
+      "ring": 1.4764808904571225,
+      "pinky": 1.4537267984674083
+    }
+  },
+  {
+    "csv_row": 1532,
+    "session_id": 1,
+    "timestamp": "1797338396.694673",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1526158346106599,
+      "index": 1.3415948246995795,
+      "middle": 1.3671535400374548,
+      "ring": 1.408317070611801,
+      "pinky": 1.3987350932964344
+    }
+  },
+  {
+    "csv_row": 1533,
+    "session_id": 1,
+    "timestamp": "1797338396.734720",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2215732155630175,
+      "index": 1.3560949241285298,
+      "middle": 1.3483121181318207,
+      "ring": 1.4060931976389088,
+      "pinky": 1.3892527607919964
+    }
+  },
+  {
+    "csv_row": 1534,
+    "session_id": 1,
+    "timestamp": "1797338396.769557",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.217126677320738,
+      "index": 1.3405789753493436,
+      "middle": 1.4346493437256116,
+      "ring": 1.4871671687991939,
+      "pinky": 1.4012580071435696
+    }
+  },
+  {
+    "csv_row": 1535,
+    "session_id": 1,
+    "timestamp": "1797338396.804895",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.211676340075083,
+      "index": 1.3722231390906,
+      "middle": 1.4848260808096732,
+      "ring": 1.4996610653055336,
+      "pinky": 1.413546558335046
+    }
+  },
+  {
+    "csv_row": 1536,
+    "session_id": 1,
+    "timestamp": "1797338396.843299",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2284045100207206,
+      "index": 1.2817426132914145,
+      "middle": 1.4738823682425377,
+      "ring": 1.4903341056870942,
+      "pinky": 1.4459890659596693
+    }
+  },
+  {
+    "csv_row": 1537,
+    "session_id": 1,
+    "timestamp": "1797338396.890480",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.181470307136838,
+      "index": 1.2968199536156135,
+      "middle": 1.374090909005402,
+      "ring": 1.4333858803047688,
+      "pinky": 1.428605849221125
+    }
+  },
+  {
+    "csv_row": 1538,
+    "session_id": 1,
+    "timestamp": "1797338396.926042",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1626772236825575,
+      "index": 1.2199640063960562,
+      "middle": 1.3634750884153388,
+      "ring": 1.41456313133906,
+      "pinky": 1.37731936128622
+    }
+  },
+  {
+    "csv_row": 1539,
+    "session_id": 1,
+    "timestamp": "1797338396.970679",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1408735943045263,
+      "index": 1.2474965745052025,
+      "middle": 1.31636248134103,
+      "ring": 1.3408780976277896,
+      "pinky": 1.279913843275455
+    }
+  },
+  {
+    "csv_row": 1540,
+    "session_id": 1,
+    "timestamp": "1797338397.012375",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2103251648806859,
+      "index": 1.320092428831265,
+      "middle": 1.3603872988070866,
+      "ring": 1.4319769382003273,
+      "pinky": 1.3861575573570497
+    }
+  },
+  {
+    "csv_row": 1541,
+    "session_id": 1,
+    "timestamp": "1797338397.046806",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1952988249007588,
+      "index": 1.3318317008930878,
+      "middle": 1.373036062737874,
+      "ring": 1.4098614358793933,
+      "pinky": 1.4145510804163257
+    }
+  },
+  {
+    "csv_row": 1542,
+    "session_id": 1,
+    "timestamp": "1797338397.081298",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2034596145143868,
+      "index": 1.2801765393590772,
+      "middle": 1.3180108561297474,
+      "ring": 1.3027589442881253,
+      "pinky": 1.2548768814858742
+    }
+  },
+  {
+    "csv_row": 1543,
+    "session_id": 1,
+    "timestamp": "1797338397.115912",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.265384194869858,
+      "index": 1.3516426011254874,
+      "middle": 1.3882705284210919,
+      "ring": 1.420380708866578,
+      "pinky": 1.4493136109417042
+    }
+  },
+  {
+    "csv_row": 1544,
+    "session_id": 1,
+    "timestamp": "1797338397.162840",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.234962645937354,
+      "index": 1.3974786924335074,
+      "middle": 1.3946597982103512,
+      "ring": 1.4092918051177445,
+      "pinky": 1.339257897865583
+    }
+  },
+  {
+    "csv_row": 1545,
+    "session_id": 1,
+    "timestamp": "1797338397.199730",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2678086684452623,
+      "index": 1.4280233201030545,
+      "middle": 1.4531861000469175,
+      "ring": 1.524306896617795,
+      "pinky": 1.511121559061954
+    }
+  },
+  {
+    "csv_row": 1546,
+    "session_id": 1,
+    "timestamp": "1797338397.236360",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1973269438862266,
+      "index": 1.4384153605050278,
+      "middle": 1.4692870684239594,
+      "ring": 1.5664261145327156,
+      "pinky": 1.4365100097264523
+    }
+  },
+  {
+    "csv_row": 1547,
+    "session_id": 1,
+    "timestamp": "1797338397.288247",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2213472743630103,
+      "index": 1.4060005059258678,
+      "middle": 1.4803226000659524,
+      "ring": 1.5769864574439836,
+      "pinky": 1.4353061616517646
+    }
+  },
+  {
+    "csv_row": 1548,
+    "session_id": 1,
+    "timestamp": "1797338397.325799",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.240806805043113,
+      "index": 1.4097771384139033,
+      "middle": 1.5055722216733252,
+      "ring": 1.5878029763210746,
+      "pinky": 1.546836946665963
+    }
+  },
+  {
+    "csv_row": 1549,
+    "session_id": 1,
+    "timestamp": "1797338397.375776",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1847495166438011,
+      "index": 1.3321479828672207,
+      "middle": 1.3811643550198174,
+      "ring": 1.4331437275369179,
+      "pinky": 1.4534291967706863
+    }
+  },
+  {
+    "csv_row": 1550,
+    "session_id": 1,
+    "timestamp": "1797338397.416130",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.185478934737752,
+      "index": 1.3365278777443388,
+      "middle": 1.35473121218894,
+      "ring": 1.3711911555336191,
+      "pinky": 1.377035739837887
+    }
+  },
+  {
+    "csv_row": 1551,
+    "session_id": 1,
+    "timestamp": "1797338397.509884",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.215544715990521,
+      "index": 1.5039668109643793,
+      "middle": 1.5639932757279782,
+      "ring": 1.6671500852027465,
+      "pinky": 1.7207666629937963
+    }
+  },
+  {
+    "csv_row": 1552,
+    "session_id": 1,
+    "timestamp": "1797338397.602858",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.8971843145552776,
+      "index": 1.6410650262877855,
+      "middle": 1.5043877049304792,
+      "ring": 1.4004918565214608,
+      "pinky": 1.3259418050220333
+    }
+  },
+  {
+    "csv_row": 1554,
+    "session_id": 1,
+    "timestamp": "1797338397.885129",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1874518369989024,
+      "index": 1.3109976610179004,
+      "middle": 1.372220651415184,
+      "ring": 1.43810294057829,
+      "pinky": 1.476658410097617
+    }
+  },
+  {
+    "csv_row": 1556,
+    "session_id": 1,
+    "timestamp": "1797338397.987937",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.3347366268367002,
+      "index": 1.410890313684394,
+      "middle": 1.3878752910693442,
+      "ring": 1.4693223289747142,
+      "pinky": 1.3141536641076204
+    }
+  },
+  {
+    "csv_row": 1557,
+    "session_id": 1,
+    "timestamp": "1797338398.058807",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2125494115635325,
+      "index": 1.381759704312974,
+      "middle": 1.4324874392134235,
+      "ring": 1.3806551058378738,
+      "pinky": 1.3333869453450264
+    }
+  },
+  {
+    "csv_row": 1558,
+    "session_id": 1,
+    "timestamp": "1797338398.204566",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.241824128898935,
+      "index": 1.4362386385632646,
+      "middle": 1.5435859069186313,
+      "ring": 1.6354393958462072,
+      "pinky": 1.59176934398343
+    }
+  },
+  {
+    "csv_row": 1559,
+    "session_id": 1,
+    "timestamp": "1797338398.237257",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.241064113832245,
+      "index": 1.3700075786299832,
+      "middle": 1.4552965922989933,
+      "ring": 1.6385988040844788,
+      "pinky": 1.5339883759385309
+    }
+  },
+  {
+    "csv_row": 1561,
+    "session_id": 1,
+    "timestamp": "1797338398.428765",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2267415849478285,
+      "index": 1.3240193438989782,
+      "middle": 1.3500216857576766,
+      "ring": 1.2953483972081379,
+      "pinky": 1.2462066216371415
+    }
+  },
+  {
+    "csv_row": 1563,
+    "session_id": 1,
+    "timestamp": "1797338398.495352",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1818913151313697,
+      "index": 1.2972084187366653,
+      "middle": 1.3092948331207885,
+      "ring": 1.3410801581848701,
+      "pinky": 1.3785664621587466
+    }
+  },
+  {
+    "csv_row": 1566,
+    "session_id": 1,
+    "timestamp": "1797338398.708722",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2425706623409198,
+      "index": 1.292080014316254,
+      "middle": 1.2928510326419882,
+      "ring": 1.1377894855712751,
+      "pinky": 1.1443529324229993
+    }
+  },
+  {
+    "csv_row": 1569,
+    "session_id": 1,
+    "timestamp": "1797338398.884944",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2750202444006071,
+      "index": 1.412913775528103,
+      "middle": 1.5603417025956876,
+      "ring": 1.335553414008682,
+      "pinky": 1.2450514247524538
+    }
+  },
+  {
+    "csv_row": 1570,
+    "session_id": 1,
+    "timestamp": "1797338398.916938",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2048786848756505,
+      "index": 1.291310948657533,
+      "middle": 1.3647631678051162,
+      "ring": 1.358628927403078,
+      "pinky": 1.3690943844876502
+    }
+  },
+  {
+    "csv_row": 1571,
+    "session_id": 1,
+    "timestamp": "1797338398.942939",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2130760591691725,
+      "index": 1.2900234303226426,
+      "middle": 1.421003905205741,
+      "ring": 1.496066824335302,
+      "pinky": 1.4563356389723905
+    }
+  },
+  {
+    "csv_row": 1572,
+    "session_id": 1,
+    "timestamp": "1797338398.971597",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1770234640097181,
+      "index": 1.2839337261007022,
+      "middle": 1.3631307975689455,
+      "ring": 1.4017280867505457,
+      "pinky": 1.361967445153632
+    }
+  },
+  {
+    "csv_row": 1573,
+    "session_id": 1,
+    "timestamp": "1797338399.001738",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1881653142216064,
+      "index": 1.2549313443168362,
+      "middle": 1.323208721075191,
+      "ring": 1.3496605774526582,
+      "pinky": 1.3130194933940202
+    }
+  },
+  {
+    "csv_row": 1574,
+    "session_id": 1,
+    "timestamp": "1797338399.037542",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1968222973260068,
+      "index": 1.2573725697616018,
+      "middle": 1.305049347011417,
+      "ring": 1.336564429134178,
+      "pinky": 1.2926742673116236
+    }
+  },
+  {
+    "csv_row": 1575,
+    "session_id": 1,
+    "timestamp": "1797338399.158672",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2054555048791409,
+      "index": 1.3050811078602258,
+      "middle": 1.3094074777955016,
+      "ring": 1.265120174002287,
+      "pinky": 1.3350657328927156
+    }
+  },
+  {
+    "csv_row": 1576,
+    "session_id": 1,
+    "timestamp": "1797338399.195456",
+    "handedness": "Left",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1634158141309408,
+      "index": 1.3105958240320077,
+      "middle": 1.3423828335193477,
+      "ring": 1.3062981274279137,
+      "pinky": 1.278477180828943
+    }
+  },
+  {
+    "csv_row": 1577,
+    "session_id": 1,
+    "timestamp": "1797338399.280729",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.1919121431417088,
+      "index": 1.4837646413902632,
+      "middle": 1.6937416408564199,
+      "ring": 1.703341146247165,
+      "pinky": 1.5637448467683475
+    }
+  },
+  {
+    "csv_row": 1578,
+    "session_id": 1,
+    "timestamp": "1797338399.311241",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2072000952953565,
+      "index": 1.2839502260803803,
+      "middle": 1.4725476718886514,
+      "ring": 1.5741401726726274,
+      "pinky": 1.6721098885188257
+    }
+  },
+  {
+    "csv_row": 1579,
+    "session_id": 1,
+    "timestamp": "1797338399.339836",
+    "handedness": "Right",
+    "old_label": "none",
+    "new_label": "Open Palm",
+    "finger_ratios": {
+      "thumb": 1.2085133568924054,
+      "index": 1.24328211444093,
+      "middle": 1.2388671206299693,
+      "ring": 1.3930200700473725,
+      "pinky": 1.6894895392819251
+    }
+  }
+]

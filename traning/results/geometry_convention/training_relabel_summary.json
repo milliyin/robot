@@ -1,0 +1,24 @@
+{
+  "source": "data\\gesture_dataset.csv",
+  "output": "data\\gesture_dataset_geometry.csv",
+  "source_modified": false,
+  "rule": "current label none and all five finger extension ratios > 1.12 => Open Palm",
+  "training_sessions_only": true,
+  "changed_rows": 628,
+  "changed_by_session": {
+    "1": 298,
+    "7": 330
+  },
+  "before_counts": {
+    "Open Palm": 2205,
+    "Fist": 2453,
+    "none": 2728
+  },
+  "after_counts": {
+    "Open Palm": 2833,
+    "Fist": 2453,
+    "none": 2100
+  },
+  "reviewed_rows": 40,
+  "seed": 42
+}

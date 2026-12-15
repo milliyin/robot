@@ -1,0 +1,27 @@
+{
+  "settings": {
+    "threshold": 0.8,
+    "window_n": 7,
+    "hold_ms": 300,
+    "rearm_ms": 1000
+  },
+  "limitations": "Detected-hand landmark CSV has no explicit no-hand frames; re-arm by absence cannot be replayed.",
+  "commands": [
+    {
+      "frame": 15,
+      "timestamp": "1797338321.987033",
+      "true_label": "Open Palm",
+      "emitted_gesture": "Open Palm"
+    },
+    {
+      "frame": 546,
+      "timestamp": "1797338352.307482",
+      "true_label": "Fist",
+      "emitted_gesture": "Fist"
+    }
+  ],
+  "commands_emitted": 2,
+  "false_commands": 0,
+  "estimated_none_minutes": 0.25113909518171706,
+  "false_commands_per_minute": 0.0
+}

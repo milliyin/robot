@@ -1,0 +1,40 @@
+{
+  "convention": "none + all five extension ratios > 1.12 => Open Palm; other none labels unchanged",
+  "accepted_model_original_nano_labels": {
+    "accuracy": 0.8127767235926628,
+    "none_recall": 0.5543278084714549
+  },
+  "accepted_model_cleaned_nano_labels": {
+    "accuracy": 0.8614800759013282,
+    "none_recall": 0.6642857142857144,
+    "threshold_0_80": {
+      "threshold": 0.8,
+      "accuracy": 0.868437697659709,
+      "gesture_exact_recall": 0.9095607235142119,
+      "gesture_acceptance_recall": 0.9207579672695951,
+      "none_recall": 0.7547619047619047,
+      "none_to_gesture_error_rate": 0.24523809523809526,
+      "gesture_to_none_miss_rate": 0.07924203273040482
+    }
+  },
+  "geometry_candidate_cleaned_nano_labels": {
+    "accuracy": 0.8646426312460468,
+    "none_recall": 0.6404761904761904,
+    "threshold_0_80": {
+      "threshold": 0.8,
+      "accuracy": 0.8551549652118912,
+      "gesture_exact_recall": 0.8931955211024979,
+      "gesture_acceptance_recall": 0.9086993970714901,
+      "none_recall": 0.75,
+      "none_to_gesture_error_rate": 0.25,
+      "gesture_to_none_miss_rate": 0.0913006029285099
+    }
+  },
+  "geometry_candidate_old_viewed_test_reporting_only": {
+    "accuracy": 0.7209786569495055,
+    "macro_f1": 0.668334852063523,
+    "warning": "old ontology; not directly comparable"
+  },
+  "decision": "reject retrained candidate; accepted model remains deployed",
+  "source_artifacts_modified": false
+}

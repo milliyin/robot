@@ -1,0 +1,164 @@
+{
+  "train": {
+    "accuracy": 0.9835315645013724,
+    "classification_report": {
+      "Open Palm": {
+        "precision": 0.9720372836218375,
+        "recall": 0.9931972789115646,
+        "f1-score": 0.9825033647375505,
+        "support": 2205.0
+      },
+      "Fist": {
+        "precision": 0.9966685174902832,
+        "recall": 0.9939091915836102,
+        "f1-score": 0.9952869420571112,
+        "support": 1806.0
+      },
+      "none": {
+        "precision": 0.9851169383416017,
+        "recall": 0.9559834938101788,
+        "f1-score": 0.9703315881326352,
+        "support": 1454.0
+      },
+      "accuracy": 0.9835315645013724,
+      "macro avg": {
+        "precision": 0.9846075798179075,
+        "recall": 0.9810299881017844,
+        "f1-score": 0.9827072983090991,
+        "support": 5465.0
+      },
+      "weighted avg": {
+        "precision": 0.9836570139656526,
+        "recall": 0.9835315645013724,
+        "f1-score": 0.9834895271264946,
+        "support": 5465.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        2190,
+        0,
+        15
+      ],
+      [
+        5,
+        1795,
+        6
+      ],
+      [
+        58,
+        6,
+        1390
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.7209786569495055,
+    "classification_report": {
+      "Open Palm": {
+        "precision": 0.5693563009972802,
+        "recall": 1.0,
+        "f1-score": 0.7255921432697863,
+        "support": 628.0
+      },
+      "Fist": {
+        "precision": 0.9287833827893175,
+        "recall": 0.9675425038639877,
+        "f1-score": 0.9477668433005298,
+        "support": 647.0
+      },
+      "none": {
+        "precision": 0.9097222222222222,
+        "recall": 0.20278637770897834,
+        "f1-score": 0.33164556962025316,
+        "support": 646.0
+      },
+      "accuracy": 0.7209786569495055,
+      "macro avg": {
+        "precision": 0.8026206353362734,
+        "recall": 0.7234429605243221,
+        "f1-score": 0.668334852063523,
+        "support": 1921.0
+      },
+      "weighted avg": {
+        "precision": 0.8048720256358854,
+        "recall": 0.7209786569495055,
+        "f1-score": 0.6679438061236607,
+        "support": 1921.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        628,
+        0,
+        0
+      ],
+      [
+        8,
+        626,
+        13
+      ],
+      [
+        467,
+        48,
+        131
+      ]
+    ]
+  },
+  "rule_based_test": {
+    "accuracy": 0.6704841228526809,
+    "macro_f1": 0.6234859903728573,
+    "classification_report": {
+      "Open Palm": {
+        "precision": 0.5718390804597702,
+        "recall": 0.9506369426751592,
+        "f1-score": 0.7141148325358851,
+        "support": 628.0
+      },
+      "Fist": {
+        "precision": 0.864329268292683,
+        "recall": 0.8763523956723338,
+        "f1-score": 0.8702993092862624,
+        "support": 647.0
+      },
+      "none": {
+        "precision": 0.5610859728506787,
+        "recall": 0.19195046439628483,
+        "f1-score": 0.28604382929642447,
+        "support": 646.0
+      },
+      "accuracy": 0.6704841228526809,
+      "macro avg": {
+        "precision": 0.6657514405343773,
+        "recall": 0.6729799342479259,
+        "f1-score": 0.6234859903728573,
+        "support": 1921.0
+      },
+      "weighted avg": {
+        "precision": 0.6667347827046539,
+        "recall": 0.6704841228526809,
+        "f1-score": 0.6227652689569172,
+        "support": 1921.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        597,
+        4,
+        27
+      ],
+      [
+        10,
+        567,
+        70
+      ],
+      [
+        437,
+        85,
+        124
+      ]
+    ]
+  },
+  "test_viewed": true,
+  "fresh_test_session_required": true
+}

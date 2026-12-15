@@ -1,0 +1,128 @@
+{
+  "device": "jetson",
+  "model": "models\\gesture_classifier.pth",
+  "samples": 1581,
+  "threshold_sweep": [
+    {
+      "threshold": 0.5,
+      "accuracy": 0.8602150537634409,
+      "gesture_exact_recall": 0.9310938845822567,
+      "gesture_acceptance_recall": 0.9474590869939707,
+      "none_recall": 0.6642857142857143,
+      "none_to_gesture_error_rate": 0.33571428571428574,
+      "gesture_to_none_miss_rate": 0.05254091300602928
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.8633776091081594,
+      "gesture_exact_recall": 0.9302325581395349,
+      "gesture_acceptance_recall": 0.9465977605512489,
+      "none_recall": 0.6785714285714286,
+      "none_to_gesture_error_rate": 0.3214285714285714,
+      "gesture_to_none_miss_rate": 0.053402239448751075
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.8646426312460468,
+      "gesture_exact_recall": 0.9250645994832042,
+      "gesture_acceptance_recall": 0.9405684754521964,
+      "none_recall": 0.6976190476190476,
+      "none_to_gesture_error_rate": 0.3023809523809524,
+      "gesture_to_none_miss_rate": 0.059431524547803614
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.8633776091081594,
+      "gesture_exact_recall": 0.9207579672695951,
+      "gesture_acceptance_recall": 0.9354005167958657,
+      "none_recall": 0.7047619047619048,
+      "none_to_gesture_error_rate": 0.2952380952380952,
+      "gesture_to_none_miss_rate": 0.06459948320413436
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.8671726755218216,
+      "gesture_exact_recall": 0.9181739879414298,
+      "gesture_acceptance_recall": 0.9328165374677002,
+      "none_recall": 0.7261904761904762,
+      "none_to_gesture_error_rate": 0.27380952380952384,
+      "gesture_to_none_miss_rate": 0.06718346253229975
+    },
+    {
+      "threshold": 0.75,
+      "accuracy": 0.8671726755218216,
+      "gesture_exact_recall": 0.9147286821705426,
+      "gesture_acceptance_recall": 0.9276485788113695,
+      "none_recall": 0.7357142857142858,
+      "none_to_gesture_error_rate": 0.26428571428571423,
+      "gesture_to_none_miss_rate": 0.07235142118863049
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.868437697659709,
+      "gesture_exact_recall": 0.9095607235142119,
+      "gesture_acceptance_recall": 0.9207579672695951,
+      "none_recall": 0.7547619047619047,
+      "none_to_gesture_error_rate": 0.24523809523809526,
+      "gesture_to_none_miss_rate": 0.07924203273040482
+    },
+    {
+      "threshold": 0.85,
+      "accuracy": 0.8703352308665402,
+      "gesture_exact_recall": 0.905254091300603,
+      "gesture_acceptance_recall": 0.9147286821705426,
+      "none_recall": 0.7738095238095238,
+      "none_to_gesture_error_rate": 0.22619047619047616,
+      "gesture_to_none_miss_rate": 0.08527131782945736
+    },
+    {
+      "threshold": 0.9,
+      "accuracy": 0.8646426312460468,
+      "gesture_exact_recall": 0.8931955211024979,
+      "gesture_acceptance_recall": 0.8975021533161068,
+      "none_recall": 0.7857142857142857,
+      "none_to_gesture_error_rate": 0.2142857142857143,
+      "gesture_to_none_miss_rate": 0.1024978466838932
+    },
+    {
+      "threshold": 0.95,
+      "accuracy": 0.8513598987982289,
+      "gesture_exact_recall": 0.859603789836348,
+      "gesture_acceptance_recall": 0.8613264427217916,
+      "none_recall": 0.8285714285714286,
+      "none_to_gesture_error_rate": 0.17142857142857137,
+      "gesture_to_none_miss_rate": 0.13867355727820843
+    }
+  ],
+  "raw_none_to_gesture_frames": 141,
+  "inspected_frames": 0,
+  "top40_predicted_labels": {},
+  "command_replay": {
+    "settings": {
+      "threshold": 0.8,
+      "window_n": 7,
+      "hold_ms": 300,
+      "rearm_ms": 1000
+    },
+    "limitations": "Detected-hand landmark CSV has no explicit no-hand frames; re-arm by absence cannot be replayed.",
+    "commands": [
+      {
+        "frame": 15,
+        "timestamp": "1797338321.987033",
+        "true_label": "Open Palm",
+        "emitted_gesture": "Open Palm"
+      },
+      {
+        "frame": 546,
+        "timestamp": "1797338352.307482",
+        "true_label": "Fist",
+        "emitted_gesture": "Fist"
+      }
+    ],
+    "commands_emitted": 2,
+    "false_commands": 0,
+    "estimated_none_minutes": 0.25113909518171706,
+    "false_commands_per_minute": 0.0
+  },
+  "runtime_defaults_changed": false
+}

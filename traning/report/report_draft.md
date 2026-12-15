@@ -17,6 +17,8 @@ Table `tables/optimization_stages.csv` and Figure `figures/optimization_stages.p
 
 The later group-level label-audit experiment is reported in `tables/audited_retrain_before_after.csv` and was rejected. Although it enabled three LOSO folds, viewed-test accuracy fell to 67.41% and none-to-gesture error rose to 77.09%. The relabel rule converted deliberate hard-negative relaxed/claw poses into gestures, producing a severe distribution mismatch.
 
+The subsequent narrow geometry-convention experiment changed only none rows whose five extension checks were all true. This improved interpretation of the Nano validation labels, but the retrained model did not outperform the accepted model on the cleaned Nano threshold metrics. The old viewed test retained the previous ontology and was not treated as a fair model-selection set for this experiment.
+
 ## Evaluation
 Table `tables/final_per_class_metrics.csv` and Figures `figures/final_per_class_metrics.png`, `figures/confusion_counts_v2_rule.png`, `figures/precision_recall_curves.png`, and `figures/reliability_diagram.png` characterize the final model. Train accuracy was 98.72% and viewed-test accuracy was 93.55%, as listed in `tables/train_test_gap.csv`.
 
@@ -130,6 +132,8 @@ The target is an original Jetson Nano 4GB with Ubuntu 18.04, L4T 32.7, JetPack 4
 - `tables/final_configuration_history.tex`
 - `tables/final_per_class_metrics.csv`
 - `tables/final_per_class_metrics.tex`
+- `tables/geometry_convention_experiment.csv`
+- `tables/geometry_convention_experiment.tex`
 - `tables/jetson_deployment_constraints.csv`
 - `tables/jetson_deployment_constraints.tex`
 - `tables/model_training_configuration.csv`

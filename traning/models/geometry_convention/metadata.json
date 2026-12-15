@@ -1,0 +1,84 @@
+{
+  "labels": [
+    "Open Palm",
+    "Fist",
+    "none"
+  ],
+  "input_dim": 63,
+  "normalization": {
+    "wrist_origin": 0,
+    "scale_landmark_pair": [
+      0,
+      9
+    ],
+    "mirror_left": true
+  },
+  "torch_version": "2.5.1+cpu",
+  "training_date": "2026-12-15T16:41:52.287439+00:00",
+  "seed": 42,
+  "training_sessions": [
+    1,
+    2,
+    6,
+    7
+  ],
+  "cv_validation_sessions": [
+    1
+  ],
+  "selected_cv_mode": "augment_on",
+  "selected_epochs": 18,
+  "excluded_test_overlap_rows": 1921,
+  "final_test_metrics": {
+    "accuracy": 0.7209786569495055,
+    "classification_report": {
+      "Open Palm": {
+        "precision": 0.5693563009972802,
+        "recall": 1.0,
+        "f1-score": 0.7255921432697863,
+        "support": 628.0
+      },
+      "Fist": {
+        "precision": 0.9287833827893175,
+        "recall": 0.9675425038639877,
+        "f1-score": 0.9477668433005298,
+        "support": 647.0
+      },
+      "none": {
+        "precision": 0.9097222222222222,
+        "recall": 0.20278637770897834,
+        "f1-score": 0.33164556962025316,
+        "support": 646.0
+      },
+      "accuracy": 0.7209786569495055,
+      "macro avg": {
+        "precision": 0.8026206353362734,
+        "recall": 0.7234429605243221,
+        "f1-score": 0.668334852063523,
+        "support": 1921.0
+      },
+      "weighted avg": {
+        "precision": 0.8048720256358854,
+        "recall": 0.7209786569495055,
+        "f1-score": 0.6679438061236607,
+        "support": 1921.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        628,
+        0,
+        0
+      ],
+      [
+        8,
+        626,
+        13
+      ],
+      [
+        467,
+        48,
+        131
+      ]
+    ]
+  }
+}

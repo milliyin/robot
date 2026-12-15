@@ -1,0 +1,23 @@
+{
+  "source": "data\\jetson_validation_session.csv",
+  "output": "data\\jetson_validation_session_geometry.csv",
+  "source_modified": false,
+  "rule": "current label none and all five finger extension ratios > 1.12 => Open Palm",
+  "training_sessions_only": false,
+  "changed_rows": 123,
+  "changed_by_session": {
+    "1": 123
+  },
+  "before_counts": {
+    "Open Palm": 533,
+    "Fist": 505,
+    "none": 543
+  },
+  "after_counts": {
+    "Open Palm": 656,
+    "Fist": 505,
+    "none": 420
+  },
+  "reviewed_rows": 40,
+  "seed": 42
+}

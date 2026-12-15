@@ -18,7 +18,7 @@ The accepted model originally had only one complete validation fold, so its smoo
 Sessions used for the principal test table were viewed during development and error analysis. Their values remain useful for comparative reporting but not as a final unbiased estimate.
 
 \subsection{Labelling convention}
-The negative relabeling experiment demonstrated that deliberate command semantics differed from pure finger geometry. Relaxed open hands and loose fists could be intentional hard negatives. Automatic relabeling erased this distinction and substantially worsened the viewed-test result.
+The broad negative relabeling experiment demonstrated that replacing semantic labels with all geometric rule outputs erased useful hard negatives and substantially worsened the viewed-test result. A later narrow experiment relabelled only none rows whose five extension checks were all true. This increased cleaned Nano none recall, but retraining under the new convention could not be fairly judged against viewed-test labels that retained the old ontology. Intent therefore remained a system-level temporal concept rather than a distinction expected from identical landmark geometry.
 
 \subsection{Runtime transfer}
 Laptop MediaPipe, ONNX Runtime, and CPU behaviour may not transfer to the Jetson Nano. A community MediaPipe build may produce shifted landmarks. TensorRT and CUDA compatibility remained pending.
