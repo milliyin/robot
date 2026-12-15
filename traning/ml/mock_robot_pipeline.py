@@ -62,7 +62,7 @@ def emit_mock_command(
             command_smoother.missing_frames
             >= command_smoother.hand_lost_frames
         ):
-            gate.reset()
+            gate.observe_absence(now_ms)
         return "Unknown"
     detection = detections[0]
     smoothed = display_smoother.update(detection.label, detection.confidence)
@@ -91,6 +91,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--smoothing-window", type=int, default=7)
     parser.add_argument("--hand-lost-frames", type=int, default=3)
     parser.add_argument("--min-hold-ms", type=float, default=300.0)
+    parser.add_argument("--rearm-ms", type=float, default=1000.0)
     return parser
 
 
@@ -120,6 +121,7 @@ def run_pipeline(
     smoothing_window: int,
     hand_lost_frames: int,
     min_hold_ms: float,
+    rearm_ms: float,
 ) -> int:
     """Run webcam, MediaPipe, classifier, smoothing, and mock callback."""
     if backend == "tensorrt" and engine is not None:
@@ -137,7 +139,7 @@ def run_pipeline(
         hand_lost_frames,
     )
     controller = MockRobotController()
-    gate = GestureCommandGate(min_hold_ms)
+    gate = GestureCommandGate(min_hold_ms, rearm_ms)
     camera = open_capture(camera_source, camera_index, video, sensor_id)
 
     hands_module = mp.solutions.hands
@@ -237,6 +239,7 @@ def main() -> int:
         args.smoothing_window,
         args.hand_lost_frames,
         args.min_hold_ms,
+        args.rearm_ms,
     )
 
 

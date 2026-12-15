@@ -42,6 +42,7 @@ active_classifier = None
 active_smoother = None
 active_command_smoother = None
 active_command_gate = None
+latest_invalid_since = None
 
 
 class NativeGstCapture:
@@ -145,6 +146,7 @@ def parse_args():
     parser.add_argument("--smoothing-window", type=int, default=7)
     parser.add_argument("--hand-lost-frames", type=int, default=3)
     parser.add_argument("--min-hold-ms", type=float, default=300.0)
+    parser.add_argument("--rearm-ms", type=float, default=1000.0)
     return parser.parse_args()
 
 
@@ -157,7 +159,7 @@ def open_camera(camera_type, camera_index):
 
 
 def mediapipe_worker():
-    global frame_for_mp, latest_hands, latest_detection_time
+    global frame_for_mp, latest_hands, latest_detection_time, latest_invalid_since
 
     hands = mp_hands.Hands(
         static_image_mode=False,
@@ -217,6 +219,7 @@ def mediapipe_worker():
                             or "Unknown"
                         )
                     detected_hands.append((points, gesture))
+                latest_invalid_since = None
             elif active_smoother is not None:
                 active_smoother.hand_lost()
                 if active_command_gate is not None:
@@ -225,7 +228,9 @@ def mediapipe_worker():
                         active_command_smoother.missing_frames
                         >= active_command_smoother.hand_lost_frames
                     ):
-                        active_command_gate.reset()
+                        active_command_gate.observe_absence(
+                            time.monotonic() * 1000.0
+                        )
 
             with shared_lock:
                 latest_hands = detected_hands
@@ -273,10 +278,11 @@ def run_detector(
     smoothing_window=7,
     hand_lost_frames=3,
     min_hold_ms=300.0,
+    rearm_ms=1000.0,
 ):
     """Run camera detection and emit compatible gesture strings to a callback."""
     global running, frame_for_mp, latest_hands, active_classifier, active_smoother
-    global active_command_smoother, active_command_gate
+    global active_command_smoother, active_command_gate, latest_invalid_since
 
     camera = None
     worker = None
@@ -288,6 +294,7 @@ def run_detector(
         active_smoother = None
         active_command_smoother = None
         active_command_gate = None
+        latest_invalid_since = None
         if backend != "rule_based":
             from traning.ml.classifier_factory import create_classifier
 
@@ -304,7 +311,7 @@ def run_detector(
                 smoothing_window,
                 hand_lost_frames,
             )
-            active_command_gate = GestureCommandGate(min_hold_ms)
+            active_command_gate = GestureCommandGate(min_hold_ms, rearm_ms)
         worker = threading.Thread(target=mediapipe_worker, daemon=True)
         worker.start()
         camera = open_camera(camera_type, camera_index)
@@ -396,6 +403,7 @@ def main():
         smoothing_window=args.smoothing_window,
         hand_lost_frames=args.hand_lost_frames,
         min_hold_ms=args.min_hold_ms,
+        rearm_ms=args.rearm_ms,
     )
 
 

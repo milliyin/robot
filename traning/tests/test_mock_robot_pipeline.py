@@ -93,7 +93,8 @@ class MockRobotPipelineTest(unittest.TestCase):
 
         emit_mock_command([detection("Open Palm")], display_smoother, command_smoother, controller, gate, 0.0)
         emit_mock_command([], display_smoother, command_smoother, controller, gate, 1.0)
-        emit_mock_command([detection("Open Palm")], display_smoother, command_smoother, controller, gate, 2.0)
+        emit_mock_command([], display_smoother, command_smoother, controller, gate, 1001.0)
+        emit_mock_command([detection("Open Palm")], display_smoother, command_smoother, controller, gate, 1002.0)
 
         self.assertEqual(controller.commands, ["pickup", "pickup"])
 
@@ -118,7 +119,8 @@ class MockRobotPipelineTest(unittest.TestCase):
         emit_mock_command([], display_smoother, command_smoother, controller, gate, 1.0)
         emit_mock_command([], display_smoother, command_smoother, controller, gate, 2.0)
         emit_mock_command([], display_smoother, command_smoother, controller, gate, 3.0)
-        emit_mock_command([detection("Open Palm")], display_smoother, command_smoother, controller, gate, 4.0)
+        emit_mock_command([], display_smoother, command_smoother, controller, gate, 1003.0)
+        emit_mock_command([detection("Open Palm")], display_smoother, command_smoother, controller, gate, 1004.0)
 
         self.assertEqual(controller.commands, ["pickup", "pickup"])
 
@@ -172,6 +174,22 @@ class MockRobotPipelineTest(unittest.TestCase):
         self.assertIsNone(gate.update("Open Palm", 2.0))
         gate.reset()
         self.assertEqual(gate.update("Open Palm", 3.0), "Open Palm")
+
+    def test_short_absence_does_not_rearm(self) -> None:
+        gate = GestureCommandGate(0.0, rearm_ms=1000.0)
+
+        self.assertEqual(gate.update("Open Palm", 0.0), "Open Palm")
+        self.assertFalse(gate.observe_absence(100.0))
+        self.assertFalse(gate.observe_absence(1099.0))
+        self.assertIsNone(gate.update("Open Palm", 1100.0))
+
+    def test_sustained_absence_rearms(self) -> None:
+        gate = GestureCommandGate(0.0, rearm_ms=1000.0)
+
+        self.assertEqual(gate.update("Open Palm", 0.0), "Open Palm")
+        self.assertFalse(gate.observe_absence(100.0))
+        self.assertTrue(gate.observe_absence(1100.0))
+        self.assertEqual(gate.update("Open Palm", 1101.0), "Open Palm")
 
     def test_classified_unknown_does_not_rearm_same_gesture(self) -> None:
         gate = GestureCommandGate(300.0)

@@ -71,6 +71,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--gesture-window", type=int, default=7)
     parser.add_argument("--gesture-hand-lost", type=int, default=3)
     parser.add_argument("--gesture-min-hold-ms", type=float, default=300.0)
+    parser.add_argument("--gesture-rearm-ms", type=float, default=1000.0)
     return parser
 
 
@@ -176,6 +177,7 @@ def run_gesture_control(controller: RobotController, args) -> None:
         smoothing_window=getattr(args, "gesture_window", 7),
         hand_lost_frames=getattr(args, "gesture_hand_lost", 3),
         min_hold_ms=getattr(args, "gesture_min_hold_ms", 300.0),
+        rearm_ms=getattr(args, "gesture_rearm_ms", 1000.0),
     )
 
 
