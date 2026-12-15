@@ -136,6 +136,34 @@ class MockRobotPipelineTest(unittest.TestCase):
 
         self.assertEqual(controller.commands, ["pickup", "drop"])
 
+    def test_class_oscillation_does_not_repeat_commands_before_rearm(self) -> None:
+        controller = MockRobotController()
+        display_smoother, command_smoother = smoothers()
+        gate = GestureCommandGate(0.0)
+
+        for index, label in enumerate(
+            ("Open Palm", "Fist", "Open Palm", "Fist", "Open Palm", "Fist")
+        ):
+            emit_mock_command(
+                [detection(label)],
+                display_smoother,
+                command_smoother,
+                controller,
+                gate,
+                float(index),
+            )
+
+        self.assertEqual(controller.commands, ["pickup", "drop"])
+
+    def test_rearm_clears_emitted_gesture_history(self) -> None:
+        gate = GestureCommandGate(0.0)
+
+        self.assertEqual(gate.update("Open Palm", 0.0), "Open Palm")
+        self.assertEqual(gate.update("Fist", 1.0), "Fist")
+        self.assertIsNone(gate.update("Open Palm", 2.0))
+        gate.reset()
+        self.assertEqual(gate.update("Open Palm", 3.0), "Open Palm")
+
     def test_classified_unknown_does_not_rearm_same_gesture(self) -> None:
         gate = GestureCommandGate(300.0)
 
