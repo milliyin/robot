@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\definecolor{accent}{HTML}{245A83}
+\definecolor{lightblue}{HTML}{EAF3F8}
+\definecolor{good}{HTML}{E8F5E9}
+\definecolor{muted}{HTML}{5B6573}
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.18}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Gesture Classifier: Training and Deployment}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{14pt}
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{accent}\bfseries,
+  commentstyle=\color{muted},
+  stringstyle=\color{green!40!black},
+  backgroundcolor=\color{gray!6},
+  frame=single,
+  breaklines=true,
+  showstringspaces=false,
+  columns=fullflexible
+}
+
+\newcommand{\stage}[2]{%
+  \noindent\colorbox{lightblue}{\parbox{0.965\linewidth}{\textbf{#1}\par #2}}\par\vspace{0.45em}}
+\newcommand{\keyresult}[1]{%
+  \noindent\colorbox{good}{\parbox{0.965\linewidth}{\textbf{Key result:} #1}}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2.2cm}
+{\Huge\bfseries Training, Optimization and Deployment of a Hand-Gesture Classifier\par}
+\vspace{0.8cm}
+{\Large Concise Technical Report\par}
+\vspace{1.6cm}
+\includegraphics[width=0.82\textwidth]{optimization_stages.png}
+\vfill
+{\large MediaPipe landmarks + neural-network classification + TensorRT deployment\par}
+\vspace{0.5cm}
+{\color{muted}Final-Year Project Supporting Report\par}
+\vfill
+\end{titlepage}
+
+\section*{Executive Summary}
+This project replaced a fixed rule-based gesture classifier with a compact multilayer perceptron (MLP). Both approaches use MediaPipe Hands to extract 21 three-dimensional landmarks. The difference is the final decision method: the baseline applies fixed geometric rules, whereas the accepted model learns class boundaries from labelled examples.
+
+The accepted model achieved \textbf{93.55\% accuracy} and \textbf{0.935 macro F1} on the 1,921-sample held-out test set. The rule-based baseline achieved 67.05\% accuracy and 0.623 macro F1 on the same data. On the Jetson Nano, TensorRT FP32 preserved 100\% prediction agreement with the PyTorch model and delivered 33.18 FPS in the measured end-to-end pipeline.
+
+\keyresult{The accepted TensorRT FP32 system was selected because it improved classification accuracy by 26.50 percentage points while reducing throughput by only 0.88 FPS relative to the rule-based pipeline.}
+
+\section{Training Pipeline}
+
+\subsection{Dataset Collection}
+Human-labelled video frames were collected in separate recording sessions for three classes: \textit{Open Palm}, \textit{Fist}, and \textit{none}. The final learning pool combined sessions 1, 2, 6, and 7. Sessions 3 and 4 were combined into one held-out test set. Session identifiers were retained because consecutive video frames are highly correlated.
+
+\textbf{Why this was chosen:} collecting all three classes makes the system capable of rejecting non-command hand poses. Keeping sessions separate prevents nearly identical neighbouring frames from appearing in both training and validation data.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{dataset_counts_grouped.png}
+\caption{Class distribution after combining sessions 3+4 and sessions 6+7. Sessions collected separately were grouped here to show their combined role and class coverage clearly.}
+\end{figure}
+
+\subsection{Hand Landmark Extraction}
+MediaPipe Hands detects a hand and returns 21 landmarks. Each landmark contains $x$, $y$, and $z$ coordinates, producing $21\times3=63$ input values per frame. Landmarks were used instead of raw images.
+
+\textbf{Why this was chosen:} landmarks provide a compact description of hand geometry, reduce background sensitivity, and require much less computation and training data than an image-based convolutional neural network.
+
+The landmark vector was constructed in this order:
+\begin{lstlisting}
+features = []
+for landmark in hand_landmarks.landmark:
+    features.extend([landmark.x, landmark.y, landmark.z])
+# 21 landmarks x 3 coordinates = 63 values
+\end{lstlisting}
+
+\subsection{Landmark Preprocessing and Normalization}
+The wrist landmark was translated to the origin. All coordinates were divided by the distance from the wrist (landmark 0) to the middle-finger base (landmark 9). Left hands were mirrored in the centred horizontal axis.
+
+For landmark $p_i$, the normalized coordinate was:
+\[
+\hat{p}_i=\frac{p_i-p_0}{\lVert p_9-p_0\rVert_2}.
+\]
+
+\textbf{Why this was chosen:} wrist centring reduces position variation, scaling reduces hand-size and camera-distance variation, and mirroring gives left and right hands a common orientation.
+
+\begin{lstlisting}
+centered = points - points[0]             # wrist at origin
+scale = np.linalg.norm(centered[9])       # wrist-to-MCP distance
+centered /= scale
+if handedness.lower() == "left":
+    centered[:, 0] *= -1.0                # common orientation
+features = centered.reshape(63)
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{normalization_examples.png}
+\caption{Examples before and after landmark normalization.}
+\end{figure}
+
+\subsection{Dataset Splitting}
+The project did \textbf{not} use a random 80/20 frame split. After removing overlap, the final split contained 5,465 learning samples and 1,921 held-out test samples, equivalent to approximately \textbf{74\% learning and 26\% testing}. The difference from the common 80/20 ratio occurred because complete recording sessions were kept intact.
+
+During model selection, session 1 was temporarily used as the validation fold and the remaining learning sessions trained the candidate. Augmentation produced the stronger validation result, and early stopping selected epoch 22. The accepted configuration was then retrained on all 5,465 learning samples for 22 epochs and evaluated once on the 1,921 held-out samples.
+
+\begin{table}[H]
+\centering
+\caption{Session-based data split.}
+\begin{tabular}{lrrl}
+\toprule
+Part & Samples & Share & Purpose \\
+\midrule
+Learning pool (sessions 1, 2, 6, 7) & 5,465 & 74.0\% & Validation and final training \\
+Held-out test (sessions 3+4) & 1,921 & 26.0\% & Final method comparison \\
+\midrule
+Total & 7,386 & 100\% & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Why this was chosen:} a random 80/20 frame split would place near-duplicate neighbouring video frames in both subsets and could inflate accuracy. A 74/26 session split is more conservative because the test frames come from different recording sessions.
+
+\begin{lstlisting}
+train_rows = rows from sessions [1, 2, 6, 7]
+test_rows  = rows from sessions [3, 4]
+
+# Validation holds out a complete session, not random frames.
+fold_train = [row for row in train_rows if row.session_id != 1]
+fold_valid = [row for row in train_rows if row.session_id == 1]
+\end{lstlisting}
+
+\subsection{Data Augmentation}
+Training landmarks were modified using rotation of up to $\pm15^\circ$, coordinate scaling from 0.9 to 1.1, and Gaussian jitter with $\sigma=0.01$.
+
+\textbf{Why this was chosen:} these small transformations imitate changes in hand angle, distance, and landmark noise without changing the gesture label. Augmentation improved the available session-held-out validation result and was therefore retained.
+
+\subsection{Model Architecture Selection}
+The accepted classifier is a feed-forward MLP:
+
+\begin{center}
+\fbox{63 inputs $\rightarrow$ 128 $\rightarrow$ ReLU $\rightarrow$ Dropout $\rightarrow$ 64 $\rightarrow$ ReLU $\rightarrow$ Dropout $\rightarrow$ 3 outputs}
+\end{center}
+
+It has 16,643 trainable parameters. The three output logits correspond to Open Palm, Fist, and none.
+
+\begin{lstlisting}
+self.network = nn.Sequential(
+    nn.Linear(63, 128), nn.ReLU(), nn.Dropout(0.2),
+    nn.Linear(128, 64), nn.ReLU(), nn.Dropout(0.2),
+    nn.Linear(64, 3),
+)
+\end{lstlisting}
+
+\textbf{Why an MLP was chosen instead of other models:}
+\begin{table}[H]
+\centering
+\caption{Candidate model families and design decision.}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X}
+\toprule
+Model family & Reason for selection or rejection \\
+\midrule
+Fixed rules & Very fast and interpretable, but fixed thresholds cannot learn complex class overlap; retained only as the baseline. \\
+Logistic regression & Lightweight, but provides only linear decision boundaries and may underfit interacting finger-joint relationships. \\
+SVM / random forest & Suitable for tabular features, but less direct to export through ONNX and TensorRT consistently on the Jetson Nano; they were not needed after the compact MLP met the accuracy target. \\
+CNN & Strong for raw images, but MediaPipe had already converted images into 63 structured values. A CNN would add data, memory, and computation requirements unnecessarily. \\
+RNN / LSTM & Useful for gesture sequences, but the saved training examples were labelled per frame. Temporal stability was handled separately by majority smoothing and a hold gate. \\
+MLP (selected) & Matches the fixed-length landmark vector, learns non-linear boundaries, has only 16,643 parameters, and exports cleanly to ONNX and TensorRT. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The MLP was therefore the simplest model that matched the feature representation while supporting efficient Jetson Nano deployment. The alternatives were design considerations; this project did not claim an exhaustive benchmark of every model family.
+
+\subsection{Hyperparameter Configuration}
+\begin{table}[H]
+\centering
+\caption{Accepted training configuration.}
+\begin{tabular}{ll}
+\toprule
+Setting & Value \\
+\midrule
+Optimizer & Adam \\
+Learning rate & 0.001 \\
+Batch size & 64 \\
+Epochs & 22 \\
+Loss & Weighted cross-entropy \\
+Dropout & 0.20 after each hidden layer \\
+Random seed & 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Adam instead of SGD:} Adam adapts the learning rate for each parameter and usually converges reliably on small neural networks without requiring a carefully designed momentum schedule. SGD can work well, but normally requires more learning-rate tuning. RMSprop is also adaptive, but Adam additionally uses first-moment estimates and was the established practical choice for this MLP.
+
+\textbf{Learning rate 0.001:} $10^{-3}$ is a standard stable starting value for Adam. Larger steps risk overshooting a minimum, while much smaller steps increase training time. It was fixed before final testing; no claim is made that every possible learning rate was tested.
+
+\textbf{Batch size 64:} this balances gradient stability, update frequency, and memory use. A very small batch gives noisy updates; a very large batch gives fewer updates per epoch and was unnecessary for a dataset of 5,465 learning samples.
+
+\textbf{Why 22 epochs:} training initially allowed up to 100 epochs. Validation loss was monitored with early stopping and patience 10. With augmentation enabled, the best validation loss occurred at epoch 22, so final training reused 22 epochs. This value was selected by validation, not guessed.
+
+\textbf{Dropout 0.20 and class weights:} 20\% dropout adds moderate regularization without discarding too much information. Inverse-frequency class weights make errors in smaller classes contribute more fairly to the loss. Seed 42 makes comparisons reproducible.
+
+\subsection{Model Training}
+During training, the network produced three logits, which represent unnormalized class scores. Softmax converts them to probabilities. For a true class $y$, cross-entropy loss is:
+\[
+L=-w_y\log\left(\frac{e^{z_y}}{\sum_{j=1}^{3}e^{z_j}}\right),
+\]
+where $z_j$ is a logit and $w_y$ is the class weight. A confident correct prediction gives a small loss; a confident wrong prediction gives a large loss. Backpropagation computed how each weight contributed to the loss, and Adam updated the network parameters.
+
+\begin{lstlisting}
+criterion = nn.CrossEntropyLoss(weight=class_weights)
+optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+
+optimizer.zero_grad()
+logits = model(batch_features)
+loss = criterion(logits, batch_targets)
+loss.backward()
+optimizer.step()
+\end{lstlisting}
+
+Training accuracy is the percentage of learning examples classified correctly after an epoch:
+\[
+\text{Accuracy}=\frac{\text{number of correct predictions}}
+{\text{total predictions}}\times100\%.
+\]
+Loss controls optimization, while accuracy is easier to interpret. Loss can improve even when accuracy remains unchanged because the predicted probabilities can become better calibrated.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{training_vs_testing_accuracy.png}
+\caption{Accepted-model training and test accuracy. Training accuracy was 98.72\% on data used to fit the model, while test accuracy was 93.55\% on separate unseen sessions. The 5.17 percentage-point gap indicates some expected reduction on unseen data, but test performance remained strong.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{final_configuration_history_test.png}
+\caption{Training history for the accepted configuration. Loss shows optimization error; accuracy shows the fraction classified correctly. A growing gap between curves can indicate overfitting. The held-out curve was not used for checkpoint selection.}
+\end{figure}
+
+\subsection{Model Validation and Testing}
+Accuracy gives the fraction of all correct predictions. Macro F1 calculates F1 independently for each class and then averages the values, giving Open Palm, Fist, and none equal importance even when their sample counts differ.
+
+\begin{table}[H]
+\centering
+\caption{Classification comparison on the same held-out test set.}
+\begin{tabular}{lccc}
+\toprule
+Method & Accuracy & Macro F1 & Correct / total \\
+\midrule
+MediaPipe + rule-based classifier & 67.05\% & 0.623 & 1,288 / 1,921 \\
+MediaPipe + accepted MLP & \textbf{93.55\%} & \textbf{0.935} & \textbf{1,797 / 1,921} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{confusion_counts_v2_rule.png}
+\caption{Confusion matrices for the accepted MLP and rule-based baseline. Rows are true labels and columns are predicted labels.}
+\end{figure}
+
+\textbf{How to read a confusion matrix:} choose a row for the real class, then read across it to see what the model predicted. Values on the main diagonal are correct. Values outside the diagonal are errors. For example, the accepted model's bottom row is $[41,46,559]$. This means that among 646 real none frames, 41 were called Open Palm, 46 were called Fist, and 559 were correctly called none.
+
+The accepted model correctly classified 612 of 628 Open Palm samples, 626 of 647 Fist samples, and 559 of 646 none samples. The rule-based method was particularly weak on none, correctly classifying only 124 of 646 samples. This is important for robot control because false gesture predictions can become unwanted command candidates.
+
+\begin{table}[H]
+\centering
+\caption{Accepted-model confusion matrix (counts).}
+\begin{tabular}{lrrr}
+\toprule
+True $\backslash$ predicted & Open Palm & Fist & none \\
+\midrule
+Open Palm & \textbf{612} & 1 & 15 \\
+Fist & 2 & \textbf{626} & 19 \\
+none & 41 & 46 & \textbf{559} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Model Optimization and Deployment}
+
+\stage{1. PyTorch to ONNX Conversion}{The trained PyTorch network was exported to ONNX using IR version 7 and opset 13. ONNX provides a runtime-independent graph that can be consumed by deployment tools.}
+
+\stage{2. ONNX Model Validation}{PyTorch and ONNX predictions were compared on real landmark samples. Argmax agreement was 100\%, confirming that conversion did not change the selected class.}
+
+\stage{3. TensorRT Engine Generation}{FP32 and FP16 TensorRT engines were built directly on the Jetson Nano. Building on-device is necessary because TensorRT engines depend on the target GPU and TensorRT version.}
+
+\stage{4. FP32 Precision Optimization}{Raw TensorRT timing slightly favoured FP16, but the controlled Python pipeline measured FP32 at 33.18 FPS and FP16 at 32.60 FPS. FP32 was therefore selected using the complete application result rather than engine-only timing.}
+
+\stage{5. TensorRT Inference Integration}{The runtime used TensorRT 8.2 binding indices and \texttt{execute\_v2}. CUDA memory operations were accessed through \texttt{libcudart.so}, avoiding a PyCUDA dependency on the older Nano software stack.}
+
+\stage{6. Jetson Nano Deployment}{Deployment was verified on an original Jetson Nano 4 GB with CUDA 10.2 and TensorRT 8.2. Both FP32 and FP16 engines matched the accepted PyTorch prediction on all 1,581 saved Nano samples.}
+
+\begin{table}[H]
+\centering
+\caption{Deployment parity on saved Jetson Nano landmarks.}
+\begin{tabular}{lrr}
+\toprule
+Engine & Matching predictions & Agreement \\
+\midrule
+TensorRT FP32 & 1,581 / 1,581 & 100\% \\
+TensorRT FP16 & 1,581 / 1,581 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Performance Testing}
+
+\subsection{Classification Performance}
+The accepted model provided the strongest valid classification result: 93.55\% accuracy on the held-out test set and 81.28\% on the separately recorded Jetson Nano validation set. The second value reflects deployment-domain shift, including different camera conditions and a different MediaPipe build. Both sets were human-labelled.
+
+\subsection{Inference Latency and End-to-End Performance}
+Classifier-only latency measures only the final decision stage. End-to-end latency includes camera/video input, MediaPipe landmark extraction, preprocessing, classification, and pipeline overhead. The fair Jetson comparison processed the same 600-frame, 320$\times$240 recorded video.
+
+\begin{table}[H]
+\centering
+\caption{Fair Jetson Nano end-to-end comparison.}
+\begin{tabular}{lrrrr}
+\toprule
+Method & FPS & End-to-end & Classifier & Process RSS \\
+\midrule
+MediaPipe + rules & \textbf{34.06} & \textbf{29.06 ms} & \textbf{0.050 ms} & \textbf{190.4 MB} \\
+MediaPipe + TensorRT FP32 & 33.18 & 29.88 ms & 0.812 ms & 1,147.2 MB \\
+MediaPipe + TensorRT FP16 & 32.60 & 30.43 ms & 0.908 ms & 1,148.6 MB \\
+MediaPipe + PyTorch & 29.16 & 33.93 ms & 4.665 ms & 1,972.8 MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.47\textwidth}
+\textbf{Throughput (FPS)}\\[0.4em]
+Rules\hfill 34.06\quad\rule{5.8cm}{8pt}\\[0.4em]
+TRT FP32\hfill 33.18\quad\rule{5.65cm}{8pt}\\[0.4em]
+TRT FP16\hfill 32.60\quad\rule{5.55cm}{8pt}\\[0.4em]
+PyTorch\hfill 29.16\quad\rule{4.97cm}{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\textbf{End-to-end latency (ms)}\\[0.4em]
+Rules\hfill 29.06\quad\rule{4.94cm}{8pt}\\[0.4em]
+TRT FP32\hfill 29.88\quad\rule{5.08cm}{8pt}\\[0.4em]
+TRT FP16\hfill 30.43\quad\rule{5.17cm}{8pt}\\[0.4em]
+PyTorch\hfill 33.93\quad\rule{5.77cm}{8pt}
+\end{minipage}
+\caption{Measured Jetson pipeline throughput and latency. Longer bars represent larger values.}
+\end{figure}
+
+TensorRT FP32 added only 0.82 ms to end-to-end latency and reduced throughput by only 0.88 FPS compared with rules. This small difference exists because MediaPipe landmark extraction, at approximately 28 ms per detected frame in the CSI smoke test, dominates total processing time.
+
+\subsection{CPU, GPU and Memory Utilization}
+The pipeline distributes work across the device: camera handling and Python orchestration use the CPU, MediaPipe performs most of the frame-processing work, and TensorRT executes the MLP on the GPU. Process resident set size (RSS) was measured directly and is reported above. It includes the Python interpreter and loaded runtime libraries, so it is not the model file size.
+
+TensorRT FP32 used 1,147.2 MB RSS, considerably less than the PyTorch pipeline's 1,972.8 MB, but more than the rule system's 190.4 MB. GPU activity and system power mode were captured during device experiments; no single CPU/GPU percentage is reported because utilization changes per frame and an average from different runs would not be a fair comparison.
+
+\subsection{Comparative Performance Analysis}
+\begin{table}[H]
+\centering
+\caption{Final two-system comparison used for the FYP conclusion.}
+\begin{tabular}{lrrrr}
+\toprule
+System & Accuracy & Macro F1 & Jetson FPS & E2E latency \\
+\midrule
+MediaPipe + rules & 67.05\% & 0.623 & \textbf{34.06} & \textbf{29.06 ms} \\
+MediaPipe + accepted model & \textbf{93.55\%} & \textbf{0.935} & 33.18 & 29.88 ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The accuracy and F1 values were measured on the same held-out landmark test set. The FPS and latency values were measured on the same Jetson Nano recorded-video pipeline. They describe different properties and are presented together for system-level comparison, not as one combined experiment.
+
+\section{Final Selection}
+The final system is \textbf{MediaPipe + accepted MLP + TensorRT FP32}. It was selected for four reasons:
+\begin{enumerate}
+  \item it increased accuracy from 67.05\% to 93.55\%;
+  \item it improved macro F1 from 0.623 to 0.935, demonstrating better balance across all classes;
+  \item it retained real-time performance at 33.18 FPS with 29.88 ms end-to-end latency; and
+  \item it reproduced the PyTorch model's decisions with 100\% agreement on 1,581 Nano samples.
+\end{enumerate}
+
+The rule-based approach remains useful as a lightweight baseline, but its poor rejection of none poses makes it less reliable for robot commands. TensorRT FP32 gives the best measured balance of classification quality, response time, compatibility, and deployment reliability. Gesture recognition is an input method, not a safety system; physical robot limits and an emergency stop remain independently necessary.
+
+\end{document}
