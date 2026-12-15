@@ -17,14 +17,18 @@ import cv2
 import mediapipe as mp
 import numpy as np
 import torch
-from sklearn.metrics import accuracy_score, classification_report, f1_score
 
 from .classifier_factory import create_classifier
 from .smoothing import GestureSmoother
-from .train_classifier import LABELS, LANDMARK_COLUMNS, load_rows
 
 
 BACKENDS = ("rule_based", "pytorch", "onnx")
+LABELS = ["Open Palm", "Fist", "none"]
+LANDMARK_COLUMNS = [
+    "{}{}".format(axis, index)
+    for index in range(21)
+    for axis in ("x", "y", "z")
+]
 CSV_COLUMNS = [
     "device",
     "backend",
@@ -130,6 +134,94 @@ def external_label(label: str) -> str:
     return "Unknown" if label == "none" else label
 
 
+def load_rows(path: Path) -> List[dict]:
+    """Load a collector CSV without requiring training dependencies."""
+    if not path.exists():
+        raise FileNotFoundError("Dataset does not exist: {}".format(path))
+    with path.open("r", newline="", encoding="utf-8") as source:
+        reader = csv.DictReader(source)
+        required = {
+            "session_id",
+            "label",
+            "handedness",
+            "timestamp",
+        }.union(LANDMARK_COLUMNS)
+        if reader.fieldnames is None or not required.issubset(reader.fieldnames):
+            raise ValueError("Dataset has unexpected columns: {}".format(path))
+        rows = list(reader)
+    if not rows:
+        raise ValueError("Dataset is empty: {}".format(path))
+    unknown = sorted({row["label"] for row in rows} - set(LABELS))
+    if unknown:
+        raise ValueError("Unknown labels in {}: {}".format(path, unknown))
+    return rows
+
+
+def classification_metrics(targets, predictions, label_names) -> Dict[str, object]:
+    """Return accuracy, macro F1, and per-class metrics without scikit-learn."""
+    if len(targets) != len(predictions):
+        raise ValueError("targets and predictions must have equal length.")
+    report = {}
+    f1_values = []
+    correct = 0
+    for target, prediction in zip(targets, predictions):
+        if target == prediction:
+            correct += 1
+    for label in label_names:
+        true_positive = sum(
+            target == label and prediction == label
+            for target, prediction in zip(targets, predictions)
+        )
+        false_positive = sum(
+            target != label and prediction == label
+            for target, prediction in zip(targets, predictions)
+        )
+        false_negative = sum(
+            target == label and prediction != label
+            for target, prediction in zip(targets, predictions)
+        )
+        support = sum(target == label for target in targets)
+        precision = (
+            float(true_positive) / (true_positive + false_positive)
+            if true_positive + false_positive
+            else 0.0
+        )
+        recall = (
+            float(true_positive) / (true_positive + false_negative)
+            if true_positive + false_negative
+            else 0.0
+        )
+        f1 = (
+            2.0 * precision * recall / (precision + recall)
+            if precision + recall
+            else 0.0
+        )
+        report[label] = {
+            "precision": precision,
+            "recall": recall,
+            "f1-score": f1,
+            "support": float(support),
+        }
+        f1_values.append(f1)
+    accuracy = float(correct) / len(targets) if targets else 0.0
+    report["accuracy"] = accuracy
+    report["macro avg"] = {
+        "precision": float(
+            statistics.mean(report[label]["precision"] for label in label_names)
+        ),
+        "recall": float(
+            statistics.mean(report[label]["recall"] for label in label_names)
+        ),
+        "f1-score": float(statistics.mean(f1_values)),
+        "support": float(sum(report[label]["support"] for label in label_names)),
+    }
+    return {
+        "accuracy": accuracy,
+        "macro_f1": report["macro avg"]["f1-score"],
+        "classification_report": report,
+    }
+
+
 def percentile_95(values: Sequence[float]) -> float:
     return float(np.percentile(np.asarray(values), 95))
 
@@ -190,26 +282,9 @@ def evaluate_scopes(rows: Sequence[dict], predictions: Sequence[str]) -> Dict[st
             label_names = ["Open Palm", "Fist", "Unknown"]
         else:
             label_names = ["Open Palm", "Fist"]
-        report = classification_report(
-            scope_targets,
-            scope_predictions,
-            labels=label_names,
-            output_dict=True,
-            zero_division=0,
+        results[scope] = classification_metrics(
+            scope_targets, scope_predictions, label_names
         )
-        results[scope] = {
-            "accuracy": float(accuracy_score(scope_targets, scope_predictions)),
-            "macro_f1": float(
-                f1_score(
-                    scope_targets,
-                    scope_predictions,
-                    labels=label_names,
-                    average="macro",
-                    zero_division=0,
-                )
-            ),
-            "classification_report": report,
-        }
     return results
 
 

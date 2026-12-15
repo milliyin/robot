@@ -3,6 +3,7 @@ import unittest
 from ml.benchmark_models import (
     aggregate_pipeline,
     build_parser,
+    classification_metrics,
     evaluate_scopes,
     process_rss_mb,
     total_ram_gb,
@@ -39,6 +40,23 @@ class BenchmarkModelsTest(unittest.TestCase):
 
         self.assertEqual(metrics["gestures_only"]["accuracy"], 1.0)
         self.assertAlmostEqual(metrics["3class"]["accuracy"], 2.0 / 3.0)
+
+    def test_lightweight_classification_metrics(self) -> None:
+        metrics = classification_metrics(
+            ["Open Palm", "Open Palm", "Fist", "Unknown"],
+            ["Open Palm", "Fist", "Fist", "Open Palm"],
+            ["Open Palm", "Fist", "Unknown"],
+        )
+
+        self.assertEqual(metrics["accuracy"], 0.5)
+        self.assertEqual(metrics["classification_report"]["Open Palm"]["support"], 2.0)
+        self.assertAlmostEqual(
+            metrics["classification_report"]["Open Palm"]["precision"], 0.5
+        )
+        self.assertAlmostEqual(
+            metrics["classification_report"]["Fist"]["recall"], 1.0
+        )
+        self.assertIn("macro avg", metrics["classification_report"])
 
     def test_aggregates_pipeline_mean_and_std(self) -> None:
         result = aggregate_pipeline(
