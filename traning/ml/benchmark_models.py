@@ -410,7 +410,7 @@ def environment_info() -> Dict[str, object]:
         "torch_version": torch.__version__,
         "onnxruntime_version": onnxruntime_version,
         "opencv_version": cv2.__version__,
-        "mediapipe_version": mp.__version__,
+        "mediapipe_version": getattr(mp, "__version__", "unknown"),
     }
 
 

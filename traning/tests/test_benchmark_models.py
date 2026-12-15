@@ -4,6 +4,7 @@ from ml.benchmark_models import (
     aggregate_pipeline,
     build_parser,
     classification_metrics,
+    environment_info,
     evaluate_scopes,
     process_rss_mb,
     total_ram_gb,
@@ -11,6 +12,14 @@ from ml.benchmark_models import (
 
 
 class BenchmarkModelsTest(unittest.TestCase):
+    def test_environment_handles_missing_mediapipe_version(self) -> None:
+        had_version = hasattr(__import__("mediapipe"), "__version__")
+        environment = environment_info()
+
+        self.assertIn("mediapipe_version", environment)
+        if not had_version:
+            self.assertEqual(environment["mediapipe_version"], "unknown")
+
     def test_ram_helpers_return_positive_values_without_psutil_requirement(self) -> None:
         self.assertGreater(total_ram_gb(), 0.0)
         self.assertGreater(process_rss_mb(), 0.0)
