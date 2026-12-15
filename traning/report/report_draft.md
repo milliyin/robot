@@ -19,6 +19,8 @@ The later group-level label-audit experiment is reported in `tables/audited_retr
 
 The subsequent narrow geometry-convention experiment changed only none rows whose five extension checks were all true. This improved interpretation of the Nano validation labels, but the retrained model did not outperform the accepted model on the cleaned Nano threshold metrics. The old viewed test retained the previous ontology and was not treated as a fair model-selection set for this experiment.
 
+A second rejected experiment trained directly from provisional non-thumb rule labels after excluding borderline frames. Sessions 2 and 6 contained only 9 and 1 `none` validation examples, so their near-perfect overall accuracies concealed poor macro F1 and unstable none recall. On the untouched human-labelled Nano session, the candidate substantially reduced accuracy, macro F1, and none recall. This provided direct evidence that a rule-derived label convention could not replace human intent labels.
+
 ## Evaluation
 Table `tables/final_per_class_metrics.csv` and Figures `figures/final_per_class_metrics.png`, `figures/confusion_counts_v2_rule.png`, `figures/precision_recall_curves.png`, and `figures/reliability_diagram.png` characterize the final model. Train accuracy was 98.72% and viewed-test accuracy was 93.55%, as listed in `tables/train_test_gap.csv`.
 
@@ -144,6 +146,10 @@ The target is an original Jetson Nano 4GB with Ubuntu 18.04, L4T 32.7, JetPack 4
 - `tables/optimization_stages.tex`
 - `tables/preprocessing_definition.csv`
 - `tables/preprocessing_definition.tex`
+- `tables/rule_retrained_loso_folds.csv`
+- `tables/rule_retrained_loso_folds.tex`
+- `tables/rule_retrained_nano_comparison.csv`
+- `tables/rule_retrained_nano_comparison.tex`
 - `tables/session1_heldout_history.csv`
 - `tables/session1_heldout_history.tex`
 - `tables/train_test_gap.csv`

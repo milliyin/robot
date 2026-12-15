@@ -36,3 +36,26 @@ The validation-only audited smoothing sweep selected a different operating point
 The negative result demonstrated that the deterministic extension rule and the project labelling convention represented different concepts. Four extended fingers did not necessarily mean a deliberate command; relaxed open hands were intentionally placed in none. Group-level relabeling converted many such hard negatives to Open Palm, making the training distribution inconsistent with the unchanged viewed test convention. The candidate was therefore rejected, and the accepted \testAccuracy{} model was retained.
 
 This experiment also showed why automatic relabeling based solely on classifier or rule disagreement is unsafe as a data-cleaning policy. Review plots were useful for identifying ambiguous clusters, but they did not justify replacing the semantic labelling protocol.
+
+\section{Rule-derived label convention experiment}
+A second experiment implemented a provisional landmark rule with an ambiguity band. Non-thumb finger ratios below the lower boundary were treated as closed, ratios above the upper boundary were treated as extended, and borderline frames were discarded. The thumb score was retained for audit but excluded from the class decision because its distributions for human Open Palm and Fist overlapped. The resulting copied training set contained all three rule labels in four sessions, but the support was highly uneven.
+
+LOSO accuracy was \ruleRetrainLosoAccuracy{} $\pm$ \ruleRetrainLosoAccuracyStd{}, while macro F1 was \ruleRetrainLosoMacro{} $\pm$ \ruleRetrainLosoMacroStd{}. These aggregate values were misleading: held-out sessions two and six contained only \ruleRetrainSessionTwoNoneSupport{} and \ruleRetrainSessionSixNoneSupport{} rule-labelled none samples. \Tabref{tab:rule-retrain-folds} reports the session evidence.
+
+\begin{table}[htbp]
+\centering
+\caption{LOSO results for the provisional rule-derived label candidate. Tiny none supports made overall accuracy misleading.}
+\label{tab:rule-retrain-folds}
+\resizebox{\textwidth}{!}{\input{tables/rule_retrained_loso_folds.tex}}
+\end{table}
+
+The decisive evaluation used the untouched human-labelled Nano session. The accepted model achieved \acceptedNanoAccuracy{} accuracy, \acceptedNanoMacro{} macro F1, and \acceptedNanoNoneRecall{} none recall. The rule-derived candidate fell to \ruleRetrainNanoAccuracy{} accuracy, \ruleRetrainNanoMacro{} macro F1, and \ruleRetrainNanoNoneRecall{} none recall. \Tabref{tab:rule-retrain-nano} records the comparison.
+
+\begin{table}[htbp]
+\centering
+\caption{Accepted model and rule-derived candidate on untouched human-labelled Nano data.}
+\label{tab:rule-retrain-nano}
+\resizebox{\textwidth}{!}{\input{tables/rule_retrained_nano_comparison.tex}}
+\end{table}
+
+The candidate was rejected. The result was informative because it demonstrated that high agreement with a deterministic geometry rule did not preserve the human intent categories required by the application. The accepted model remained unchanged and deployed.

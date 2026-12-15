@@ -48,6 +48,7 @@ def main():
     environment = read_json(RESULTS / "benchmark_environment.json")
     v1 = read_json(RESULTS / "v1_earlier_run_metrics.json")
     applied = read_json(RESULTS / "label_audit" / "applied_groups.json")
+    rule_retrained = read_json(RESULTS / "rule_retrained" / "metrics.json")
     parity = csv_rows(REPORT / "tables" / "onnx_parity.csv")[0]
     dataset = csv_rows(REPORT / "tables" / "dataset_counts.csv")
     final = metrics["test"]
@@ -123,6 +124,18 @@ def main():
         "auditValidationFalseTrigger": pct(audit_command["selected"]["none_to_gesture_false_trigger_rate"]),
         "auditMissedSegments": audit_command["command_metrics"]["gesture_segments_without_command"],
         "auditGestureSegments": audit_command["command_metrics"]["gesture_segments"],
+        "ruleRetrainLosoAccuracy": pct(rule_retrained["loso"]["accuracy_mean"]),
+        "ruleRetrainLosoAccuracyStd": pct(rule_retrained["loso"]["accuracy_std"]),
+        "ruleRetrainLosoMacro": dec(rule_retrained["loso"]["macro_f1_mean"]),
+        "ruleRetrainLosoMacroStd": dec(rule_retrained["loso"]["macro_f1_std"]),
+        "ruleRetrainSessionTwoNoneSupport": int(rule_retrained["loso"]["folds"][1]["classification_report"]["none"]["support"]),
+        "ruleRetrainSessionSixNoneSupport": int(rule_retrained["loso"]["folds"][2]["classification_report"]["none"]["support"]),
+        "ruleRetrainNanoAccuracy": pct(rule_retrained["nano_human_labels_reporting_only"]["rule_retrained_candidate"]["accuracy"]),
+        "ruleRetrainNanoMacro": dec(rule_retrained["nano_human_labels_reporting_only"]["rule_retrained_candidate"]["macro_f1"]),
+        "ruleRetrainNanoNoneRecall": pct(rule_retrained["nano_human_labels_reporting_only"]["rule_retrained_candidate"]["classification_report"]["none"]["recall"]),
+        "acceptedNanoAccuracy": pct(rule_retrained["nano_human_labels_reporting_only"]["accepted_model"]["accuracy"]),
+        "acceptedNanoMacro": dec(rule_retrained["nano_human_labels_reporting_only"]["accepted_model"]["macro_f1"]),
+        "acceptedNanoNoneRecall": pct(rule_retrained["nano_human_labels_reporting_only"]["accepted_model"]["classification_report"]["none"]["recall"]),
         "onnxParitySamples": parity["samples"],
         "onnxMaxDifference": parity["max_abs_difference"],
         "onnxAgreement": parity["argmax_agreement"],
