@@ -1,0 +1,24 @@
+{
+  "labels": [
+    "Open Palm",
+    "Fist",
+    "none"
+  ],
+  "input_dim": 63,
+  "seed": 42,
+  "selected_epochs": 18,
+  "training_sessions": [
+    1,
+    2,
+    6,
+    7
+  ],
+  "validation_sessions": [
+    1,
+    2,
+    6,
+    7
+  ],
+  "training_date": "2026-12-15T17:07:02.107253+00:00",
+  "label_source": "provisional rule labels; discard excluded"
+}

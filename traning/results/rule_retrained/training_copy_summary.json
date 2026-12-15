@@ -1,0 +1,804 @@
+{
+  "source": "data\\gesture_dataset.csv",
+  "output": "data\\gesture_dataset_rule_training.csv",
+  "source_modified": false,
+  "sessions": [
+    1,
+    2,
+    6,
+    7
+  ],
+  "finger_low": 1.4,
+  "finger_high": 1.6,
+  "thumb_policy": "metadata",
+  "kept_rows": 4998,
+  "discarded_rows": 467,
+  "counts_by_session": {
+    "1": {
+      "Open Palm": 875,
+      "none": 368,
+      "Fist": 567
+    },
+    "2": {
+      "Open Palm": 532,
+      "Fist": 605,
+      "none": 9
+    },
+    "6": {
+      "Fist": 621,
+      "none": 1,
+      "Open Palm": 491
+    },
+    "7": {
+      "none": 394,
+      "Open Palm": 392,
+      "Fist": 143
+    }
+  },
+  "all_class_sessions": [
+    1,
+    2,
+    6,
+    7
+  ],
+  "transition_counts": [
+    {
+      "session": 1,
+      "human_label": "Fist",
+      "rule_label": "Fist",
+      "rows": 497
+    },
+    {
+      "session": 1,
+      "human_label": "Fist",
+      "rule_label": "discard",
+      "rows": 9
+    },
+    {
+      "session": 1,
+      "human_label": "Open Palm",
+      "rule_label": "Open Palm",
+      "rows": 479
+    },
+    {
+      "session": 1,
+      "human_label": "Open Palm",
+      "rule_label": "discard",
+      "rows": 18
+    },
+    {
+      "session": 1,
+      "human_label": "Open Palm",
+      "rule_label": "none",
+      "rows": 3
+    },
+    {
+      "session": 1,
+      "human_label": "none",
+      "rule_label": "Fist",
+      "rows": 70
+    },
+    {
+      "session": 1,
+      "human_label": "none",
+      "rule_label": "Open Palm",
+      "rows": 396
+    },
+    {
+      "session": 1,
+      "human_label": "none",
+      "rule_label": "discard",
+      "rows": 117
+    },
+    {
+      "session": 1,
+      "human_label": "none",
+      "rule_label": "none",
+      "rows": 365
+    },
+    {
+      "session": 2,
+      "human_label": "Fist",
+      "rule_label": "Fist",
+      "rows": 603
+    },
+    {
+      "session": 2,
+      "human_label": "Fist",
+      "rule_label": "Open Palm",
+      "rows": 21
+    },
+    {
+      "session": 2,
+      "human_label": "Fist",
+      "rule_label": "discard",
+      "rows": 38
+    },
+    {
+      "session": 2,
+      "human_label": "Fist",
+      "rule_label": "none",
+      "rows": 4
+    },
+    {
+      "session": 2,
+      "human_label": "Open Palm",
+      "rule_label": "Fist",
+      "rows": 2
+    },
+    {
+      "session": 2,
+      "human_label": "Open Palm",
+      "rule_label": "Open Palm",
+      "rows": 511
+    },
+    {
+      "session": 2,
+      "human_label": "Open Palm",
+      "rule_label": "discard",
+      "rows": 41
+    },
+    {
+      "session": 2,
+      "human_label": "Open Palm",
+      "rule_label": "none",
+      "rows": 5
+    },
+    {
+      "session": 6,
+      "human_label": "Fist",
+      "rule_label": "Fist",
+      "rows": 621
+    },
+    {
+      "session": 6,
+      "human_label": "Fist",
+      "rule_label": "discard",
+      "rows": 12
+    },
+    {
+      "session": 6,
+      "human_label": "Fist",
+      "rule_label": "none",
+      "rows": 1
+    },
+    {
+      "session": 6,
+      "human_label": "Open Palm",
+      "rule_label": "Open Palm",
+      "rows": 491
+    },
+    {
+      "session": 6,
+      "human_label": "Open Palm",
+      "rule_label": "discard",
+      "rows": 27
+    },
+    {
+      "session": 7,
+      "human_label": "none",
+      "rule_label": "Fist",
+      "rows": 143
+    },
+    {
+      "session": 7,
+      "human_label": "none",
+      "rule_label": "Open Palm",
+      "rows": 392
+    },
+    {
+      "session": 7,
+      "human_label": "none",
+      "rule_label": "discard",
+      "rows": 205
+    },
+    {
+      "session": 7,
+      "human_label": "none",
+      "rule_label": "none",
+      "rows": 394
+    }
+  ],
+  "discarded_examples": [
+    {
+      "csv_row": 129,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 130,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 169,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "ECCBE"
+    },
+    {
+      "csv_row": 171,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "EBBBE"
+    },
+    {
+      "csv_row": 172,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "EBBBE"
+    },
+    {
+      "csv_row": 173,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 263,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "BEEEE"
+    },
+    {
+      "csv_row": 265,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "BEEEE"
+    },
+    {
+      "csv_row": 298,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 299,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 369,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "BBBCE"
+    },
+    {
+      "csv_row": 370,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "BBBCE"
+    },
+    {
+      "csv_row": 439,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 443,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "EBEEE"
+    },
+    {
+      "csv_row": 453,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "BEEEE"
+    },
+    {
+      "csv_row": 454,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "EBEEE"
+    },
+    {
+      "csv_row": 459,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 461,
+      "session_id": 1,
+      "human_label": "Open Palm",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 574,
+      "session_id": 1,
+      "human_label": "Fist",
+      "finger_states": "BBCCE"
+    },
+    {
+      "csv_row": 575,
+      "session_id": 1,
+      "human_label": "Fist",
+      "finger_states": "BBCCE"
+    },
+    {
+      "csv_row": 576,
+      "session_id": 1,
+      "human_label": "Fist",
+      "finger_states": "BBCCE"
+    },
+    {
+      "csv_row": 586,
+      "session_id": 1,
+      "human_label": "Fist",
+      "finger_states": "BCCCE"
+    },
+    {
+      "csv_row": 587,
+      "session_id": 1,
+      "human_label": "Fist",
+      "finger_states": "EBCCE"
+    },
+    {
+      "csv_row": 592,
+      "session_id": 1,
+      "human_label": "Fist",
+      "finger_states": "BCCCE"
+    },
+    {
+      "csv_row": 593,
+      "session_id": 1,
+      "human_label": "Fist",
+      "finger_states": "BCCCE"
+    },
+    {
+      "csv_row": 639,
+      "session_id": 1,
+      "human_label": "Fist",
+      "finger_states": "BCCCB"
+    },
+    {
+      "csv_row": 789,
+      "session_id": 1,
+      "human_label": "Fist",
+      "finger_states": "BCCCC"
+    },
+    {
+      "csv_row": 1063,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BEEEE"
+    },
+    {
+      "csv_row": 1086,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 1087,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 1216,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EBCCE"
+    },
+    {
+      "csv_row": 1220,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1221,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1222,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1223,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1225,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1226,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1228,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1229,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1230,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1236,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBCE"
+    },
+    {
+      "csv_row": 1275,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBCC"
+    },
+    {
+      "csv_row": 1344,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 1345,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBBE"
+    },
+    {
+      "csv_row": 1346,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 1347,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBCE"
+    },
+    {
+      "csv_row": 1348,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBCE"
+    },
+    {
+      "csv_row": 1350,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBCE"
+    },
+    {
+      "csv_row": 1355,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBCE"
+    },
+    {
+      "csv_row": 1357,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBCE"
+    },
+    {
+      "csv_row": 1424,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BECCE"
+    },
+    {
+      "csv_row": 1425,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BECCE"
+    },
+    {
+      "csv_row": 1426,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BECCE"
+    },
+    {
+      "csv_row": 1427,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BECCE"
+    },
+    {
+      "csv_row": 1436,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BECCE"
+    },
+    {
+      "csv_row": 1494,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BECCB"
+    },
+    {
+      "csv_row": 1498,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BCCCB"
+    },
+    {
+      "csv_row": 1500,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BCCCE"
+    },
+    {
+      "csv_row": 1501,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BCCCE"
+    },
+    {
+      "csv_row": 1502,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BCCCB"
+    },
+    {
+      "csv_row": 1503,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BCCCB"
+    },
+    {
+      "csv_row": 1504,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BCCCE"
+    },
+    {
+      "csv_row": 1543,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1544,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1545,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BBBEE"
+    },
+    {
+      "csv_row": 1546,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BBBBB"
+    },
+    {
+      "csv_row": 1549,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BBBBB"
+    },
+    {
+      "csv_row": 1550,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EBBBE"
+    },
+    {
+      "csv_row": 1551,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1561,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBC"
+    },
+    {
+      "csv_row": 1562,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1587,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "CBBBC"
+    },
+    {
+      "csv_row": 1589,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "CBBBB"
+    },
+    {
+      "csv_row": 1590,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "CBBBE"
+    },
+    {
+      "csv_row": 1602,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1604,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1606,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 1611,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BBBBE"
+    },
+    {
+      "csv_row": 1612,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EBBBE"
+    },
+    {
+      "csv_row": 1613,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBBB"
+    },
+    {
+      "csv_row": 1614,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBBE"
+    },
+    {
+      "csv_row": 1615,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBBB"
+    },
+    {
+      "csv_row": 1617,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BEEBB"
+    },
+    {
+      "csv_row": 1619,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BBBBB"
+    },
+    {
+      "csv_row": 1620,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "CBBBB"
+    },
+    {
+      "csv_row": 1621,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 1622,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBB"
+    },
+    {
+      "csv_row": 1649,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "CBCCE"
+    },
+    {
+      "csv_row": 1650,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "CBCCE"
+    },
+    {
+      "csv_row": 1651,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 1652,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBBE"
+    },
+    {
+      "csv_row": 1653,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 1654,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEEBE"
+    },
+    {
+      "csv_row": 1655,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BBBCE"
+    },
+    {
+      "csv_row": 1656,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BBBCE"
+    },
+    {
+      "csv_row": 1657,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BBBCE"
+    },
+    {
+      "csv_row": 1658,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BBBCE"
+    },
+    {
+      "csv_row": 1659,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "BBBCE"
+    },
+    {
+      "csv_row": 1660,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBCE"
+    },
+    {
+      "csv_row": 1661,
+      "session_id": 1,
+      "human_label": "none",
+      "finger_states": "EEBCE"
+    }
+  ]
+}
