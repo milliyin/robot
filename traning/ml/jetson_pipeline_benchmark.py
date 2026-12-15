@@ -47,7 +47,9 @@ def process_rss_mb():
 def build_parser():
     parser = argparse.ArgumentParser(description="Profile live Jetson pipeline stages.")
     parser.add_argument(
-        "--backend", choices=("rule_based", "pytorch", "tensorrt"), required=True
+        "--backend",
+        choices=("rule_based", "pytorch", "onnx", "tensorrt"),
+        required=True,
     )
     parser.add_argument("--engine", type=Path)
     parser.add_argument(
@@ -57,6 +59,11 @@ def build_parser():
     parser.add_argument("--sensor-id", type=int, default=0)
     parser.add_argument("--video", type=Path)
     parser.add_argument("--duration", type=float, default=30.0)
+    parser.add_argument(
+        "--max-frames",
+        type=int,
+        help="Process exactly this many frames for fair recorded-video comparisons",
+    )
     parser.add_argument("--mediapipe-width", type=int, default=320)
     parser.add_argument("--mediapipe-height", type=int, default=240)
     parser.add_argument("--output", type=Path, required=True)
@@ -91,6 +98,8 @@ def main():
     args = build_parser().parse_args()
     if args.duration <= 0.0:
         raise ValueError("--duration must be positive.")
+    if args.max_frames is not None and args.max_frames <= 0:
+        raise ValueError("--max-frames must be positive.")
     if args.mediapipe_width <= 0 or args.mediapipe_height <= 0:
         raise ValueError("MediaPipe dimensions must be positive.")
     backend = create_backend(args.backend, args.engine)
@@ -108,7 +117,11 @@ def main():
         min_tracking_confidence=0.5,
     )
     try:
-        while time.perf_counter() - started < args.duration:
+        while (
+            frames < args.max_frames
+            if args.max_frames is not None
+            else time.perf_counter() - started < args.duration
+        ):
             frame_start = time.perf_counter()
             capture_start = time.perf_counter()
             success, frame = capture.read()
