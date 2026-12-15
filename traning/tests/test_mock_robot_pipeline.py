@@ -39,6 +39,8 @@ class MockRobotPipelineTest(unittest.TestCase):
 
         self.assertEqual(args.backend, "tensorrt")
         self.assertEqual(args.engine.name, "model.engine")
+        self.assertEqual(args.mediapipe_width, 320)
+        self.assertEqual(args.mediapipe_height, 240)
 
     def test_existing_gesture_mapping(self) -> None:
         self.assertEqual(gesture_to_command("Open Palm"), "pickup")

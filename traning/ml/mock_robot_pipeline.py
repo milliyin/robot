@@ -92,6 +92,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--hand-lost-frames", type=int, default=3)
     parser.add_argument("--min-hold-ms", type=float, default=300.0)
     parser.add_argument("--rearm-ms", type=float, default=1000.0)
+    parser.add_argument("--mediapipe-width", type=int, default=320)
+    parser.add_argument("--mediapipe-height", type=int, default=240)
     return parser
 
 
@@ -122,6 +124,8 @@ def run_pipeline(
     hand_lost_frames: int,
     min_hold_ms: float,
     rearm_ms: float,
+    mediapipe_width: int,
+    mediapipe_height: int,
 ) -> int:
     """Run webcam, MediaPipe, classifier, smoothing, and mock callback."""
     if backend == "tensorrt" and engine is not None:
@@ -156,8 +160,13 @@ def run_pipeline(
             success, frame = camera.read()
             if not success or frame is None:
                 raise RuntimeError("Failed to read a webcam frame.")
+            resize_start = time.perf_counter()
+            media_frame = cv2.resize(
+                frame, (mediapipe_width, mediapipe_height), interpolation=cv2.INTER_LINEAR
+            )
+            resize_ms = (time.perf_counter() - resize_start) * 1000.0
             media_start = time.perf_counter()
-            results = hands.process(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+            results = hands.process(cv2.cvtColor(media_frame, cv2.COLOR_BGR2RGB))
             media_ms = (time.perf_counter() - media_start) * 1000.0
             detections = []
             if results.multi_hand_landmarks:
@@ -202,7 +211,7 @@ def run_pipeline(
                 f"Gesture: {emitted}",
                 f"Confidence: {detections[0].confidence:.3f}" if len(detections) == 1 else "Confidence: n/a",
                 f"Backend: {backend} | Hands: {len(detections)} | FPS: {fps:.1f}",
-                f"MediaPipe: {media_ms:.1f} ms | Classifier: {classifier_ms:.1f} ms | Pipeline: {pipeline_ms:.1f} ms",
+                f"Resize: {resize_ms:.1f} ms | MediaPipe: {media_ms:.1f} ms | Classifier: {classifier_ms:.1f} ms | Pipeline: {pipeline_ms:.1f} ms",
                 "MOCK ONLY - no hardware commands",
             ]
             for line_index, text in enumerate(overlay):
@@ -240,6 +249,8 @@ def main() -> int:
         args.hand_lost_frames,
         args.min_hold_ms,
         args.rearm_ms,
+        args.mediapipe_width,
+        args.mediapipe_height,
     )
 
 
