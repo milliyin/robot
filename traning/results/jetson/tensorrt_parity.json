@@ -1,0 +1,17 @@
+{
+  "device": "jetson",
+  "samples": 1581,
+  "reference": "accepted pytorch model",
+  "engines": {
+    "fp32": {
+      "matches": 1581,
+      "agreement": 1.0,
+      "first_disagreements": []
+    },
+    "fp16": {
+      "matches": 1581,
+      "agreement": 1.0,
+      "first_disagreements": []
+    }
+  }
+}

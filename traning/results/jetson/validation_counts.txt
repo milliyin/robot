@@ -1,0 +1,7 @@
+session_id,label,handedness,count
+1,Fist,Left,279
+1,Fist,Right,226
+1,Open Palm,Left,254
+1,Open Palm,Right,279
+1,none,Left,318
+1,none,Right,225

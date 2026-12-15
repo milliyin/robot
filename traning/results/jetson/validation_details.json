@@ -1,0 +1,160 @@
+{
+  "dataset": "data/jetson_validation_session.csv",
+  "samples": 1581,
+  "note": "The rule-based classifier has no real none class; Unknown is used as its none-compatible output.",
+  "backends": {
+    "rule_based": {
+      "scopes": {
+        "3class": {
+          "accuracy": 0.7406704617330804,
+          "macro_f1": 0.72482398139186,
+          "classification_report": {
+            "Open Palm": {
+              "precision": 0.7288378766140603,
+              "recall": 0.9530956848030019,
+              "f1-score": 0.8260162601626018,
+              "support": 533.0
+            },
+            "Fist": {
+              "precision": 0.6983333333333334,
+              "recall": 0.8297029702970297,
+              "f1-score": 0.7583710407239819,
+              "support": 505.0
+            },
+            "Unknown": {
+              "precision": 0.8591549295774648,
+              "recall": 0.44935543278084716,
+              "f1-score": 0.5900846432889965,
+              "support": 543.0
+            },
+            "accuracy": 0.7406704617330804,
+            "macro avg": {
+              "precision": 0.7621087131749528,
+              "recall": 0.7440513626269596,
+              "f1-score": 0.72482398139186,
+              "support": 1581.0
+            }
+          }
+        },
+        "gestures_only": {
+          "accuracy": 0.8930635838150289,
+          "macro_f1": 0.9096510636974674,
+          "classification_report": {
+            "Open Palm": {
+              "precision": 0.8912280701754386,
+              "recall": 0.9530956848030019,
+              "f1-score": 0.9211242067089755,
+              "support": 533.0
+            },
+            "Fist": {
+              "precision": 0.9789719626168224,
+              "recall": 0.8297029702970297,
+              "f1-score": 0.8981779206859593,
+              "support": 505.0
+            },
+            "accuracy": 0.8930635838150289,
+            "macro avg": {
+              "precision": 0.9351000163961305,
+              "recall": 0.8913993275500158,
+              "f1-score": 0.9096510636974674,
+              "support": 1038.0
+            }
+          }
+        }
+      },
+      "false_trigger_rate": 0.5506445672191529,
+      "classifier_latency_ms": {
+        "mean": 0.0514493850027975,
+        "median": 0.051094999889755854,
+        "p95": 0.052920550160706625
+      },
+      "pipeline": {
+        "mediapipe_latency_ms_mean": null,
+        "mediapipe_latency_ms_std": null,
+        "pipeline_latency_ms_mean": null,
+        "pipeline_latency_ms_std": null,
+        "fps": null,
+        "fps_std": null,
+        "runs": []
+      },
+      "ram_mb": 233.78125
+    },
+    "pytorch": {
+      "scopes": {
+        "3class": {
+          "accuracy": 0.8127767235926628,
+          "macro_f1": 0.8028730848403026,
+          "classification_report": {
+            "Open Palm": {
+              "precision": 0.7868098159509203,
+              "recall": 0.9624765478424016,
+              "f1-score": 0.8658227848101265,
+              "support": 533.0
+            },
+            "Fist": {
+              "precision": 0.7956081081081081,
+              "recall": 0.9326732673267327,
+              "f1-score": 0.8587055606198724,
+              "support": 505.0
+            },
+            "Unknown": {
+              "precision": 0.8931750741839762,
+              "recall": 0.5543278084714549,
+              "f1-score": 0.6840909090909091,
+              "support": 543.0
+            },
+            "accuracy": 0.8127767235926628,
+            "macro avg": {
+              "precision": 0.8251976660810015,
+              "recall": 0.8164925412135298,
+              "f1-score": 0.8028730848403026,
+              "support": 1581.0
+            }
+          }
+        },
+        "gestures_only": {
+          "accuracy": 0.9479768786127167,
+          "macro_f1": 0.9643831345959006,
+          "classification_report": {
+            "Open Palm": {
+              "precision": 0.9865384615384616,
+              "recall": 0.9624765478424016,
+              "f1-score": 0.9743589743589745,
+              "support": 533.0
+            },
+            "Fist": {
+              "precision": 0.9771784232365145,
+              "recall": 0.9326732673267327,
+              "f1-score": 0.9544072948328268,
+              "support": 505.0
+            },
+            "accuracy": 0.9479768786127167,
+            "macro avg": {
+              "precision": 0.9818584423874881,
+              "recall": 0.9475749075845672,
+              "f1-score": 0.9643831345959006,
+              "support": 1038.0
+            }
+          }
+        }
+      },
+      "false_trigger_rate": 0.3756906077348066,
+      "classifier_latency_ms": {
+        "mean": 2.449785973005419,
+        "median": 2.2898815000189643,
+        "p95": 3.367078550172664
+      },
+      "pipeline": {
+        "mediapipe_latency_ms_mean": null,
+        "mediapipe_latency_ms_std": null,
+        "pipeline_latency_ms_mean": null,
+        "pipeline_latency_ms_std": null,
+        "fps": null,
+        "fps_std": null,
+        "runs": []
+      },
+      "ram_mb": 1947.80078125
+    }
+  },
+  "pipeline_run_order": []
+}

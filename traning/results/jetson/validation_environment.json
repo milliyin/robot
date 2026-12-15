@@ -1,0 +1,10 @@
+{
+  "cpu_model": "aarch64",
+  "ram_gb": 3.8697586059570312,
+  "os": "Linux-4.9.337-tegra-aarch64-with-Ubuntu-18.04-bionic",
+  "python_version": "3.6.9",
+  "torch_version": "1.6.0",
+  "onnxruntime_version": "unavailable",
+  "opencv_version": "3.2.0",
+  "mediapipe_version": "unknown"
+}
