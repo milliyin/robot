@@ -1,0 +1,1832 @@
+[
+  {
+    "rank": 1,
+    "frame": 1546,
+    "timestamp": "1797338397.325799",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9999959468841553,
+    "open_palm_probability": 0.9999959468841553,
+    "fist_probability": 1.4512324675308719e-08,
+    "none_probability": 4.0181976146413945e-06,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.021873712539673
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.3692426681518555
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.4434494972229004
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.452232837677002
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.6792221069335938
+      }
+    ],
+    "image": "rank_01_frame_1546_Open_Palm.png"
+  },
+  {
+    "rank": 2,
+    "frame": 1549,
+    "timestamp": "1797338397.509884",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9999949932098389,
+    "open_palm_probability": 0.9999949932098389,
+    "fist_probability": 1.9239481119370794e-08,
+    "none_probability": 5.01178010381409e-06,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.8928892612457275
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.9935245513916016
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 3.020712375640869
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 3.066357374191284
+      },
+      {
+        "session_id": "2",
+        "label": "Fist",
+        "distance": 3.1235690116882324
+      }
+    ],
+    "image": "rank_02_frame_1549_Open_Palm.png"
+  },
+  {
+    "rank": 3,
+    "frame": 1557,
+    "timestamp": "1797338398.237257",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.9999912977218628,
+    "open_palm_probability": 0.9999912977218628,
+    "fist_probability": 9.301605530254164e-08,
+    "none_probability": 8.581897418480366e-06,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 2.62157940864563
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 2.8160200119018555
+      },
+      {
+        "session_id": "2",
+        "label": "Fist",
+        "distance": 3.1033806800842285
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 3.1694419384002686
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 3.200613260269165
+      }
+    ],
+    "image": "rank_03_frame_1557_Open_Palm.png"
+  },
+  {
+    "rank": 4,
+    "frame": 1554,
+    "timestamp": "1797338397.987937",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9999854564666748,
+    "open_palm_probability": 0.9999854564666748,
+    "fist_probability": 5.494623778190544e-08,
+    "none_probability": 1.4531472515955102e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 2.2281110286712646
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.314570426940918
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.3978519439697266
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 2.6032698154449463
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 2.617950201034546
+      }
+    ],
+    "image": "rank_04_frame_1554_Open_Palm.png"
+  },
+  {
+    "rank": 5,
+    "frame": 1551,
+    "timestamp": "1797338397.808197",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9999845027923584,
+    "open_palm_probability": 0.9999845027923584,
+    "fist_probability": 1.8337208018692763e-07,
+    "none_probability": 1.5244210771925282e-05,
+    "extended_fingers": [
+      "index",
+      "middle"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.6942323446273804
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 2.5097928047180176
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 2.6320769786834717
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 2.6895761489868164
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 2.824143648147583
+      }
+    ],
+    "image": "rank_05_frame_1551_Open_Palm.png"
+  },
+  {
+    "rank": 6,
+    "frame": 1545,
+    "timestamp": "1797338397.288247",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.999983549118042,
+    "open_palm_probability": 0.999983549118042,
+    "fist_probability": 9.620529084486407e-08,
+    "none_probability": 1.638879803067539e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.90921151638031
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.1304688453674316
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.4170963764190674
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.426086664199829
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.5382444858551025
+      }
+    ],
+    "image": "rank_06_frame_1545_Open_Palm.png"
+  },
+  {
+    "rank": 7,
+    "frame": 1506,
+    "timestamp": "1797338395.789960",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.9999750852584839,
+    "open_palm_probability": 0.9999750852584839,
+    "fist_probability": 9.774706910548048e-08,
+    "none_probability": 2.476882582413964e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 2.022681951522827
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.522019386291504
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 2.5426225662231445
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.7417943477630615
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 2.7521393299102783
+      }
+    ],
+    "image": "rank_07_frame_1506_Open_Palm.png"
+  },
+  {
+    "rank": 8,
+    "frame": 1544,
+    "timestamp": "1797338397.236360",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9999712705612183,
+    "open_palm_probability": 0.9999712705612183,
+    "fist_probability": 1.3368227769205987e-07,
+    "none_probability": 2.8634192858589813e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.61677885055542
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.66180419921875
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.9451215267181396
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.9851250648498535
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.282238483428955
+      }
+    ],
+    "image": "rank_08_frame_1544_Open_Palm.png"
+  },
+  {
+    "rank": 9,
+    "frame": 1578,
+    "timestamp": "1797338399.367086",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.9999703168869019,
+    "open_palm_probability": 0.9999703168869019,
+    "fist_probability": 1.2469902799239208e-07,
+    "none_probability": 2.951112219307106e-05,
+    "extended_fingers": [
+      "thumb",
+      "index"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Fist",
+        "distance": 3.005455255508423
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 3.042067050933838
+      },
+      {
+        "session_id": "2",
+        "label": "Fist",
+        "distance": 3.0460100173950195
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 3.2342545986175537
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 3.2670772075653076
+      }
+    ],
+    "image": "rank_09_frame_1578_Open_Palm.png"
+  },
+  {
+    "rank": 10,
+    "frame": 1552,
+    "timestamp": "1797338397.885129",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9999527931213379,
+    "open_palm_probability": 0.9999527931213379,
+    "fist_probability": 6.831263021922496e-07,
+    "none_probability": 4.645885564968921e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.4735686779022217
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.552987813949585
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.7647149562835693
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.7814362049102783
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 2.849552869796753
+      }
+    ],
+    "image": "rank_10_frame_1552_Open_Palm.png"
+  },
+  {
+    "rank": 11,
+    "frame": 1523,
+    "timestamp": "1797338396.435793",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9999494552612305,
+    "open_palm_probability": 0.9999494552612305,
+    "fist_probability": 1.0572033914968415e-07,
+    "none_probability": 5.038900053477846e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.6328096389770508
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.943273663520813
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.1373512744903564
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.1403398513793945
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.2035627365112305
+      }
+    ],
+    "image": "rank_11_frame_1523_Open_Palm.png"
+  },
+  {
+    "rank": 12,
+    "frame": 1571,
+    "timestamp": "1797338399.001738",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9999445676803589,
+    "open_palm_probability": 0.9999445676803589,
+    "fist_probability": 3.4265934800714604e-07,
+    "none_probability": 5.51082230231259e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.180598020553589
+      },
+      {
+        "session_id": "2",
+        "label": "Fist",
+        "distance": 2.8567917346954346
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 3.0280585289001465
+      },
+      {
+        "session_id": "6",
+        "label": "Fist",
+        "distance": 3.1693286895751953
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 3.1733577251434326
+      }
+    ],
+    "image": "rank_12_frame_1571_Open_Palm.png"
+  },
+  {
+    "rank": 13,
+    "frame": 1512,
+    "timestamp": "1797338396.011195",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.9999327659606934,
+    "open_palm_probability": 0.9999327659606934,
+    "fist_probability": 3.725352470951293e-09,
+    "none_probability": 6.722218677168712e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.3464453220367432
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.3687454462051392
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.372510552406311
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.3905646800994873
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.4062291383743286
+      }
+    ],
+    "image": "rank_13_frame_1512_Open_Palm.png"
+  },
+  {
+    "rank": 14,
+    "frame": 1515,
+    "timestamp": "1797338396.123023",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.9999314546585083,
+    "open_palm_probability": 0.9999314546585083,
+    "fist_probability": 9.630598540866231e-09,
+    "none_probability": 6.84833139530383e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.458212971687317
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.4946174621582031
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.5394797325134277
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.5511586666107178
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.6179295778274536
+      }
+    ],
+    "image": "rank_14_frame_1515_Open_Palm.png"
+  },
+  {
+    "rank": 15,
+    "frame": 1511,
+    "timestamp": "1797338395.977365",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.999920129776001,
+    "open_palm_probability": 0.999920129776001,
+    "fist_probability": 2.3445124952559127e-08,
+    "none_probability": 7.984108378877863e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.3396352529525757
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.4549577236175537
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.462988257408142
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.5196810960769653
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.5371829271316528
+      }
+    ],
+    "image": "rank_15_frame_1511_Open_Palm.png"
+  },
+  {
+    "rank": 16,
+    "frame": 1547,
+    "timestamp": "1797338397.375776",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9999186992645264,
+    "open_palm_probability": 0.9999186992645264,
+    "fist_probability": 6.712648996654025e-07,
+    "none_probability": 8.060334948822856e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.4970225095748901
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.6722314357757568
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.6992168426513672
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.7376701831817627
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.0242559909820557
+      }
+    ],
+    "image": "rank_16_frame_1547_Open_Palm.png"
+  },
+  {
+    "rank": 17,
+    "frame": 1579,
+    "timestamp": "1797338399.399378",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.9999184608459473,
+    "open_palm_probability": 0.9999184608459473,
+    "fist_probability": 6.961188887544267e-07,
+    "none_probability": 8.078957762336358e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 2.8705766201019287
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 2.975273370742798
+      },
+      {
+        "session_id": "2",
+        "label": "Fist",
+        "distance": 3.110018253326416
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "distance": 3.122870445251465
+      },
+      {
+        "session_id": "2",
+        "label": "Fist",
+        "distance": 3.162961006164551
+      }
+    ],
+    "image": "rank_17_frame_1579_Open_Palm.png"
+  },
+  {
+    "rank": 18,
+    "frame": 1539,
+    "timestamp": "1797338397.046806",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.9999146461486816,
+    "open_palm_probability": 0.9999146461486816,
+    "fist_probability": 5.478936145664193e-06,
+    "none_probability": 7.982405804796144e-05,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.599768877029419
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.6128804683685303
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.7727227210998535
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.7728582620620728
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.8830177783966064
+      }
+    ],
+    "image": "rank_18_frame_1539_Open_Palm.png"
+  },
+  {
+    "rank": 19,
+    "frame": 1508,
+    "timestamp": "1797338395.868685",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.9998875856399536,
+    "open_palm_probability": 0.9998875856399536,
+    "fist_probability": 2.21570090275236e-07,
+    "none_probability": 0.00011210806405870244,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.6213759183883667
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.6450116634368896
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.673692226409912
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.6892603635787964
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.7141618728637695
+      }
+    ],
+    "image": "rank_19_frame_1508_Open_Palm.png"
+  },
+  {
+    "rank": 20,
+    "frame": 1543,
+    "timestamp": "1797338397.199730",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9998658895492554,
+    "open_palm_probability": 0.9998658895492554,
+    "fist_probability": 9.96299149846891e-07,
+    "none_probability": 0.00013316569675225765,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.7070730924606323
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.0230088233947754
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.1233034133911133
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.160940170288086
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.359438180923462
+      }
+    ],
+    "image": "rank_20_frame_1543_Open_Palm.png"
+  },
+  {
+    "rank": 21,
+    "frame": 1541,
+    "timestamp": "1797338397.115912",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.999839186668396,
+    "open_palm_probability": 0.999839186668396,
+    "fist_probability": 4.982261089025997e-06,
+    "none_probability": 0.0001558231160743162,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Fist",
+        "distance": 2.033989667892456
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.035872459411621
+      },
+      {
+        "session_id": "6",
+        "label": "Fist",
+        "distance": 2.195544481277466
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.3049142360687256
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.3291165828704834
+      }
+    ],
+    "image": "rank_21_frame_1541_Open_Palm.png"
+  },
+  {
+    "rank": 22,
+    "frame": 1308,
+    "timestamp": "1797338388.406677",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9998176693916321,
+    "open_palm_probability": 0.9998176693916321,
+    "fist_probability": 1.008183062367607e-06,
+    "none_probability": 0.0001813966518966481,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.8204424381256104
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.875303328037262
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.8807915449142456
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 0.963138222694397
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.981791079044342
+      }
+    ],
+    "image": "rank_22_frame_1308_Open_Palm.png"
+  },
+  {
+    "rank": 23,
+    "frame": 1553,
+    "timestamp": "1797338397.956276",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9998080134391785,
+    "open_palm_probability": 0.9998080134391785,
+    "fist_probability": 2.4673961434018565e-06,
+    "none_probability": 0.00018953994731418788,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 2.2470951080322266
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 2.2719027996063232
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 2.2846081256866455
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.442247152328491
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.543269634246826
+      }
+    ],
+    "image": "rank_23_frame_1553_Open_Palm.png"
+  },
+  {
+    "rank": 24,
+    "frame": 1320,
+    "timestamp": "1797338388.837331",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9997761845588684,
+    "open_palm_probability": 0.9997761845588684,
+    "fist_probability": 1.3742483417900075e-07,
+    "none_probability": 0.00022371603699866682,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.8512439727783203
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.9529005885124207
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.1068655252456665
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.1991204023361206
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 1.3480232954025269
+      }
+    ],
+    "image": "rank_24_frame_1320_Open_Palm.png"
+  },
+  {
+    "rank": 25,
+    "frame": 1323,
+    "timestamp": "1797338388.942226",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9997722506523132,
+    "open_palm_probability": 0.9997722506523132,
+    "fist_probability": 2.7806626690107805e-07,
+    "none_probability": 0.00022753828670829535,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.043215036392212
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.0435582399368286
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.1660685539245605
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.1675885915756226
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.228303074836731
+      }
+    ],
+    "image": "rank_25_frame_1323_Open_Palm.png"
+  },
+  {
+    "rank": 26,
+    "frame": 1322,
+    "timestamp": "1797338388.908885",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9997610449790955,
+    "open_palm_probability": 0.9997610449790955,
+    "fist_probability": 2.10481204021562e-07,
+    "none_probability": 0.0002387619169894606,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.8089166879653931
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.8303004503250122
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.0049000978469849
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 1.1555262804031372
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.1706148386001587
+      }
+    ],
+    "image": "rank_26_frame_1322_Open_Palm.png"
+  },
+  {
+    "rank": 27,
+    "frame": 1556,
+    "timestamp": "1797338398.204566",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.999714195728302,
+    "open_palm_probability": 0.999714195728302,
+    "fist_probability": 2.4662660962349037e-06,
+    "none_probability": 0.0002832532627508044,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 2.076508045196533
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 2.3914380073547363
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 2.5612106323242188
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 2.750323534011841
+      },
+      {
+        "session_id": "1",
+        "label": "Fist",
+        "distance": 2.855555772781372
+      }
+    ],
+    "image": "rank_27_frame_1556_Open_Palm.png"
+  },
+  {
+    "rank": 28,
+    "frame": 1319,
+    "timestamp": "1797338388.808903",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9997113347053528,
+    "open_palm_probability": 0.9997113347053528,
+    "fist_probability": 1.7834793197835097e-07,
+    "none_probability": 0.0002885557769332081,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.8261066675186157
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.938416600227356
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.1392223834991455
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.2482953071594238
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 1.3351960182189941
+      }
+    ],
+    "image": "rank_28_frame_1319_Open_Palm.png"
+  },
+  {
+    "rank": 29,
+    "frame": 1321,
+    "timestamp": "1797338388.871075",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9996950626373291,
+    "open_palm_probability": 0.9996950626373291,
+    "fist_probability": 1.823928386102125e-07,
+    "none_probability": 0.0003046765341423452,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.7149108648300171
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.7195172905921936
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.9839944839477539
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.9859247207641602
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 1.0044411420822144
+      }
+    ],
+    "image": "rank_29_frame_1321_Open_Palm.png"
+  },
+  {
+    "rank": 30,
+    "frame": 1548,
+    "timestamp": "1797338397.416130",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9996769428253174,
+    "open_palm_probability": 0.9996769428253174,
+    "fist_probability": 1.9640708615042968e-06,
+    "none_probability": 0.00032121691037900746,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.1310285329818726
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.141685962677002
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.1683803796768188
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.2005232572555542
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 1.4986591339111328
+      }
+    ],
+    "image": "rank_30_frame_1548_Open_Palm.png"
+  },
+  {
+    "rank": 31,
+    "frame": 1309,
+    "timestamp": "1797338388.450393",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9996684789657593,
+    "open_palm_probability": 0.9996684789657593,
+    "fist_probability": 3.58325081606381e-07,
+    "none_probability": 0.0003311862819828093,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.7669514417648315
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.818936824798584
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 0.8448891043663025
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.8618966937065125
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.8798030614852905
+      }
+    ],
+    "image": "rank_31_frame_1309_Open_Palm.png"
+  },
+  {
+    "rank": 32,
+    "frame": 1519,
+    "timestamp": "1797338396.290585",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.999660849571228,
+    "open_palm_probability": 0.999660849571228,
+    "fist_probability": 1.7234798121990025e-07,
+    "none_probability": 0.0003390175406821072,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.1657202243804932
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.3507318496704102
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.3519243001937866
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.3621641397476196
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.397666573524475
+      }
+    ],
+    "image": "rank_32_frame_1519_Open_Palm.png"
+  },
+  {
+    "rank": 33,
+    "frame": 1326,
+    "timestamp": "1797338389.041538",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9996459484100342,
+    "open_palm_probability": 0.9996459484100342,
+    "fist_probability": 4.4621944539358083e-07,
+    "none_probability": 0.00035355432191863656,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 0.9220708012580872
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.9753357172012329
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.975484311580658
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 0.9908543825149536
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 0.9996368885040283
+      }
+    ],
+    "image": "rank_33_frame_1326_Open_Palm.png"
+  },
+  {
+    "rank": 34,
+    "frame": 1334,
+    "timestamp": "1797338389.333876",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9996011853218079,
+    "open_palm_probability": 0.9996011853218079,
+    "fist_probability": 3.7394559626591217e-07,
+    "none_probability": 0.00039846490835770965,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.47588974237442017
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.5218722224235535
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.5858434438705444
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.7032351493835449
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.7436211109161377
+      }
+    ],
+    "image": "rank_34_frame_1334_Open_Palm.png"
+  },
+  {
+    "rank": 35,
+    "frame": 1330,
+    "timestamp": "1797338389.179715",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9995959401130676,
+    "open_palm_probability": 0.9995959401130676,
+    "fist_probability": 5.36911272774887e-07,
+    "none_probability": 0.0004035094170831144,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.4930150806903839
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.5577657222747803
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.5883012413978577
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.6995164752006531
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.7070779204368591
+      }
+    ],
+    "image": "rank_35_frame_1330_Open_Palm.png"
+  },
+  {
+    "rank": 36,
+    "frame": 1318,
+    "timestamp": "1797338388.769611",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9994933605194092,
+    "open_palm_probability": 0.9994933605194092,
+    "fist_probability": 2.418155418126844e-07,
+    "none_probability": 0.0005064009455963969,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.7165090441703796
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.7489985823631287
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.9439370036125183
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.953697919845581
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 1.0830981731414795
+      }
+    ],
+    "image": "rank_36_frame_1318_Open_Palm.png"
+  },
+  {
+    "rank": 37,
+    "frame": 1332,
+    "timestamp": "1797338389.251765",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9994908571243286,
+    "open_palm_probability": 0.9994908571243286,
+    "fist_probability": 5.44938416169316e-07,
+    "none_probability": 0.0005084701115265489,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.5736275315284729
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.5846062898635864
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.6033864617347717
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.6216573715209961
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.6247984170913696
+      }
+    ],
+    "image": "rank_37_frame_1332_Open_Palm.png"
+  },
+  {
+    "rank": 38,
+    "frame": 1324,
+    "timestamp": "1797338388.976018",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.9994451403617859,
+    "open_palm_probability": 0.9994451403617859,
+    "fist_probability": 1.0054400263470598e-06,
+    "none_probability": 0.0005538911791518331,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 0.9524677991867065
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.0749561786651611
+      },
+      {
+        "session_id": "2",
+        "label": "Open Palm",
+        "distance": 1.0909184217453003
+      },
+      {
+        "session_id": "1",
+        "label": "none",
+        "distance": 1.0976179838180542
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 1.1575927734375
+      }
+    ],
+    "image": "rank_38_frame_1324_Open_Palm.png"
+  },
+  {
+    "rank": 39,
+    "frame": 1333,
+    "timestamp": "1797338389.285191",
+    "handedness": "Right",
+    "predicted": "Open Palm",
+    "confidence": 0.999422550201416,
+    "open_palm_probability": 0.999422550201416,
+    "fist_probability": 5.772562872152776e-07,
+    "none_probability": 0.000576828490011394,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.6109168529510498
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.6532595753669739
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.6801553964614868
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 0.6936832666397095
+      },
+      {
+        "session_id": "1",
+        "label": "Open Palm",
+        "distance": 0.7075356841087341
+      }
+    ],
+    "image": "rank_39_frame_1333_Open_Palm.png"
+  },
+  {
+    "rank": 40,
+    "frame": 1513,
+    "timestamp": "1797338396.045725",
+    "handedness": "Left",
+    "predicted": "Open Palm",
+    "confidence": 0.9994094371795654,
+    "open_palm_probability": 0.9994094371795654,
+    "fist_probability": 3.748079535625948e-08,
+    "none_probability": 0.0005905189900659025,
+    "extended_fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "nearest_training_samples": [
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.4134877920150757
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.416443109512329
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.426615834236145
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.4269962310791016
+      },
+      {
+        "session_id": "6",
+        "label": "Open Palm",
+        "distance": 1.4762383699417114
+      }
+    ],
+    "image": "rank_40_frame_1513_Open_Palm.png"
+  }
+]

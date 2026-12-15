@@ -1,0 +1,43 @@
+{
+  "device": "jetson",
+  "backend": "pytorch",
+  "class_order": [
+    "Open Palm",
+    "Fist",
+    "none"
+  ],
+  "confusion_matrix": [
+    [
+      513,
+      11,
+      9
+    ],
+    [
+      7,
+      471,
+      27
+    ],
+    [
+      132,
+      110,
+      301
+    ]
+  ],
+  "none_binary_class_order": [
+    "gesture",
+    "none"
+  ],
+  "none_binary_confusion_matrix": [
+    [
+      1002,
+      36
+    ],
+    [
+      242,
+      301
+    ]
+  ],
+  "none_to_gesture_errors": 242,
+  "none_support": 543,
+  "none_to_gesture_error_rate": 0.44567219152854515
+}
