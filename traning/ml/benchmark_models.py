@@ -16,7 +16,6 @@ from typing import Dict, List, Optional, Sequence, Tuple
 import cv2
 import mediapipe as mp
 import numpy as np
-import onnxruntime
 import psutil
 import torch
 from sklearn.metrics import accuracy_score, classification_report, f1_score
@@ -75,6 +74,19 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--duration", type=float, default=30.0)
     parser.add_argument("--timed-runs", type=int, default=1000)
     parser.add_argument("--repetitions", type=int, default=1)
+    parser.add_argument(
+        "--backends",
+        nargs="+",
+        choices=BACKENDS,
+        default=list(BACKENDS),
+        help="Backends to run (default: rule_based pytorch onnx)",
+    )
+    parser.add_argument(
+        "--device",
+        choices=("laptop", "jetson"),
+        default="laptop",
+        help="Device label written to every result row",
+    )
     parser.add_argument("--output", type=Path, default=Path("results/benchmark_laptop.csv"))
     parser.add_argument(
         "--details-output",
@@ -271,13 +283,19 @@ def cpu_model() -> str:
 
 
 def environment_info() -> Dict[str, object]:
+    try:
+        import onnxruntime
+
+        onnxruntime_version = onnxruntime.__version__
+    except ImportError:
+        onnxruntime_version = "unavailable"
     return {
         "cpu_model": cpu_model(),
         "ram_gb": psutil.virtual_memory().total / (1024.0 ** 3),
         "os": platform.platform(),
         "python_version": platform.python_version(),
         "torch_version": torch.__version__,
-        "onnxruntime_version": onnxruntime.__version__,
+        "onnxruntime_version": onnxruntime_version,
         "opencv_version": cv2.__version__,
         "mediapipe_version": mp.__version__,
     }
@@ -325,7 +343,8 @@ def main() -> int:
         "pipeline_run_order": [],
     }
     backend_objects = {}
-    for backend_name in BACKENDS:
+    selected_backends = tuple(args.backends)
+    for backend_name in selected_backends:
         gc.collect()
         backend = create_backend(backend_name)
         backend_objects[backend_name] = backend
@@ -351,11 +370,11 @@ def main() -> int:
             f"false-trigger={false_trigger_rate:.4f}"
         )
 
-    pipeline_runs = {backend_name: [] for backend_name in BACKENDS}
+    pipeline_runs = {backend_name: [] for backend_name in selected_backends}
     if not args.skip_pipeline:
         random_generator = random.Random(42)
         for repetition in range(args.repetitions):
-            order = list(BACKENDS)
+            order = list(selected_backends)
             random_generator.shuffle(order)
             details["pipeline_run_order"].append(
                 {"repetition": repetition + 1, "order": order}
@@ -374,14 +393,14 @@ def main() -> int:
                     )
                 )
 
-    for backend_name in BACKENDS:
+    for backend_name in selected_backends:
         backend_details = details["backends"][backend_name]
         pipeline = aggregate_pipeline(pipeline_runs[backend_name])
         backend_details["pipeline"] = pipeline
         for scope, metrics in backend_details["scopes"].items():
             csv_rows.append(
                 {
-                    "device": "laptop",
+                    "device": args.device,
                     "backend": backend_name,
                     "scope": scope,
                     "accuracy": metrics["accuracy"],

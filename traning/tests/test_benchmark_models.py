@@ -1,9 +1,23 @@
 import unittest
 
-from ml.benchmark_models import aggregate_pipeline, evaluate_scopes
+from ml.benchmark_models import aggregate_pipeline, build_parser, evaluate_scopes
 
 
 class BenchmarkModelsTest(unittest.TestCase):
+    def test_defaults_preserve_all_laptop_backends(self) -> None:
+        args = build_parser().parse_args([])
+
+        self.assertEqual(args.backends, ["rule_based", "pytorch", "onnx"])
+        self.assertEqual(args.device, "laptop")
+
+    def test_accepts_jetson_pytorch_only(self) -> None:
+        args = build_parser().parse_args(
+            ["--backends", "rule_based", "pytorch", "--device", "jetson"]
+        )
+
+        self.assertEqual(args.backends, ["rule_based", "pytorch"])
+        self.assertEqual(args.device, "jetson")
+
     def test_reports_three_class_and_gesture_only_scopes(self) -> None:
         rows = [
             {"label": "Open Palm"},

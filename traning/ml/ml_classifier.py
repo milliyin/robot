@@ -28,7 +28,12 @@ class MLClassifier:
         self.model = GestureClassifierModel(
             self.metadata["input_dim"], len(self.labels)
         ).to(self.device)
-        state_dict = torch.load(model_path, map_location=self.device, weights_only=True)
+        try:
+            state_dict = torch.load(
+                model_path, map_location=self.device, weights_only=True
+            )
+        except TypeError:
+            state_dict = torch.load(model_path, map_location=self.device)
         self.model.load_state_dict(state_dict)
         self.model.eval()
         self._confidence = 0.0
