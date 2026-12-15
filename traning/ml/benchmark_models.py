@@ -16,7 +16,6 @@ from typing import Dict, List, Optional, Sequence, Tuple
 import cv2
 import mediapipe as mp
 import numpy as np
-import psutil
 import torch
 from sklearn.metrics import accuracy_score, classification_report, f1_score
 
@@ -44,6 +43,16 @@ CSV_COLUMNS = [
     "fps_std",
     "ram_mb",
 ]
+
+try:
+    import psutil
+except ImportError:
+    psutil = None
+
+try:
+    import resource
+except ImportError:
+    resource = None
 
 
 class RuleBasedBackend:
@@ -282,6 +291,35 @@ def cpu_model() -> str:
     return platform.processor() or "unknown"
 
 
+def total_ram_gb() -> float:
+    """Return system RAM via psutil or Linux procfs."""
+    if psutil is not None:
+        return psutil.virtual_memory().total / (1024.0 ** 3)
+    meminfo = Path("/proc/meminfo")
+    if meminfo.exists():
+        for line in meminfo.read_text(encoding="utf-8").splitlines():
+            if line.startswith("MemTotal:"):
+                total_kib = float(line.split()[1])
+                return total_kib / (1024.0 ** 2)
+    raise RuntimeError("Could not determine total RAM without psutil or /proc/meminfo.")
+
+
+def process_rss_mb() -> float:
+    """Return current process RSS via psutil, procfs, or resource."""
+    if psutil is not None:
+        return psutil.Process(os.getpid()).memory_info().rss / (1024.0 ** 2)
+    status = Path("/proc/self/status")
+    if status.exists():
+        for line in status.read_text(encoding="utf-8").splitlines():
+            if line.startswith("VmRSS:"):
+                rss_kib = float(line.split()[1])
+                return rss_kib / 1024.0
+    if resource is not None:
+        rss = float(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+        return rss / 1024.0
+    raise RuntimeError("Could not determine RSS without psutil, procfs, or resource.")
+
+
 def environment_info() -> Dict[str, object]:
     try:
         import onnxruntime
@@ -291,7 +329,7 @@ def environment_info() -> Dict[str, object]:
         onnxruntime_version = "unavailable"
     return {
         "cpu_model": cpu_model(),
-        "ram_gb": psutil.virtual_memory().total / (1024.0 ** 3),
+        "ram_gb": total_ram_gb(),
         "os": platform.platform(),
         "python_version": platform.python_version(),
         "torch_version": torch.__version__,
@@ -333,7 +371,6 @@ def main() -> int:
         raise ValueError("--repetitions must be positive.")
     rows = load_rows(args.data)
     samples = [(row_points(row), row["handedness"]) for row in rows]
-    process = psutil.Process(os.getpid())
     csv_rows = []
     details = {
         "dataset": str(args.data),
@@ -356,7 +393,7 @@ def main() -> int:
         scope_metrics = evaluate_scopes(rows, predictions)
         false_trigger_rate = smoothed_false_trigger_rate(rows, predictions, confidences)
         latency = classifier_latency(backend, samples, args.timed_runs)
-        ram_mb = process.memory_info().rss / (1024.0 ** 2)
+        ram_mb = process_rss_mb()
         details["backends"][backend_name] = {
             "scopes": scope_metrics,
             "false_trigger_rate": false_trigger_rate,

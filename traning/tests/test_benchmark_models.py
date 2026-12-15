@@ -1,9 +1,19 @@
 import unittest
 
-from ml.benchmark_models import aggregate_pipeline, build_parser, evaluate_scopes
+from ml.benchmark_models import (
+    aggregate_pipeline,
+    build_parser,
+    evaluate_scopes,
+    process_rss_mb,
+    total_ram_gb,
+)
 
 
 class BenchmarkModelsTest(unittest.TestCase):
+    def test_ram_helpers_return_positive_values_without_psutil_requirement(self) -> None:
+        self.assertGreater(total_ram_gb(), 0.0)
+        self.assertGreater(process_rss_mb(), 0.0)
+
     def test_defaults_preserve_all_laptop_backends(self) -> None:
         args = build_parser().parse_args([])
 
