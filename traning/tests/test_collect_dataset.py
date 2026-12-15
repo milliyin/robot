@@ -4,13 +4,29 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ml.collect_dataset import append_sample, next_session_id, print_summary, read_rows
+from ml.collect_dataset import (
+    append_sample,
+    build_parser,
+    next_session_id,
+    print_summary,
+    read_rows,
+)
 
 
 LANDMARKS = [(float(index), float(index + 1), float(index + 2)) for index in range(21)]
 
 
 class CollectDatasetTest(unittest.TestCase):
+    def test_camera_source_defaults_to_usb_and_accepts_csi(self) -> None:
+        defaults = build_parser().parse_args([])
+        csi = build_parser().parse_args(
+            ["--camera-source", "csi", "--sensor-id", "2"]
+        )
+
+        self.assertEqual(defaults.camera_source, "usb")
+        self.assertEqual(csi.camera_source, "csi")
+        self.assertEqual(csi.sensor_id, 2)
+
     def test_appends_samples_and_advances_session(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             path = Path(temporary_directory) / "gesture_dataset.csv"

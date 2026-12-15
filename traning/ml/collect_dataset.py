@@ -7,6 +7,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Counter as CounterType, Iterable, List, Optional, Sequence, Tuple
 
+from .camera_capture import open_capture
+
 
 LABEL_KEYS = {
     ord("1"): "Open Palm",
@@ -29,6 +31,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="Append-only output CSV (default: data/gesture_dataset.csv)",
     )
     parser.add_argument("--camera", type=int, default=0, help="Webcam index (default: 0)")
+    parser.add_argument(
+        "--camera-source",
+        choices=("csi", "usb", "video"),
+        default="usb",
+        help="Camera source (default: usb)",
+    )
+    parser.add_argument("--sensor-id", type=int, default=0, help="CSI sensor ID")
+    parser.add_argument("--video", type=Path, help="Video path for --camera-source video")
     parser.add_argument(
         "--summary",
         action="store_true",
@@ -121,7 +131,13 @@ def draw_status(
         )
 
 
-def run_collection(path: Path, camera_index: int) -> None:
+def run_collection(
+    path: Path,
+    camera_index: int,
+    camera_source: str = "usb",
+    sensor_id: int = 0,
+    video: Optional[Path] = None,
+) -> None:
     import cv2
     try:
         import mediapipe as mp
@@ -135,10 +151,7 @@ def run_collection(path: Path, camera_index: int) -> None:
     if not hasattr(mp, "solutions"):
         raise RuntimeError("MediaPipe 0.10.x with the solutions API is required.")
 
-    camera = cv2.VideoCapture(camera_index)
-    if not camera.isOpened():
-        camera.release()
-        raise RuntimeError(f"Could not open webcam index {camera_index}.")
+    camera = open_capture(camera_source, camera_index, video, sensor_id)
 
     session_id = next_session_id(path)
     current_label = LABELS[0]
@@ -214,7 +227,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.summary:
         print_summary(args.output)
         return 0
-    run_collection(args.output, args.camera)
+    run_collection(
+        args.output,
+        args.camera,
+        args.camera_source,
+        args.sensor_id,
+        args.video,
+    )
     return 0
 
 
